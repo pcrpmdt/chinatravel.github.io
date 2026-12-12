@@ -114,28 +114,28 @@
     @keyframes introShootingStar {
       0%, 72% { transform: translate(0, 0) scaleX(0.4); opacity: 0; }
       76% { opacity: 1; }
-      88% { transform: translate(-150px, 68px) scaleX(1); opacity: 0; }
-      100% { transform: translate(-150px, 68px) scaleX(1); opacity: 0; }
+      88% { transform: translate(-110px, 38px) scaleX(1); opacity: 0; }
+      100% { transform: translate(-110px, 38px) scaleX(1); opacity: 0; }
     }
     @keyframes introCloudDrift {
-      0% { transform: translateX(-18%); }
-      100% { transform: translateX(118%); }
+      0% { transform: translateX(-12%); }
+      100% { transform: translateX(108%); }
     }
     @keyframes introSkyLantern {
-      0% { transform: translate(0, 48px) scale(0.75); opacity: 0; }
+      0% { transform: translate(0, 36px) scale(0.75); opacity: 0; }
       15% { opacity: 0.92; }
-      50% { transform: translate(12px, -45px) scale(0.92); opacity: 0.85; }
+      50% { transform: translate(10px, -42px) scale(0.92); opacity: 0.85; }
       85% { opacity: 0.55; }
-      100% { transform: translate(-8px, -135px) scale(0.65); opacity: 0; }
+      100% { transform: translate(-6px, -118px) scale(0.68); opacity: 0; }
     }
     @keyframes introMistDrift {
       0%, 100% { transform: translateX(-4%); opacity: 0.28; }
       50% { transform: translateX(5%); opacity: 0.52; }
     }
     @keyframes introFirefly {
-      0%, 100% { transform: translate(0, 0) scale(0.7); opacity: 0.15; }
+      0%, 100% { transform: translate(0, 0) scale(0.7); opacity: 0.18; }
       45% { transform: translate(8px, -10px) scale(1.25); opacity: 0.95; }
-      75% { transform: translate(-5px, -16px) scale(0.9); opacity: 0.45; }
+      75% { transform: translate(-5px, -16px) scale(0.9); opacity: 0.48; }
     }
     @keyframes introLanternSway {
       0%, 100% { transform: rotate(-4deg); }
@@ -146,8 +146,8 @@
       100% { transform: translateX(-50%); }
     }
     @keyframes introBoatGlide {
-      0% { transform: translateX(-28vw); }
-      100% { transform: translateX(116vw); }
+      0%, 100% { left: 8%; }
+      50% { left: calc(92% - 156px); }
     }
     @keyframes introBoatBob {
       0%, 100% { transform: translateY(0px) rotate(-1.8deg); }
@@ -194,7 +194,7 @@
     .intro-lantern { transform-origin: top center; animation: introLanternSway 3.6s ease-in-out infinite; }
     .intro-wave-back { animation: introWaveShift 14s linear infinite; }
     .intro-wave-front { animation: introWaveShift 9s linear infinite; }
-    .intro-boat-track { animation: introBoatGlide 19s linear infinite; }
+    .intro-boat-track { animation: introBoatGlide 16s ease-in-out infinite; }
     .intro-boat-bob { animation: introBoatBob 2.8s ease-in-out infinite; }
     .intro-wake { transform-origin: 24px 98px; animation: introWakePulse 1.9s ease-in-out infinite; }
     .intro-panda-head { transform-origin: 70px 52px; animation: introPandaHead 3.2s ease-in-out infinite; }
@@ -210,81 +210,92 @@
   <div id="intro-screen" class="flex flex-col items-center justify-start overflow-hidden">
     <!-- Animated Kunming & Guizhou Twilight River, Boat & Panda Background -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-      <!-- Twinkling Stars, Shooting Star, Moon, Clouds, Sky Lanterns, Karst Mountains & Mist -->
-      <svg viewBox="0 0 400 360" class="absolute inset-x-0 top-0 w-full h-[68%]" preserveAspectRatio="xMidYMin slice">
+
+      <!-- Cleanly Framed Crescent Moon in Top-Right Visible Sky (Never Clipped) -->
+      <div class="absolute" style="top: calc(env(safe-area-inset-top, 0px) + 22px); right: 26px;">
+        <svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-[0_0_12px_rgba(254,240,138,0.55)]">
+          <circle cx="32" cy="32" r="24" fill="#fef08a" opacity="0.16"/>
+          <path d="M38 14 A18 18 0 1 0 48 44 A14 14 0 1 1 38 14 Z" fill="#fef9c3"/>
+        </svg>
+      </div>
+
+      <!-- Upper Sky Band: Twinkling Stars, Shooting Star & Soft Clouds (top 4%–18%, left 8%–88%) -->
+      <svg viewBox="0 0 400 140" class="absolute inset-x-0 top-[4%] w-full h-[18%]" preserveAspectRatio="xMidYMin meet">
         <defs>
           <linearGradient id="shootingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
             <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
           </linearGradient>
+        </defs>
+
+        <!-- Twinkling Stars Inside Visible Upper Sky -->
+        <circle class="intro-star-1" cx="44" cy="26" r="1.7" fill="#fef08a"/>
+        <circle class="intro-star-2" cx="96" cy="18" r="1.3" fill="#e0f2fe"/>
+        <circle class="intro-star-3" cx="164" cy="36" r="1.8" fill="#fde047"/>
+        <circle class="intro-star-1" cx="228" cy="20" r="1.5" fill="#ffffff"/>
+        <circle class="intro-star-2" cx="294" cy="40" r="1.6" fill="#fef08a"/>
+        <circle class="intro-star-3" cx="68" cy="64" r="1.2" fill="#bae6fd"/>
+        <circle class="intro-star-1" cx="262" cy="68" r="1.3" fill="#ffffff"/>
+        <circle class="intro-star-2" cx="192" cy="72" r="1.2" fill="#fde047"/>
+
+        <!-- Diagonal Shooting Star Inside Upper Sky -->
+        <g class="intro-shooting-star">
+          <line x1="276" y1="24" x2="318" y2="10" stroke="url(#shootingGrad)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="276" cy="24" r="1.8" fill="#ffffff"/>
+        </g>
+
+        <!-- Drifting Soft Clouds -->
+        <g class="intro-cloud-slow" opacity="0.2">
+          <path d="M18 96 Q32 82 52 89 Q66 78 84 90 Q96 90 96 102 L18 102 Z" fill="#e0f2fe"/>
+        </g>
+        <g class="intro-cloud-fast" opacity="0.14">
+          <path d="M10 122 Q24 110 42 116 Q56 106 72 118 Q84 118 84 128 L10 128 Z" fill="#bae6fd"/>
+        </g>
+      </svg>
+
+      <!-- Mid-Lower Karst Mountains, Floating Sky Lanterns & Hanging Lanterns (bottom 24%–38%, left 10%–86%) -->
+      <svg viewBox="0 0 400 210" class="absolute inset-x-0 bottom-[24%] w-full h-[26%]" preserveAspectRatio="xMidYMax slice">
+        <defs>
           <radialGradient id="skyLanternGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fde047" stop-opacity="0.75"/>
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.78"/>
             <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
           </radialGradient>
         </defs>
 
-        <!-- Twinkling Stars -->
-        <circle class="intro-star-1" cx="42" cy="34" r="1.6" fill="#fef08a"/>
-        <circle class="intro-star-2" cx="110" cy="22" r="1.2" fill="#e0f2fe"/>
-        <circle class="intro-star-3" cx="188" cy="46" r="1.8" fill="#fde047"/>
-        <circle class="intro-star-1" cx="265" cy="26" r="1.4" fill="#ffffff"/>
-        <circle class="intro-star-2" cx="340" cy="50" r="1.7" fill="#fef08a"/>
-        <circle class="intro-star-3" cx="76" cy="84" r="1.1" fill="#bae6fd"/>
-        <circle class="intro-star-1" cx="308" cy="90" r="1.3" fill="#ffffff"/>
-        <circle class="intro-star-2" cx="220" cy="80" r="1.1" fill="#fde047"/>
-
-        <!-- Delicate Shooting Star -->
-        <g class="intro-shooting-star">
-          <line x1="355" y1="34" x2="395" y2="16" stroke="url(#shootingGrad)" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="355" cy="34" r="1.8" fill="#ffffff"/>
-        </g>
-
-        <!-- Soft Moon -->
-        <circle cx="332" cy="60" r="22" fill="#fef08a" opacity="0.16"/>
-        <circle cx="332" cy="60" r="13.5" fill="#fef9c3" opacity="0.92"/>
-
-        <!-- Drifting Soft Clouds -->
-        <g class="intro-cloud-slow" opacity="0.2">
-          <path d="M10 92 Q25 76 46 84 Q60 72 78 86 Q92 86 92 98 L10 98 Z" fill="#e0f2fe"/>
-        </g>
-        <g class="intro-cloud-fast" opacity="0.14">
-          <path d="M0 132 Q16 118 36 125 Q50 114 68 128 Q80 128 80 138 L0 138 Z" fill="#bae6fd"/>
-        </g>
-
-        <!-- Floating Glowing Sky Lanterns (โคมลอย) Rising Behind Karst Peaks -->
-        <g class="intro-sky-lantern-1" transform="translate(88, 225)">
+        <!-- Floating Glowing Sky Lanterns (โคมลอย) Inside 10%–86% Horizontal Frame -->
+        <g class="intro-sky-lantern-1" transform="translate(62, 138)">
           <circle cx="0" cy="0" r="11" fill="url(#skyLanternGlow)"/>
           <path d="M-4 -5 Q0 -8 4 -5 L3 5 L-3 5 Z" fill="#fb923c" stroke="#fef08a" stroke-width="0.7"/>
           <circle cx="0" cy="3" r="1.4" fill="#fef9c3"/>
         </g>
-        <g class="intro-sky-lantern-2" transform="translate(296, 232)">
+        <g class="intro-sky-lantern-2" transform="translate(332, 142)">
           <circle cx="0" cy="0" r="10" fill="url(#skyLanternGlow)"/>
           <path d="M-3.5 -4.5 Q0 -7 3.5 -4.5 L2.5 4.5 L-2.5 4.5 Z" fill="#f97316" stroke="#fde047" stroke-width="0.7"/>
           <circle cx="0" cy="2.5" r="1.2" fill="#fef9c3"/>
         </g>
-        <g class="intro-sky-lantern-3" transform="translate(198, 240)">
-          <circle cx="0" cy="0" r="9" fill="url(#skyLanternGlow)"/>
+        <g class="intro-sky-lantern-3" transform="translate(204, 148)">
+          <circle cx="0" cy="0" r="9.5" fill="url(#skyLanternGlow)"/>
           <path d="M-3 -4 Q0 -6.5 3 -4 L2.2 4 L-2.2 4 Z" fill="#fb923c" stroke="#fef08a" stroke-width="0.6"/>
         </g>
 
-        <!-- Layered Misty Guizhou Karst Mountains -->
-        <path d="M-10 360 L-10 258 Q30 180 72 244 Q118 150 168 238 Q215 166 262 246 Q315 174 365 242 Q392 210 415 250 L415 360 Z" fill="#0f2544" opacity="0.9"/>
-        <path d="M-10 360 L-10 282 Q45 215 95 270 Q152 198 208 272 Q268 208 328 274 Q374 228 415 272 L415 360 Z" fill="#0b1d36" opacity="0.96"/>
+        <!-- Layered Misty Guizhou Karst Mountains Above River Horizon -->
+        <path d="M-10 210 L-10 132 Q32 62 76 122 Q122 46 172 118 Q218 58 266 124 Q318 64 364 120 Q392 94 415 128 L415 210 Z" fill="#0f2544" opacity="0.92"/>
+        <path d="M-10 210 L-10 154 Q48 92 98 144 Q154 78 210 146 Q270 86 330 148 Q374 108 415 148 L415 210 Z" fill="#0b1d36" opacity="0.97"/>
 
-        <!-- Drifting Translucent Valley Mist -->
+        <!-- Drifting Translucent Valley Mist Visible Between Card & River -->
         <g class="intro-mist">
-          <ellipse cx="95" cy="312" rx="115" ry="18" fill="#bae6fd" opacity="0.22"/>
-          <ellipse cx="295" cy="318" rx="130" ry="20" fill="#e0f2fe" opacity="0.18"/>
+          <ellipse cx="105" cy="176" rx="115" ry="16" fill="#bae6fd" opacity="0.22"/>
+          <ellipse cx="295" cy="182" rx="125" ry="18" fill="#e0f2fe" opacity="0.18"/>
         </g>
 
-        <!-- Warm Glowing Traditional Red Lanterns -->
-        <g class="intro-lantern" transform="translate(36, 206)">
+        <!-- Warm Glowing Traditional Red Lanterns Inside Left/Right Frame (10%–86%) -->
+        <g class="intro-lantern" transform="translate(46, 86)">
           <line x1="0" y1="0" x2="0" y2="14" stroke="#fbbf24" stroke-width="1.2"/>
           <circle cx="0" cy="22" r="13" fill="#f97316" opacity="0.24"/>
           <ellipse cx="0" cy="22" rx="6.5" ry="8" fill="#dc2626" stroke="#fbbf24" stroke-width="1"/>
           <line x1="0" y1="30" x2="0" y2="36" stroke="#fbbf24" stroke-width="1.3"/>
         </g>
-        <g class="intro-lantern" transform="translate(364, 212)">
+        <g class="intro-lantern" transform="translate(348, 92)">
           <line x1="0" y1="0" x2="0" y2="14" stroke="#fbbf24" stroke-width="1.2"/>
           <circle cx="0" cy="22" r="13" fill="#f97316" opacity="0.24"/>
           <ellipse cx="0" cy="22" rx="6.5" ry="8" fill="#dc2626" stroke="#fbbf24" stroke-width="1"/>
@@ -292,36 +303,36 @@
         </g>
       </svg>
 
-      <!-- Lower Unobstructed River Stage (Bottom ~34%, min 195px) -->
-      <div class="absolute inset-x-0 bottom-0 h-[34%] min-h-[195px] overflow-hidden"
+      <!-- Lower Unobstructed River Stage (Bottom 28%, min 175px) -->
+      <div class="absolute inset-x-0 bottom-0 h-[28%] min-h-[175px] overflow-hidden"
            style="background: linear-gradient(180deg, #0e3a5c 0%, #0a2540 52%, #061528 100%);">
         <!-- Back Flowing Wave -->
         <svg viewBox="0 0 800 90" class="intro-wave-back absolute top-0 left-0 w-[200%] h-14 opacity-55" preserveAspectRatio="none">
           <path d="M0 30 Q50 10 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 L800 90 L0 90 Z" fill="#1e6091"/>
         </svg>
 
-        <!-- Soft Golden Fireflies Floating Near Riverbanks -->
+        <!-- Soft Golden Fireflies Hovering Inside 10%–88% Near Riverbanks -->
         <svg viewBox="0 0 400 160" class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
-          <circle class="intro-firefly-1" cx="46" cy="26" r="2.2" fill="#fef08a"/>
+          <circle class="intro-firefly-1" cx="52" cy="26" r="2.2" fill="#fef08a"/>
           <circle class="intro-firefly-2" cx="128" cy="18" r="1.8" fill="#fde047"/>
           <circle class="intro-firefly-3" cx="268" cy="22" r="2.1" fill="#fef08a"/>
-          <circle class="intro-firefly-1" cx="354" cy="30" r="1.9" fill="#fde047"/>
-          <circle class="intro-firefly-2" cx="84" cy="48" r="1.6" fill="#fef9c3"/>
-          <circle class="intro-firefly-3" cx="322" cy="52" r="1.7" fill="#fef08a"/>
+          <circle class="intro-firefly-1" cx="342" cy="30" r="1.9" fill="#fde047"/>
+          <circle class="intro-firefly-2" cx="92" cy="48" r="1.6" fill="#fef9c3"/>
+          <circle class="intro-firefly-3" cx="312" cy="52" r="1.7" fill="#fef08a"/>
         </svg>
 
         <!-- Shimmering Golden Lantern & Moon Water Reflections -->
         <svg viewBox="0 0 400 150" class="intro-shimmer absolute inset-0 w-full h-full" preserveAspectRatio="none">
-          <rect x="24" y="28" width="44" height="3" rx="1.5" fill="#fb923c" opacity="0.45"/>
-          <rect x="140" y="50" width="60" height="3" rx="1.5" fill="#fde047" opacity="0.38"/>
-          <rect x="278" y="34" width="54" height="3" rx="1.5" fill="#7dd3fc" opacity="0.42"/>
-          <rect x="336" y="44" width="38" height="3" rx="1.5" fill="#fb923c" opacity="0.4"/>
-          <rect x="92" y="96" width="68" height="3" rx="1.5" fill="#38bdf8" opacity="0.32"/>
-          <rect x="252" y="108" width="50" height="3" rx="1.5" fill="#fde047" opacity="0.3"/>
+          <rect x="40" y="28" width="44" height="3" rx="1.5" fill="#fb923c" opacity="0.45"/>
+          <rect x="148" y="50" width="60" height="3" rx="1.5" fill="#fde047" opacity="0.38"/>
+          <rect x="272" y="34" width="54" height="3" rx="1.5" fill="#7dd3fc" opacity="0.42"/>
+          <rect x="316" y="44" width="38" height="3" rx="1.5" fill="#fb923c" opacity="0.4"/>
+          <rect x="96" y="96" width="68" height="3" rx="1.5" fill="#38bdf8" opacity="0.32"/>
+          <rect x="248" y="108" width="50" height="3" rx="1.5" fill="#fde047" opacity="0.3"/>
         </svg>
 
-        <!-- Gliding Traditional Wooden Boat & Cute Waving Winter Panda (Positioned Lower & Completely Clear of Card) -->
-        <div class="intro-boat-track absolute bottom-[28px] left-0 w-40 h-32">
+        <!-- Gliding Traditional Wooden Boat & Cute Waving Winter Panda (Always Visible Inside River) -->
+        <div class="intro-boat-track absolute bottom-[22px] w-[156px] h-[120px]">
           <svg viewBox="0 0 150 115" class="intro-boat-bob w-full h-full drop-shadow-xl">
             <!-- Animated Trailing Water Ripples / Wake -->
             <g class="intro-wake">
@@ -383,27 +394,27 @@
       </div>
     </div>
 
-    <!-- Upper Zone: Compact Glassmorphic Welcome Card (Leaves Bottom River & Panda 100% Unobstructed) -->
-    <div class="relative z-10 w-full max-w-md px-3.5 max-h-[63dvh] overflow-y-auto no-scrollbar"
-         style="padding-top: calc(env(safe-area-inset-top, 0px) + 14px); padding-bottom: 8px;">
-      <div class="rounded-3xl p-4 text-white shadow-2xl border border-white/15 space-y-2.5"
-           style="background: rgba(15, 23, 42, 0.76); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+    <!-- Balanced Middle-Upper Zone: Compact Glassmorphic Welcome Card (Sky Visible Above, River & Panda Unobstructed Below) -->
+    <div class="relative z-10 w-[90%] max-w-[360px] max-h-[68dvh] overflow-y-auto no-scrollbar"
+         style="padding-top: calc(env(safe-area-inset-top, 0px) + 92px); padding-bottom: 8px;">
+      <div class="rounded-3xl p-3.5 text-white shadow-2xl border border-white/15 space-y-2.5"
+           style="background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
         <!-- Compact Header with App Icon & Title -->
         <div class="flex items-center gap-3">
           <img
             src="apple-touch-icon.png"
             alt="ChinaTrip26-27"
-            class="w-12 h-12 rounded-2xl object-cover shadow-lg border-2 border-white/25 bg-sky-400 shrink-0"
+            class="w-11 h-11 rounded-2xl object-cover shadow-lg border-2 border-white/25 bg-sky-400 shrink-0"
             onerror="applyPandaFallback(this)"
           />
           <div class="min-w-0 text-left">
-            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">ChinaTrip26-27</h2>
-            <p class="text-[11px] sm:text-xs text-sky-200 font-medium leading-snug">ทริปคุนหมิง–กุ้ยโจว • 29 ธ.ค. – 4 ม.ค. • 5 ท่าน</p>
+            <h2 class="text-lg font-extrabold tracking-tight text-white leading-tight">ChinaTrip26-27</h2>
+            <p class="text-[11px] text-sky-200 font-medium leading-snug">ทริปคุนหมิง–กุ้ยโจว • 29 ธ.ค. – 4 ม.ค. • 5 ท่าน</p>
           </div>
         </div>
 
         <!-- Exact 8 Short Bold Thai Highlights -->
-        <ul class="space-y-1 text-xs sm:text-[13px] text-white/95 bg-slate-950/40 rounded-2xl p-3 border border-white/10">
+        <ul class="space-y-1 text-xs text-white/95 bg-slate-950/40 rounded-2xl p-2.5 border border-white/10">
           <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">ดูแผนเที่ยวครบทั้ง 7 วัน</span></li>
           <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">อ่านง่าย ปรับตัวหนังสือใหญ่ได้</span></li>
           <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">กดนำทาง Amap &amp; โชว์การ์ดภาษาจีนให้คนขับรถได้ทันที</span></li>
@@ -416,7 +427,7 @@
 
         <!-- Prominent Enter CTA Button -->
         <button type="button" onclick="enterMainApp()"
-                class="w-full min-h-[46px] py-2.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-500 hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sky-900/40 border border-white/25 transition">
+                class="w-full min-h-[44px] py-2.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-500 hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm shadow-lg shadow-sky-900/40 border border-white/25 transition">
           เข้าสู่แอป ChinaTrip26-27 →
         </button>
       </div>
