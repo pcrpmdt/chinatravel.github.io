@@ -13,6 +13,11 @@
   <meta name="apple-mobile-web-app-title" content="คุนหมิง–กุ้ยโจว" />
   <meta name="theme-color" content="#0f172a" />
 
+  <!-- Prevent Stale Mobile / Home Screen Caching -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
   <!-- Tailwind CSS & Prompt / Inter Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -260,7 +265,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-[#0f172a]">🎒 เช็กลิสต์จัดกระเป๋า (หน้าหนาว 3–10°C)</h2>
-            <p class="text-xs text-slate-500">บันทึกอัตโนมัติในเครื่อง ติ๊กเช็กก่อนออกเดินทาง</p>
+            <p class="text-xs text-slate-500">รีเซ็ตค่าเริ่มต้นใหม่ทุกครั้งที่ปิดแอป และอัปเดตอัตโนมัติเมื่อแก้ไฟล์ใน GitHub</p>
           </div>
           <span id="packingProgressText" class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-extrabold shrink-0">0/0</span>
         </div>
@@ -882,11 +887,102 @@
 
     let packingItems = [];
     function loadPacking() {
+      // Always start fresh from latest HTML defaults (no stale localStorage cache)
+      packingItems = DEFAULT_PACKING.map(x => ({ ...x }));
+    }
+    function savePacking() {
+      // Intentionally kept in-memory only so state resets cleanly when the app closes
+    }
+
+    /* =========================================================================
+       6B. AUTO-RESET ON CLOSE & AUTO-UPDATE FROM GITHUB PAGES
+       ========================================================================= */
+    function hashText(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
+
+    function resetAppState() {
+      // Clear any legacy cached state so GitHub updates always appear immediately
       try {
-        const saved = localStorage.getItem('kg_packing_v1');
-        packingItems = saved ? JSON.parse(saved) : DEFAULT_PACKING.map(x => ({ ...x }));
+        localStorage.removeItem('kg_packing_v1');
+        localStorage.removeItem('kg_rate');
+        localStorage.removeItem('kg_large_text');
+      } catch (e) {}
+
+      // Reset font scale
+      document.body.classList.remove('large-text');
+      const fontBtn = document.getElementById('fontToggleBtn');
+      if (fontBtn) fontBtn.textContent = 'ก+';
+
+      // Reset packing list & inputs
+      loadPacking();
+      const idsToClear = ['cnyInput', 'thbInput', 'customPackingInput', 'aiUserInput', 'offlineSearchInput'];
+      idsToClear.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const rateEl = document.getElementById('rateInput');
+      if (rateEl) rateEl.value = '4.80';
+
+      // Close any open modals
+      ['detailModal', 'taxiModal', 'weatherModal', 'aiModal'].forEach(hideModal);
+
+      // Reset AI chat pane
+      const aiBox = document.getElementById('aiMessages');
+      if (aiBox) {
+        aiBox.innerHTML = '';
+        appendChatMsg('bot', 'สวัสดีครับ! ถามข้อมูลทริปคุนหมิง–กุ้ยโจว เวลาขึ้นรถไฟ รหัสจอง ตารางโชว์ 31 ธ.ค. หรือคำศัพท์ภาษาจีนได้เลยครับ (ใช้งานได้ทั้งออนไลน์และออฟไลน์ 100 ข้อ)', '🤖 พร้อมช่วยเหลือ');
+      }
+
+      // Reset active tabs & views
+      carouselScope = 'day';
+      activeAiSubTab = 'chat';
+      switchMainTab('plan');
+      selectDay(0);
+      renderCurrencyRefTable();
+      renderPacking();
+      renderBookings();
+    }
+
+    async function checkForAppUpdate() {
+      if (!navigator.onLine || location.protocol === 'file:') return;
+      try {
+        // Unregister any old service workers so Home Screen never serves stale bundles
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          regs.forEach(r => r.unregister());
+        }
+        // Fetch latest HTML directly from GitHub Pages bypassing HTTP cache
+        const cleanPath = window.location.pathname || '/';
+        const res = await fetch(`${cleanPath}?_cb=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const latestHtml = await res.text();
+        const latestHash = hashText(latestHtml);
+        const savedHash = localStorage.getItem('kg_server_html_hash');
+
+        if (!savedHash) {
+          localStorage.setItem('kg_server_html_hash', latestHash);
+          return;
+        }
+
+        if (savedHash !== latestHash) {
+          localStorage.setItem('kg_server_html_hash', latestHash);
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+          }
+          showToast('✨ พบเวอร์ชันใหม่จาก GitHub กำลังอัปเดต...');
+          setTimeout(() => {
+            window.location.replace(`${cleanPath}?v=${Date.now()}`);
+          }, 450);
+        }
       } catch (e) {
-        packingItems = DEFAULT_PACKING.map(x => ({ ...x }));
+        // Silently ignore if offline in China
       }
     }
     function savePacking() {
@@ -974,7 +1070,6 @@
       const isLarge = document.body.classList.toggle('large-text');
       const btn = document.getElementById('fontToggleBtn');
       btn.textContent = isLarge ? 'ก-' : 'ก+';
-      try { localStorage.setItem('kg_large_text', isLarge ? '1' : '0'); } catch (e) {}
       showToast(isLarge ? '🔎 เปลี่ยนเป็นตัวหนังสือใหญ่แล้ว' : '🔤 เปลี่ยนเป็นตัวหนังสือปกติแล้ว');
     }
 
@@ -1576,8 +1671,6 @@
     }
 
     function onRateChange() {
-      const rate = getRate();
-      try { localStorage.setItem('kg_rate', String(rate)); } catch (e) {}
       if (document.getElementById('cnyInput').value !== '') convertFromCNY();
       renderCurrencyRefTable();
     }
@@ -1840,23 +1933,33 @@
        16. INITIALIZATION
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', () => {
-      try {
-        if (localStorage.getItem('kg_large_text') === '1') {
-          document.body.classList.add('large-text');
-          document.getElementById('fontToggleBtn').textContent = 'ก-';
-        }
-        const savedRate = localStorage.getItem('kg_rate');
-        if (savedRate) document.getElementById('rateInput').value = savedRate;
-      } catch (e) {}
+      // Clean cache-busting query string (?v=...) from URL bar after auto-update
+      if (window.location.search && window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        } catch (e) {}
+      }
 
-      loadPacking();
-      switchMainTab('plan');
-      selectDay(0);
-      renderCurrencyRefTable();
-      renderPacking();
-      renderBookings();
-      appendChatMsg('bot', 'สวัสดีครับ! ถามข้อมูลทริปคุนหมิง–กุ้ยโจว เวลาขึ้นรถไฟ รหัสจอง ตารางโชว์ 31 ธ.ค. หรือคำศัพท์ภาษาจีนได้เลยครับ (ใช้งานได้ทั้งออนไลน์และออฟไลน์ 100 ข้อ)', '🤖 พร้อมช่วยเหลือ');
+      resetAppState();
       fetchAllWeather(false);
+      checkForAppUpdate();
+    });
+
+    // Reset app state every time the app is closed or restored from mobile bfcache
+    window.addEventListener('pagehide', resetAppState);
+    window.addEventListener('beforeunload', resetAppState);
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        resetAppState();
+      }
+      checkForAppUpdate();
+    });
+
+    // Also check for GitHub updates whenever the user returns to the app
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkForAppUpdate();
+      }
     });
   </script>
 </body>
