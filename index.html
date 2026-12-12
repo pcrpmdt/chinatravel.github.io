@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ทริปคุนหมิง–กุ้ยโจว 2026–2027</title>
 
-  <!-- Add to Home Screen / PWA Icons -->
-  <link rel="icon" type="image/png" sizes="512x512" href="app-icon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="app-icon.png" />
+  <!-- Add to Home Screen / PWA Icons (iOS & Android) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./app-icon.png?v=6" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./app-icon.png?v=6" />
+  <link rel="apple-touch-icon-precomposed" href="./app-icon.png?v=6" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./app-icon.png?v=6" />
+  <link rel="shortcut icon" href="./app-icon.png?v=6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="คุนหมิง–กุ้ยโจว" />
@@ -25,9 +28,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --base-scale: 1;
-    }
     html {
       font-family: 'Prompt', 'Inter', system-ui, -apple-system, sans-serif;
       scroll-behavior: smooth;
@@ -38,15 +38,13 @@
       color: #0f172a;
       overflow-x: hidden;
     }
-    body.large-text {
-      font-size: 1.14rem;
-    }
+    body.large-text { font-size: 1.14rem; }
     body.large-text .text-xs { font-size: 0.9rem !important; line-height: 1.35rem !important; }
     body.large-text .text-sm { font-size: 1.05rem !important; line-height: 1.5rem !important; }
     body.large-text .text-base { font-size: 1.18rem !important; line-height: 1.65rem !important; }
     body.large-text .text-lg { font-size: 1.32rem !important; line-height: 1.8rem !important; }
 
-    /* Hide horizontal scrollbars while keeping swipe smooth */
+    /* Hide scrollbars while keeping touch swipe smooth */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -55,9 +53,7 @@
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
-    .snap-center-card {
-      scroll-snap-align: center;
-    }
+    .snap-center-card { scroll-snap-align: center; }
 
     /* Weather SVG Animations */
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -95,38 +91,25 @@
 </head>
 <body class="pb-28">
 
-  <!-- ==================== ULTRA-COMPACT STICKY HEADER ==================== -->
+  <!-- ==================== COMPACT 3-ROW STICKY HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-[#0f172a]/95 backdrop-blur-md text-white shadow-lg border-b border-slate-800">
     <div class="max-w-xl mx-auto px-3 pt-2.5 pb-2 space-y-2">
 
-      <!-- Row 1: App Icon + Title + Enlarge Button + Compact Live Weather Pill -->
+      <!-- Row 1: App Icon + Title + Font Toggle + Compact Live Weather Pill -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Cute App Icon with Inline Panda SVG Fallback -->
-          <div class="w-10 h-10 rounded-xl overflow-hidden bg-sky-400 shrink-0 ring-2 ring-sky-300/40 shadow">
-            <img id="headerAppIcon" src="app-icon.png" alt="App Icon"
-                 class="w-full h-full object-cover"
-                 onerror="this.style.display='none'; document.getElementById('fallbackIconSvg').style.display='block';" />
-            <svg id="fallbackIconSvg" style="display:none" viewBox="0 0 64 64" class="w-full h-full">
-              <rect width="64" height="64" fill="#38bdf8"/>
-              <circle cx="20" cy="20" r="8" fill="#1e293b"/>
-              <circle cx="44" cy="20" r="8" fill="#1e293b"/>
-              <circle cx="32" cy="35" r="18" fill="#ffffff"/>
-              <ellipse cx="25" cy="33" rx="4.5" ry="5.5" fill="#1e293b"/>
-              <ellipse cx="39" cy="33" rx="4.5" ry="5.5" fill="#1e293b"/>
-              <circle cx="26" cy="32" r="1.5" fill="#fff"/>
-              <circle cx="38" cy="32" r="1.5" fill="#fff"/>
-              <ellipse cx="32" cy="39" rx="3" ry="2" fill="#1e293b"/>
-              <path d="M28 43 Q32 47 36 43" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <img
+            src="./app-icon.png?v=6"
+            alt="Kunming Guizhou"
+            class="w-10 h-10 rounded-xl object-cover shadow-md border border-white/20 shrink-0 bg-sky-400"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2338bdf8%22/><circle cx=%2220%22 cy=%2220%22 r=%228%22 fill=%22%231e293b%22/><circle cx=%2244%22 cy=%2220%22 r=%228%22 fill=%22%231e293b%22/><circle cx=%2232%22 cy=%2235%22 r=%2218%22 fill=%22%23ffffff%22/><ellipse cx=%2225%22 cy=%2233%22 rx=%224.5%22 ry=%225.5%22 fill=%22%231e293b%22/><ellipse cx=%2239%22 cy=%2233%22 rx=%224.5%22 ry=%225.5%22 fill=%22%231e293b%22/><circle cx=%2226%22 cy=%2232%22 r=%221.5%22 fill=%22%23fff%22/><circle cx=%2238%22 cy=%2232%22 r=%221.5%22 fill=%22%23fff%22/><ellipse cx=%2232%22 cy=%2239%22 rx=%223%22 ry=%222%22 fill=%22%231e293b%22/><path d=%22M28 43 Q32 47 36 43%22 stroke=%22%231e293b%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>';"
+          />
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-extrabold leading-tight tracking-tight text-white">ทริปคุนหมิง–กุ้ยโจว</h1>
             <p class="text-[11px] text-sky-200/90 leading-tight">29 ธ.ค.–4 ม.ค. • 5 ท่าน</p>
           </div>
         </div>
 
-        <!-- Right Controls: Font Toggle + Live Weather Pill -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="fontToggleBtn" type="button" onclick="toggleFontSize()"
                   class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-xs font-extrabold text-sky-100 active:scale-95 transition">
@@ -174,7 +157,6 @@
 
     <!-- ========== TAB 1: PLAN (ITINERARY + SWIPEABLE CAROUSEL) ========== -->
     <section id="tab-plan" class="space-y-4">
-      <!-- Day Summary Banner -->
       <div id="dayBanner" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-1.5"></div>
 
       <!-- Swipeable Destination Photo Carousel -->
@@ -222,7 +204,6 @@
           </div>
         </div>
 
-        <!-- Clean Side-by-Side 2 Boxes -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-3.5 space-y-1.5">
             <label for="cnyInput" class="block text-xs font-extrabold text-indigo-900">🇨🇳 เงินหยวนจีน (CNY ¥)</label>
@@ -236,7 +217,6 @@
           </div>
         </div>
 
-        <!-- Quick Tap Chips -->
         <div class="space-y-1.5">
           <div class="text-xs font-bold text-slate-500">แตะจำนวนหยวนด่วน:</div>
           <div class="flex flex-wrap gap-1.5">
@@ -251,7 +231,6 @@
           </div>
         </div>
 
-        <!-- Quick Reference Table -->
         <div class="pt-1 space-y-2">
           <div class="text-xs font-extrabold text-slate-600">📊 ตารางเทียบราคาด่วน</div>
           <div id="currencyRefTable" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
@@ -265,7 +244,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-[#0f172a]">🎒 เช็กลิสต์จัดกระเป๋า (หน้าหนาว 3–10°C)</h2>
-            <p class="text-xs text-slate-500">รีเซ็ตค่าเริ่มต้นใหม่ทุกครั้งที่ปิดแอป และอัปเดตอัตโนมัติเมื่อแก้ไฟล์ใน GitHub</p>
+            <p class="text-xs text-slate-500">รีเซ็ตค่าเริ่มต้นใหม่ทุกครั้งที่ปิดแอป และอัปเดตอัตโนมัติจาก GitHub</p>
           </div>
           <span id="packingProgressText" class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-extrabold shrink-0">0/0</span>
         </div>
@@ -274,7 +253,6 @@
           <div id="packingProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <!-- Add Custom Item (Other) -->
         <form onsubmit="addCustomPackingItem(event)" class="flex gap-2 pt-1">
           <input id="customPackingInput" type="text" placeholder="✨ เพิ่มของตัวเอง (Other) เช่น ยาประจำตัว..."
                  class="flex-1 text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400" />
@@ -292,7 +270,7 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
         <div>
           <h2 class="text-base font-extrabold text-[#0f172a]">📋 รวมตั๋วเครื่องบิน รถไฟ และที่พัก (5 ท่าน)</h2>
-          <p class="text-xs text-slate-500">แตะปุ่มเพื่อคัดลอกรหัสจอง หรือเปิด Taxi Card ได้ทันที</p>
+          <p class="text-xs text-slate-500">แตะปุ่มเพื่อคัดลอกรหัสจอง ชื่อ EN/中文 หรือเปิด Taxi Card ได้ทันที</p>
         </div>
         <div id="bookingsContainer" class="space-y-3"></div>
       </div>
@@ -300,11 +278,11 @@
 
   </main>
 
-  <!-- ==================== FLOATING AI ASSISTANT BUTTON (LOWER RIGHT) ==================== -->
-  <button type="button" onclick="openAiModal()"
-          class="fixed bottom-5 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-500 text-white font-extrabold text-sm shadow-xl shadow-sky-900/30 ring-2 ring-white/80 hover:brightness-110 active:scale-95 transition">
+  <!-- ==================== FLOATING 100% OFFLINE SMART TRIP ASSISTANT BUTTON ==================== -->
+  <button type="button" onclick="openAssistantModal()"
+          class="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-500 text-white font-extrabold text-sm shadow-xl shadow-sky-900/30 ring-2 ring-white/80 hover:brightness-110 active:scale-95 transition">
     <span class="text-lg leading-none">🤖</span>
-    <span>ผู้ช่วย AI</span>
+    <span>คู่มือถาม-ตอบ</span>
   </button>
 
   <!-- ==================== DETAIL BOTTOM SHEET MODAL ==================== -->
@@ -318,10 +296,10 @@
     </div>
   </div>
 
-  <!-- ==================== FULL-SCREEN TAXI CARD MODAL ==================== -->
-  <div id="taxiModal" class="hidden fixed inset-0 z-50 bg-[#0b1120] text-white flex-col justify-between p-5">
-    <div class="flex items-center justify-between">
-      <span class="px-3 py-1 rounded-full bg-amber-400 text-[#0f172a] font-extrabold text-xs">🚕 TAXI CARD • โชว์ให้คนขับรถดู</span>
+  <!-- ==================== FULL-SCREEN TAXI / BIG CHINESE SHOW CARD MODAL ==================== -->
+  <div id="taxiModal" class="hidden fixed inset-0 z-[55] bg-[#0b1120] text-white flex-col justify-between p-5">
+    <div class="flex items-center justify-between gap-2">
+      <span id="taxiHeaderBadge" class="px-3 py-1 rounded-full bg-amber-400 text-[#0f172a] font-extrabold text-xs">🚕 TAXI CARD • โชว์ให้คนขับรถดู</span>
       <button type="button" onclick="hideModal('taxiModal')" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm">✕ ปิด</button>
     </div>
 
@@ -339,29 +317,25 @@
           <p class="text-xs text-sky-200">ข้อมูลเรียลไทม์จาก Open-Meteo</p>
         </div>
         <div class="flex items-center gap-1.5">
-          <button type="button" onclick="fetchAllWeather(true)" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-extrabold active:scale-95">🔄 รีเฟรช</button>
+          <button type="button" onclick="fetchAllWeather(true)" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-extrabold active:scale-95">🔄 รีเฟรชอากาศ</button>
           <button type="button" onclick="hideModal('weatherModal')" class="w-8 h-8 rounded-full bg-slate-800 text-white font-extrabold">✕</button>
         </div>
       </div>
 
       <div class="p-4 overflow-y-auto space-y-4">
-        <!-- City Switcher -->
         <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
           <button type="button" data-wcity="kunming" onclick="selectWeatherCity('kunming')" class="wcity-btn py-1.5 rounded-lg text-xs font-extrabold transition">คุนหมิง</button>
           <button type="button" data-wcity="guiyang" onclick="selectWeatherCity('guiyang')" class="wcity-btn py-1.5 rounded-lg text-xs font-extrabold transition">กุ้ยหยาง</button>
           <button type="button" data-wcity="wujiangzhai" onclick="selectWeatherCity('wujiangzhai')" class="wcity-btn py-1.5 rounded-lg text-xs font-extrabold transition">อูเจียงจ่าย</button>
         </div>
 
-        <!-- Current Weather Card -->
         <div id="weatherCurrentBox" class="bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200 rounded-2xl p-4 flex items-center justify-between gap-3"></div>
 
-        <!-- 7-Day Forecast -->
         <div class="space-y-2">
           <div class="text-xs font-extrabold text-slate-600">📅 พยากรณ์ล่วงหน้า 7 วัน</div>
           <div id="weatherForecastList" class="space-y-1.5"></div>
         </div>
 
-        <!-- External Weather Links -->
         <div class="space-y-2">
           <div class="text-xs font-extrabold text-slate-600">🌐 เว็บพยากรณ์อากาศเพิ่มเติม</div>
           <div id="weatherExtLinks" class="grid grid-cols-3 gap-2"></div>
@@ -370,68 +344,60 @@
     </div>
   </div>
 
-  <!-- ==================== AI ASSISTANT MODAL (LIVE GEMINI + 100 OFFLINE Q&A) ==================== -->
-  <div id="aiModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) hideModal('aiModal')">
-    <div class="bg-white w-full max-w-lg h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <!-- AI Header -->
+  <!-- ==================== 100% OFFLINE SMART TRIP ASSISTANT MODAL (180+ Q&A) ==================== -->
+  <div id="assistantModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) hideModal('assistantModal')">
+    <div class="bg-white w-full max-w-lg h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Header -->
       <div class="p-3.5 bg-gradient-to-r from-[#0f172a] via-indigo-950 to-sky-900 text-white flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-2xl">🤖</span>
           <div class="min-w-0">
-            <h3 class="text-sm font-extrabold">ผู้ช่วย AI ทริปคุนหมิง–กุ้ยโจว</h3>
-            <p id="aiModeLabel" class="text-[11px] text-sky-200">พร้อมตอบออฟไลน์ 100 ข้อ + Gemini ออนไลน์</p>
+            <h3 class="text-sm font-extrabold">คู่มือถาม-ตอบอัจฉริยะ (ออฟไลน์ 100%)</h3>
+            <p class="text-[11px] text-sky-200">ใช้งานได้ทุกที่ในจีนไม่ต้องใช้เน็ต • 180 คำถามจำเป็น</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="toggleAiSettings()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">⚙️ Key</button>
-          <button type="button" onclick="hideModal('aiModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-extrabold">✕</button>
-        </div>
+        <button type="button" onclick="hideModal('assistantModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-extrabold shrink-0">✕</button>
       </div>
 
-      <!-- Optional Gemini API Key Drawer -->
-      <div id="aiSettingsBox" class="hidden p-3 bg-sky-50 border-b border-sky-200 space-y-2">
-        <div class="text-xs font-extrabold text-sky-900">🔑 ตั้งค่า Gemini API Key (สำหรับถามสดออนไลน์)</div>
-        <div class="flex gap-2">
-          <input id="geminiKeyInput" type="password" placeholder="วาง Gemini API Key ที่นี่..."
-                 class="flex-1 text-xs bg-white border border-sky-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400" />
-          <button type="button" onclick="saveGeminiKey()" class="px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">บันทึก</button>
-        </div>
-        <p class="text-[11px] text-slate-600">ถ้าไม่มี Key หรือไม่มีเน็ตในจีน ระบบจะค้นหาจากคลังคำถามออฟไลน์ 100 ข้อให้โดยอัตโนมัติครับ</p>
-      </div>
-
-      <!-- AI Sub-tabs: Chat vs 100 Offline Q&A -->
+      <!-- Mode Switcher: Browse 180 Q&A vs Smart Chat -->
       <div class="flex gap-1.5 p-2 bg-slate-100 border-b border-slate-200">
-        <button id="aiSubChatBtn" type="button" onclick="switchAiSubTab('chat')" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold transition">💬 แชทถาม AI</button>
-        <button id="aiSubDbBtn" type="button" onclick="switchAiSubTab('db')" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold transition">📚 คลังออฟไลน์ (100 ข้อ)</button>
+        <button id="asstTabBrowse" type="button" onclick="switchAssistantMode('browse')" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold transition">📚 ค้นหา &amp; หมวดหมู่ (180)</button>
+        <button id="asstTabChat" type="button" onclick="switchAssistantMode('chat')" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold transition">💬 พิมพ์ถาม-ตอบด่วน</button>
       </div>
 
-      <!-- Chat Pane -->
-      <div id="aiChatPane" class="flex-1 flex flex-col min-h-0">
-        <div id="aiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50"></div>
-
-        <!-- Quick Prompts -->
-        <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" onclick="askAiQuick('โชว์โดรนและเคาท์ดาวน์คืน 31 ธ.ค. ที่อูเจียงจ่ายมีกี่โมง?')" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold">🎆 โชว์ 31 ธ.ค.</button>
-          <button type="button" onclick="askAiQuick('รหัสจองตั๋วเครื่องบินกับรถไฟทั้งหมดมีอะไรบ้าง?')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-bold">🎫 รหัสจอง</button>
-          <button type="button" onclick="askAiQuick('ภาษาจีนคำว่า ไม่ใส่เผ็ด พูดว่าอย่างไร?')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">🌶️ ไม่ใส่เผ็ด</button>
-          <button type="button" onclick="askAiQuick('ไปกัน 5 คน เรียกรถ Didi ยังไง?')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold">🚕 Didi 5 คน</button>
+      <!-- MODE A: BROWSE + INSTANT SEARCH + CATEGORY PILLS -->
+      <div id="asstBrowsePane" class="flex-1 flex flex-col min-h-0">
+        <div class="p-2.5 bg-white border-b border-slate-200 space-y-2">
+          <div class="relative">
+            <input id="offlineSearchInput" type="text" oninput="renderOfflineDb()"
+                   placeholder="🔍 พิมพ์ค้นหา ไทย / EN / 中文 (เช่น รถไฟ, ไม่เผ็ด, 31 ธ.ค., Didi)..."
+                   class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl pl-3 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            <button type="button" onclick="clearOfflineSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-extrabold px-1.5 py-1">✕</button>
+          </div>
+          <!-- Horizontal Scrollable Category Filter Pills -->
+          <div id="qaCategoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
-
-        <!-- Chat Input -->
-        <form onsubmit="handleAiSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
-          <input id="aiUserInput" type="text" placeholder="พิมพ์คำถาม เช่น รถไฟออกกี่โมง, แปลภาษาจีน..."
-                 class="flex-1 text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-400" />
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm active:scale-95">ส่ง</button>
-        </form>
-      </div>
-
-      <!-- Offline 100 Q&A Library Pane -->
-      <div id="aiDbPane" class="hidden flex-1 flex-col min-h-0">
-        <div class="p-3 bg-white border-b border-slate-200">
-          <input id="offlineSearchInput" type="text" oninput="renderOfflineDb()" placeholder="🔍 ค้นหาจาก 100 คำถามออฟไลน์ (เช่น รถไฟ, โรงแรม, ภาษาจีน, อูเจียงจ่าย)..."
-                 class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400" />
-        </div>
+        <div id="offlineDbCount" class="px-3 py-1.5 bg-slate-100/80 text-[11px] font-bold text-slate-600 border-b border-slate-200"></div>
         <div id="offlineDbList" class="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50"></div>
+      </div>
+
+      <!-- MODE B: SMART OFFLINE CHAT -->
+      <div id="asstChatPane" class="hidden flex-1 flex-col min-h-0">
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50"></div>
+
+        <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" onclick="askChatQuick('โชว์โดรนและเคาท์ดาวน์คืน 31 ธ.ค. ที่อูเจียงจ่ายมีกี่โมง?')" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold">🎆 โชว์ 31 ธ.ค.</button>
+          <button type="button" onclick="askChatQuick('รหัสจองตั๋วเครื่องบินกับรถไฟทั้งหมดมีอะไรบ้าง?')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-bold">🎫 รหัสจอง</button>
+          <button type="button" onclick="askChatQuick('ไม่ใส่เผ็ด')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">🌶️ ไม่ใส่เผ็ด</button>
+          <button type="button" onclick="askChatQuick('Didi 5 คน')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold">🚗 Didi 5 คน</button>
+          <button type="button" onclick="askChatQuick('เบอร์ฉุกเฉิน')" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold">🚨 ฉุกเฉิน</button>
+        </div>
+
+        <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+          <input id="chatUserInput" type="text" placeholder="พิมพ์คำถาม เช่น รถไฟออกกี่โมง, ห้องน้ำอยู่ไหน..."
+                 class="flex-1 text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm active:scale-95">ถาม</button>
+        </form>
       </div>
     </div>
   </div>
@@ -454,18 +420,9 @@
       ],
       timetableTitle: '🎆 ตารางโชว์คาดการณ์คืน 31 ธ.ค.',
       timetable: [
-        {
-          time: '16:30 – 18:40',
-          event: 'โชว์ตู๋จู๋เพียว (ยืนไม้ไผ่ท่อนเดียว) ริมน้ำ + พิธีเปิดไฟหมู่บ้าน (~18:30–19:00 หน้าหนาวเปิดเร็ว)'
-        },
-        {
-          time: '19:30 – 21:30',
-          event: 'โชว์ไฮไลท์วันหยุด: ตู๋จู๋เพียวไฟกลางคืน, น้ำพุเต้นระบำ & โดรน, ตีดอกไม้ไฟเหล็ก (打铁花), ขบวนโคมปลา, รอบกองไฟ (จุดชมสวยสุด: เกาะหุยหลงเต่า)'
-        },
-        {
-          time: '23:30 – 00:30',
-          event: 'เคาท์ดาวน์ปีใหม่: ดนตรีสด/การแสดงพิเศษ, โดรนนับถอยหลังเที่ยงคืน & พลุฉลองปีใหม่กลางแม่น้ำ'
-        }
+        { time: '16:30 – 18:40', event: 'โชว์ตู๋จู๋เพียว (ยืนไม้ไผ่ท่อนเดียว) ริมน้ำ + พิธีเปิดไฟหมู่บ้าน (~18:30–19:00 หน้าหนาวเปิดเร็ว)' },
+        { time: '19:30 – 21:30', event: 'โชว์ไฮไลท์วันหยุด: ตู๋จู๋เพียวไฟกลางคืน, น้ำพุเต้นระบำ & โดรน, ตีดอกไม้ไฟเหล็ก (打铁花), ขบวนโคมปลา, รอบกองไฟ (จุดชมสวยสุด: เกาะหุยหลงเต่า)' },
+        { time: '23:30 – 00:30', event: 'เคาท์ดาวน์ปีใหม่: ดนตรีสด/การแสดงพิเศษ, โดรนนับถอยหลังเที่ยงคืน & พลุฉลองปีใหม่กลางแม่น้ำ' }
       ]
     };
 
@@ -616,45 +573,28 @@
         items: [
           { time: '07:45', title: 'ออกเดินทางไปสถานี Guiyangbei & ขึ้น CRH (09:02 → 09:39)', transport: '🚕 Didi + 🚄 CRH 37 นาที', locId: 'guiyangbei', ref: '1622933415425025', tip: 'แบ่งเสื้อผ้าใส่เป้เล็กไปอูเจียงจ่ายจะเดินสะดวกกว่า (สามารถฝากกระเป๋าใหญ่ไว้ที่ Yihua Yisu ได้)' },
           {
-            time: '09:50',
-            title: 'เข้าหมู่บ้านอูเจียงจ้าย (ประตูตะวันตก West Gate) • เช็กอิน Yanbang Inn',
-            transport: '🚌 ชัตเทิล 10¥ (20 นาที) / แท็กซี่ ~30¥',
-            locId: 'yanbang',
-            ref: '1622932788244284',
+            time: '09:50', title: 'เข้าหมู่บ้านอูเจียงจ้าย (West Gate) • เช็กอิน Yanbang Inn',
+            transport: '🚌 ชัตเทิล 10¥ (20 นาที) / แท็กซี่ ~30¥', locId: 'yanbang', ref: '1622932788244284',
             tip: 'ลงสถานีรถไฟแล้วต่อรถชัตเทิลอุทยาน 10 หยวน (~20 นาที) ตรงถึง West Gate หรือแท็กซี่ ~30 หยวน ลงทะเบียนสแกนหน้าที่ศูนย์บริการนักท่องเที่ยว',
-            bullets: WUJIANG_DETAILS.bullets,
-            timetableTitle: WUJIANG_DETAILS.timetableTitle,
-            timetable: WUJIANG_DETAILS.timetable
+            bullets: WUJIANG_DETAILS.bullets, timetableTitle: WUJIANG_DETAILS.timetableTitle, timetable: WUJIANG_DETAILS.timetable
           },
           {
-            time: '16:30',
-            title: 'โชว์ตู๋จู๋เพียวริมน้ำ & พิธีเปิดไฟหมู่บ้าน (16:30–19:00)',
-            transport: '🚶 เดินริมน้ำ',
-            locId: 'yanbang',
+            time: '16:30', title: 'โชว์ตู๋จู๋เพียวริมน้ำ & พิธีเปิดไฟหมู่บ้าน (16:30–19:00)',
+            transport: '🚶 เดินริมน้ำ', locId: 'yanbang',
             tip: 'ช่วงเย็นหน้าหนาวพระอาทิตย์ตกเร็ว พิธีเปิดไฟหมู่บ้านเริ่มประมาณ 18:30–19:00 น. เตรียมเสื้อกันหนาวและถุงมือ',
-            bullets: WUJIANG_DETAILS.bullets,
-            timetableTitle: WUJIANG_DETAILS.timetableTitle,
-            timetable: WUJIANG_DETAILS.timetable
+            bullets: WUJIANG_DETAILS.bullets, timetableTitle: WUJIANG_DETAILS.timetableTitle, timetable: WUJIANG_DETAILS.timetable
           },
           {
-            time: '19:30',
-            title: 'โชว์หลักคืนสิ้นปี: โดรน, น้ำพุ, ตีดอกไม้ไฟเหล็ก (打铁花), โคมปลา & รอบกองไฟ (19:30–21:30)',
-            transport: '🚶 เกาะหุยหลงเต่า',
-            locId: 'yanbang',
+            time: '19:30', title: 'โชว์หลักคืนสิ้นปี: โดรน, น้ำพุ, ตีดอกไม้ไฟเหล็ก (打铁花), โคมปลา & รอบกองไฟ (19:30–21:30)',
+            transport: '🚶 เกาะหุยหลงเต่า', locId: 'yanbang',
             tip: 'จุดชมวิวสวยที่สุดคือบริเวณเกาะหุยหลงเต่า แนะนำไปจับจองมุมริมน้ำล่วงหน้า 20–30 นาที',
-            bullets: WUJIANG_DETAILS.bullets,
-            timetableTitle: WUJIANG_DETAILS.timetableTitle,
-            timetable: WUJIANG_DETAILS.timetable
+            bullets: WUJIANG_DETAILS.bullets, timetableTitle: WUJIANG_DETAILS.timetableTitle, timetable: WUJIANG_DETAILS.timetable
           },
           {
-            time: '23:30',
-            title: 'เคาท์ดาวน์ปีใหม่: ดนตรีสด, โดรนนับถอยหลัง & พลุกลางแม่น้ำ (23:30–00:30)',
-            transport: '🎆 เคาท์ดาวน์ริมน้ำ',
-            locId: 'yanbang',
+            time: '23:30', title: 'เคาท์ดาวน์ปีใหม่: ดนตรีสด, โดรนนับถอยหลัง & พลุกลางแม่น้ำ (23:30–00:30)',
+            transport: '🎆 เคาท์ดาวน์ริมน้ำ', locId: 'yanbang',
             tip: 'คืนสิ้นปีอูเจียงจ้ายเปิดยาวเกินเวลาปกติ มีดนตรีสด โดรนนับถอยหลังเที่ยงคืน และพลุฉลองปีใหม่กลางแม่น้ำ',
-            bullets: WUJIANG_DETAILS.bullets,
-            timetableTitle: WUJIANG_DETAILS.timetableTitle,
-            timetable: WUJIANG_DETAILS.timetable
+            bullets: WUJIANG_DETAILS.bullets, timetableTitle: WUJIANG_DETAILS.timetableTitle, timetable: WUJIANG_DETAILS.timetable
           }
         ]
       },
@@ -718,118 +658,225 @@
     ];
 
     /* =========================================================================
-       4. 100 OFFLINE Q&A DATABASE (ALWAYS WORKS IN CHINA WITHOUT INTERNET)
+       4. 180-ITEM 100% OFFLINE Q&A DATABASE (11 CATEGORIES)
        ========================================================================= */
+    const QA_CATEGORIES = [
+      { id: 'all', label: 'ทั้งหมด (180)' },
+      { id: 'flight', label: '✈️ บิน/สนามบิน' },
+      { id: 'train', label: '🚄 รถไฟ CRH' },
+      { id: 'hotel', label: '🏨 โรงแรม' },
+      { id: 'place', label: '🗺️ เที่ยว/อู่เจียงจ่าย' },
+      { id: 'didi', label: '🚗 Didi/เดินทาง' },
+      { id: 'food', label: '🍜 อาหาร/สั่งข้าว' },
+      { id: 'shop', label: '🛍️ ช้อป/ของฝาก' },
+      { id: 'pay', label: '💳 จ่ายเงิน/เน็ต' },
+      { id: 'winter', label: '🧥 หน้าหนาว/จัดของ' },
+      { id: 'phrase', label: '🗣️ คำศัพท์จีน' },
+      { id: 'emergency', label: '🚨 ฉุกเฉิน/สุขภาพ' }
+    ];
+
     const OFFLINE_QA = [
-      // Trip & Flight / Train Basics (1-20)
-      { id: 1, cat: '✈️ ไฟลท์บิน', q: 'ไฟลท์ขาไปออกจากสุวรรณภูมิกี่โมง?', a: 'วันที่ 29 ธ.ค. 2026 สายการบิน China Eastern Airlines เที่ยวบิน MU9642 ออก 08:30 น. ถึงคุนหมิง 11:55 น. (Ref: 1622933310710340)' },
-      { id: 2, cat: '✈️ ไฟลท์บิน', q: 'ไฟลท์ขากลับจากคุนหมิงออกกี่โมง?', a: 'วันที่ 4 ม.ค. 2027 สายการบิน China Eastern Airlines เที่ยวบิน MU9635 ออก 08:15 น. ถึงสุวรรณภูมิ 09:50 น. ควรออกจากโรงแรม 05:30 น.' },
-      { id: 3, cat: '✈️ ไฟลท์บิน', q: 'รหัสจองตั๋วเครื่องบินกับรถไฟทั้งหมดมีอะไรบ้าง?', a: '• เครื่องบิน MU9642/MU9635: 1622933310710340\n• รถไฟ 30 ธ.ค.: 1622933415398999\n• รถไฟ 31 ธ.ค.: 1622933415425025\n• รถไฟ 1 ม.ค.: 1622933415425710\n• รถไฟ 2 ม.ค.: 1622933415429631' },
-      { id: 4, cat: '✈️ ไฟลท์บิน', q: 'เวลาที่จีนต่างจากไทยกี่ชั่วโมง?', a: 'เวลาที่จีนเร็วกว่าประเทศไทย 1 ชั่วโมงครับ (เช่น ไทย 08:00 น. = จีน 09:00 น.)' },
-      { id: 5, cat: '✈️ ไฟลท์บิน', q: 'คนไทยไปจีนต้องขอวีซ่าไหม?', a: 'ไม่ต้องขอวีซ่าครับ คนไทยฟรีวีซ่าท่องเที่ยวจีนได้สูงสุด 30 วัน เพียงพกพาสปอร์ตที่เหลืออายุมากกว่า 6 เดือน' },
-      { id: 6, cat: '✈️ ไฟลท์บิน', q: 'กฎพาวเวอร์แบงก์ขึ้นเครื่องบินในจีนคืออะไร?', a: 'ต้องนำติดตัวขึ้นเครื่องเท่านั้น (ห้ามโหลด) ความจุไม่เกิน 20,000 mAh และต้องมีตัวเลขความจุ + โลโก้มาตรฐาน 3C (CCC) ชัดเจนบนตัวเครื่อง' },
-      { id: 7, cat: '🚄 รถไฟ CRH', q: 'วันที่ 30 ธ.ค. รถไฟไปกุ้ยหยางออกกี่โมง?', a: 'ออกจากสถานีคุนหมิงหนาน (昆明南站) เวลา 08:34 น. ถึงกุ้ยหยางเป่ย (贵阳北站) เวลา 11:33 น. ควรถึงสถานี 07:30 น. (Ref: 1622933415398999)' },
-      { id: 8, cat: '🚄 รถไฟ CRH', q: 'วันที่ 31 ธ.ค. รถไฟไปอูเจียงจ่ายออกกี่โมง?', a: 'ออกจากกุ้ยหยางเป่ยเวลา 09:02 น. ถึงสถานีอูเจียงจ่ายเวลา 09:39 น. ใช้เวลาแค่ 37 นาที (Ref: 1622933415425025)' },
-      { id: 9, cat: '🚄 รถไฟ CRH', q: 'วันที่ 1 ม.ค. รถไฟกลับจากอูเจียงจ่ายออกกี่โมง?', a: 'ออกจากสถานีอูเจียงจ่ายเวลา 14:35 น. ถึงกุ้ยหยางเป่ยเวลา 15:18 น. (Ref: 1622933415425710)' },
-      { id: 10, cat: '🚄 รถไฟ CRH', q: 'วันที่ 2 ม.ค. รถไฟกลับคุนหมิงออกกี่โมง?', a: 'ออกจากกุ้ยหยางเป่ยเวลา 17:58 น. ถึงคุนหมิงหนานเวลา 20:49 น. (Ref: 1622933415429631)' },
-      { id: 11, cat: '🚄 รถไฟ CRH', q: 'ขึ้นรถไฟความเร็วสูงจีนต้องแลกตั๋วกระดาษไหม?', a: 'ไม่ต้องแลกครับ ใช้พาสปอร์ตตัวจริงสแกนที่ช่องตรวจตั๋ว (Manual / 人工通道) ได้เลย แนะนำเก็บภาพ Booking Ref ไว้ดูเลขขบวนและที่นั่ง' },
-      { id: 12, cat: '🚄 รถไฟ CRH', q: 'ควรไปถึงสถานีรถไฟจีนก่อนกี่นาที?', a: 'อย่างน้อย 45–60 นาที เพราะต้องตรวจพาสปอร์ต สแกนกระเป๋า และเดินหาเกต (สถานีใหญ่ ประตูปิดก่อนรถออก 5 นาที)' },
-      { id: 13, cat: '🚄 รถไฟ CRH', q: 'กระเป๋าเดินทางใบใหญ่เอาขึ้นรถไฟความเร็วสูงได้ไหม?', a: 'เอาขึ้นได้ครับ มีชั้นวางกระเป๋าใบใหญ่ที่ท้ายตู้โดยสารและช่องเหนือศีรษะ แนะนำรีบขึ้นเพื่อจองที่วางท้ายตู้' },
-      { id: 14, cat: '🚄 รถไฟ CRH', q: 'ของอะไรห้ามเอาขึ้นรถไฟจีน?', a: 'ห้ามมีด กรรไกร สเปรย์อัดแก๊สเกิน 120–150 มล. ไฟแช็กเกิน 2 อัน และแอลกอฮอล์ความเข้มข้นสูง' },
-      { id: 15, cat: '🚄 รถไฟ CRH', q: 'บนรถไฟ CRH มีน้ำร้อนและห้องน้ำไหม?', a: 'มีทั้งห้องน้ำและตู้น้ำร้อนฟรีอยู่บริเวณรอยต่อระหว่างตู้โดยสาร สามารถพกมาม่าคัพหรือกระติกน้ำไปเติมได้ครับ' },
-      { id: 16, cat: '🚕 การเดินทาง', q: 'ไปกัน 5 คน เรียกรถ Didi ยังไง?', a: 'รถแท็กซี่/Didi ธรรมดานั่งได้สูงสุด 4 คนครับ สำหรับ 5 คนให้เรียก "รถ 6 ที่นั่ง (Six-seater / 商务车)" หรือกดเรียก Didi ธรรมดา 2 คันพร้อมกัน (ถ้ามีกระเป๋าใหญ่ 5 ใบ แนะนำ 2 คันสะดวกสุด)' },
-      { id: 17, cat: '🚕 การเดินทาง', q: 'ใช้แอปอะไรเรียกรถและดูแผนที่ในจีน?', a: 'เรียกรถใช้ Didi (เปิดใน Alipay ได้เลย ไม่ต้องโหลดแอปแยก) และแผนที่ใช้ Gaode Map (Amap / 高德地图) แม่นยำกว่า Google Maps' },
-      { id: 18, cat: '🚕 การเดินทาง', q: 'ขึ้นรถไฟฟ้าใต้ดิน (Metro) ในจีนจ่ายเงินยังไง?', a: 'เปิดแอป Alipay → กดเมนู Transport (出行) → เปิดบัตร Metro ของเมืองคุนหมิงหรือกุ้ยหยาง แล้วสแกน QR ตอนเข้า-ออกได้เลย' },
-      { id: 19, cat: '🚕 การเดินทาง', q: 'จากสนามบินคุนหมิงไป Fumanjia LOFT ไกลไหม?', a: 'ประมาณ 40–45 นาทีโดยรถ Didi โรงแรมอยู่ใกล้สถานีรถไฟคุนหมิงหนาน เพื่อความสะดวกเช้าวันที่ 30 ธ.ค.' },
-      { id: 20, cat: '🚕 การเดินทาง', q: 'จากสถานีกุ้ยหยางเป่ยไป Yihua Yisu Hostel ไกลไหม?', a: 'นั่ง Didi ประมาณ 20–25 นาที (~30–40 หยวน/คัน) สะดวกกว่านั่ง Metro เพราะมีกระเป๋าเดินทางครับ' },
+      // ==================== 1. FLIGHT / AIRPORT (1-15) ====================
+      { id: 1, cat: 'flight', q: 'ไฟลท์ขาไปออกจากสุวรรณภูมิกี่โมง?', a: 'วันที่ 29 ธ.ค. 2026 สายการบิน China Eastern Airlines เที่ยวบิน MU9642 ออก 08:30 น. ถึงคุนหมิง 11:55 น. (Ref: 1622933310710340)' },
+      { id: 2, cat: 'flight', q: 'ไฟลท์ขากลับจากคุนหมิงออกกี่โมง?', a: 'วันที่ 4 ม.ค. 2027 สายการบิน China Eastern Airlines เที่ยวบิน MU9635 ออก 08:15 น. ถึงสุวรรณภูมิ 09:50 น. ควรออกจากโรงแรม 05:30 น.' },
+      { id: 3, cat: 'flight', q: 'รหัสจองตั๋วเครื่องบินกับรถไฟทั้งหมดมีอะไรบ้าง?', a: '• เครื่องบิน MU9642/MU9635: 1622933310710340\n• รถไฟ 30 ธ.ค.: 1622933415398999\n• รถไฟ 31 ธ.ค.: 1622933415425025\n• รถไฟ 1 ม.ค.: 1622933415425710\n• รถไฟ 2 ม.ค.: 1622933415429631' },
+      { id: 4, cat: 'flight', q: 'เวลาที่จีนต่างจากไทยกี่ชั่วโมง?', a: 'เวลาที่จีนเร็วกว่าประเทศไทย 1 ชั่วโมงครับ (เช่น ไทย 08:00 น. = จีน 09:00 น.)' },
+      { id: 5, cat: 'flight', q: 'คนไทยไปจีนต้องขอวีซ่าไหม?', a: 'ไม่ต้องขอวีซ่าครับ คนไทยฟรีวีซ่าท่องเที่ยวจีนได้สูงสุด 30 วัน เพียงพกพาสปอร์ตที่เหลืออายุมากกว่า 6 เดือน' },
+      { id: 6, cat: 'flight', q: 'กฎพาวเวอร์แบงก์ขึ้นเครื่องบินในจีนคืออะไร?', a: 'ต้องนำติดตัวขึ้นเครื่องเท่านั้น (ห้ามโหลดใต้ท้องเครื่อง) ความจุไม่เกิน 20,000 mAh และต้องมีตัวเลขความจุ + โลโก้มาตรฐาน 3C (CCC) ชัดเจนบนตัวเครื่อง' },
+      { id: 7, cat: 'flight', q: 'สนามบินคุนหมิงชื่อภาษาจีนว่าอะไร?', a: 'สนามบินคุนหมิงฉางสุ่ย (Kunming Changshui International Airport)', zh: '昆明长水国际机场' },
+      { id: 8, cat: 'flight', q: 'ผ่าน ตม. จีนที่คุนหมิงต้องกรอกใบอะไรไหม?', a: 'ต้องกรอกใบ Arrival Card สีฟ้าที่สนามบิน (หรือสแกน QR กรอกออนไลน์) และสแกนลายนิ้วมือทั้ง 10 นิ้วที่ตู้คีออสก์ก่อนเข้าช่อง ตม.' },
+      { id: 9, cat: 'flight', q: 'ต้องเตรียมเอกสารอะไรให้ ตม. จีนดู?', a: 'พาสปอร์ต, ใบจองตั๋วเครื่องบินขากลับ (MU9635 วันที่ 4 ม.ค.) และใบจองโรงแรมคืนแรก (Fumanjia LOFT) เปิดโชว์จากแอปนี้ได้เลย' },
+      { id: 10, cat: 'flight', q: 'ขากลับจากคุนหมิงควรถึงสนามบินกี่โมง?', a: 'ควรถึงสนามบินคุนหมิงฉางสุ่ยประมาณ 06:00–06:15 น. (ก่อนเครื่องออก 2 ชม.) เพราะตรวจสัมภาระและ ตม. ค่อนข้างละเอียด' },
+      { id: 11, cat: 'flight', q: 'ไฟแช็กและไม้ขีดไฟเอาขึ้นเครื่องในจีนได้ไหม?', a: 'ไม่ได้เด็ดขาดครับ ทั้งถือขึ้นเครื่องและโหลดใต้ท้องเครื่อง ห้ามนำเข้าสนามบินจีน' },
+      { id: 12, cat: 'flight', q: 'ของเหลวถือขึ้นเครื่องได้ไม่เกินเท่าไหร่?', a: 'ขวดละไม่เกิน 100 มล. รวมกันไม่เกิน 1,000 มล. ใส่ถุงซิปล็อกใสให้เรียบร้อย (ถ้าเกินให้โหลดลงกระเป๋าใหญ่)' },
+      { id: 13, cat: 'flight', q: 'กระเป๋าเดินทางถือขึ้นเครื่อง China Eastern ได้กี่กิโล?', a: 'ปกติถือขึ้นเครื่องได้ 1 ใบไม่เกิน 8 กก. และโหลดใต้ท้องเครื่องได้ 1 ใบ (23 กก.) แนะนำเช็กหน้าตั๋วอีกครั้งก่อนแพ็กของ' },
+      { id: 14, cat: 'flight', q: 'ภาษาจีนคำว่า ประตูขึ้นเครื่องอยู่ไหน?', a: 'เติงจีโข่ว ไจ้หน่าหลี่? (ประตูขึ้นเครื่องอยู่ไหน?)', zh: '登机口在哪里？' },
+      { id: 15, cat: 'flight', q: 'ภาษาจีนคำว่า กระเป๋าเดินทางหาย / รับกระเป๋าที่ไหน?', a: 'ฉวี่สิงหลี่ ไจ้หน่าหลี่? (จุดรับกระเป๋าอยู่ไหน?)', zh: '取行李在哪里？' },
 
-      // Hotels & Check-in (21-35)
-      { id: 21, cat: '🏨 ที่พัก', q: 'คืนที่ 1 (29 ธ.ค.) พักโรงแรมไหน?', a: 'Fumanjia LOFT | Taofang Hotel (富满家LOFT酒店 昆明高铁南站店) อยู่ใกล้สถานีรถไฟคุนหมิงหนาน Ref: 1622932788244284' },
-      { id: 22, cat: '🏨 ที่พัก', q: 'คืนที่ 2 (30 ธ.ค.) และคืนที่ 4 (1 ม.ค.) พักที่ไหน?', a: 'Yihua Yisu Hostel (怡华驿宿客栈) เขตหนานหมิง กุ้ยหยาง เช็กอินได้ตั้งแต่ 12:00 น. Ref: 1622932788614221' },
-      { id: 23, cat: '🏨 ที่พัก', q: 'Yihua Yisu Hostel ใกล้ที่เที่ยวไหนบ้าง?', a: 'ทำเลดีมากครับ ห่างหอเจี่ยซิ่วแค่ 500 ม. (เดิน 5 นาที), ห่างตลาดกลางคืนชิงอวิ๋น 1 กม. (เดิน 12 นาที / Didi 5 นาที), ห่างหมินเชิงลู่ 1.5 กม.' },
-      { id: 24, cat: '🏨 ที่พัก', q: 'ทางเข้า Yihua Yisu Hostel หายากไหม?', a: 'อยู่ในซอย Xinglong East Alley แนะนำเปิด Taxi Card ในแอปให้คนขับดู หรือทัก WeChat ให้พนักงานที่พักออกมารับและช่วยยกกระเป๋าครับ' },
-      { id: 25, cat: '🏨 ที่พัก', q: 'คืนที่ 3 (31 ธ.ค.) พักที่ไหน?', a: 'Zunyi Wujiang Zhai Yanbang Inn (遵义乌江寨盐帮客栈) ตั้งอยู่ด้านในหมู่บ้านอูเจียงจ่าย Ref: 1622932788244284' },
-      { id: 26, cat: '🏨 ที่พัก', q: 'คืนที่ 5–6 (2–4 ม.ค.) พักที่ไหน?', a: 'Kunming Ange City Walk Inn / Ange Hotel (昆明安格酒店 火车站官南大道店) Ref: 1622932788820669' },
-      { id: 27, cat: '🏨 ที่พัก', q: 'โรงแรมที่จีนมีไดร์เป่าผมและปลั๊กไฟไหม?', a: 'มีไดร์เป่าผมครบ ปลั๊กไฟจีนส่วนใหญ่เสียบขาแบน 2 ขาแบบไทยได้เลย แต่แนะนำพกปลั๊กพ่วงหรือหัวแปลง Universal ติดไปด้วย' },
-      { id: 28, cat: '🏨 ที่พัก', q: 'ฝากกระเป๋าที่โรงแรมก่อนเช็กอินหรือหลังเช็กเอาต์ได้ไหม?', a: 'ได้ทุกแห่งครับ โรงแรมจีนมีบริการรับฝากกระเป๋าฟรีทั้งก่อนเช็กอินและหลังเช็กเอาต์' },
-      { id: 29, cat: '🏨 ที่พัก', q: 'วันที่ 31 ธ.ค. ควรเอากระเป๋าใหญ่ไปอูเจียงจ่ายไหม?', a: 'ถ้าฝากกระเป๋าใหญ่ไว้ที่ Yihua Yisu Hostel แล้วแบ่งชุด 1 คืนใส่เป้เล็กไปอูเจียงจ่ายจะเดินสบายมากครับ แต่ถ้าเอาไปก็มีพนักงานหมู่บ้านช่วยขนให้' },
-      { id: 30, cat: '🏨 ที่พัก', q: 'โรงแรมจีนมีน้ำดื่มฟรีไหม?', a: 'มีน้ำดื่มขวดฟรีให้วันละ 2 ขวดต่อห้อง และมีกาต้มน้ำร้อนทุกห้องครับ' },
-      { id: 31, cat: '🏨 ที่พัก', q: 'พักที่ Yanbang Inn อูเจียงจ่ายต้องซื้อบัตรเข้าหมู่บ้านไหม?', a: 'บัตรเข้าชมทั้งวัน (All-day pass) ปกติ 150 หยวน แต่แขกที่พักโรงแรมในหมู่บ้านมักรวมบัตรเข้าและรถรับส่งฟรีแล้ว ให้ลงทะเบียนสแกนหน้าที่ศูนย์บริการนักท่องเที่ยวตอนเช็กอิน ส่วนการเดินทางจากสถานีรถไฟ นั่งรถชัตเทิลอุทยาน 10 หยวน (~20 นาที ถึง West Gate) หรือแท็กซี่ ~30 หยวนครับ' },
-      { id: 32, cat: '🏨 ที่พัก', q: 'เช็กอินโรงแรมจีนต้องใช้อะไรบ้าง?', a: 'ใช้พาสปอร์ตตัวจริงของทุกคนที่เข้าพัก (ทั้ง 5 ท่าน) เพื่อลงทะเบียนตำรวจท้องถิ่นครับ' },
-      { id: 33, cat: '🏨 ที่พัก', q: 'Wi-Fi โรงแรมจีนเล่น LINE / Facebook / Google ได้ไหม?', a: 'ไม่ได้ครับเพราะติดบล็อก หากจะเล่น LINE/IG/Google ต้องใช้ eSIM ท่องเที่ยว/โรมมิ่งไทย หรือเปิด VPN' },
-      { id: 34, cat: '🏨 ที่พัก', q: 'น้ำประปาในโรงแรมจีนดื่มได้ไหม?', a: 'ไม่ควรดื่มจากก๊อกโดยตรงครับ ให้ดื่มน้ำขวดหรือต้มสุกก่อน' },
-      { id: 35, cat: '🏨 ที่พัก', q: 'งบค่าใช้จ่ายหลักที่จองแล้วรวมทั้งหมดเท่าไหร่?', a: 'รวมตั๋วเครื่องบิน + รถไฟ 4 ขบวน + ที่พัก 6 คืน ประมาณ 82,317 บาทสำหรับ 5 ท่าน (เฉลี่ยราว 16,500–17,000 บาท/คน)' },
+      // ==================== 2. CRH TRAIN (16-30) ====================
+      { id: 16, cat: 'train', q: 'วันที่ 30 ธ.ค. รถไฟไปกุ้ยหยางออกกี่โมง?', a: 'ออกจากสถานีคุนหมิงหนาน (昆明南站) เวลา 08:34 น. ถึงกุ้ยหยางเป่ย (贵阳北站) เวลา 11:33 น. ควรถึงสถานี 07:30 น. (Ref: 1622933415398999)' },
+      { id: 17, cat: 'train', q: 'วันที่ 31 ธ.ค. รถไฟไปอูเจียงจ่ายออกกี่โมง?', a: 'ออกจากกุ้ยหยางเป่ยเวลา 09:02 น. ถึงสถานีอูเจียงจ่ายเวลา 09:39 น. ใช้เวลาแค่ 37 นาที (Ref: 1622933415425025)' },
+      { id: 18, cat: 'train', q: 'วันที่ 1 ม.ค. รถไฟกลับจากอูเจียงจ่ายออกกี่โมง?', a: 'ออกจากสถานีอูเจียงจ่ายเวลา 14:35 น. ถึงกุ้ยหยางเป่ยเวลา 15:18 น. (Ref: 1622933415425710)' },
+      { id: 19, cat: 'train', q: 'วันที่ 2 ม.ค. รถไฟกลับคุนหมิงออกกี่โมง?', a: 'ออกจากกุ้ยหยางเป่ยเวลา 17:58 น. ถึงคุนหมิงหนานเวลา 20:49 น. (Ref: 1622933415429631)' },
+      { id: 20, cat: 'train', q: 'ขึ้นรถไฟความเร็วสูงจีนต้องแลกตั๋วกระดาษไหม?', a: 'ไม่ต้องแลกครับ ใช้พาสปอร์ตตัวจริงสแกนที่ช่องตรวจตั๋วที่มีพนักงาน (Manual / 人工通道) ได้เลย แนะนำแคปหน้าจอเลขขบวนและที่นั่งไว้ดู' },
+      { id: 21, cat: 'train', q: 'ควรไปถึงสถานีรถไฟจีนก่อนกี่นาที?', a: 'อย่างน้อย 45–60 นาที เพราะต้องตรวจพาสปอร์ต สแกนกระเป๋า และเดินหาเกต (ประตูกั้นชานชาลาจะปิดก่อนรถออก 5 นาที)' },
+      { id: 22, cat: 'train', q: 'กระเป๋าเดินทางใบใหญ่เอาขึ้นรถไฟความเร็วสูงได้ไหม?', a: 'เอาขึ้นได้ครับ มีชั้นวางกระเป๋าใบใหญ่ที่ท้ายตู้โดยสารและช่องเหนือศีรษะ แนะนำรีบเข้าแถวเพื่อจองที่วางท้ายตู้' },
+      { id: 23, cat: 'train', q: 'ของอะไรห้ามเอาขึ้นรถไฟจีน?', a: 'ห้ามมีด กรรไกร สเปรย์อัดแก๊สเกิน 120–150 มล. ไฟแช็กเกิน 2 อัน และแอลกอฮอล์ความเข้มข้นสูง' },
+      { id: 24, cat: 'train', q: 'บนรถไฟ CRH มีน้ำร้อนและห้องน้ำไหม?', a: 'มีทั้งห้องน้ำและตู้น้ำร้อนฟรีอยู่บริเวณรอยต่อระหว่างตู้โดยสาร สามารถพกมาม่าคัพหรือกระติกน้ำไปเติมได้ครับ' },
+      { id: 25, cat: 'train', q: 'ดูเลขตู้โดยสาร (Car) กับเลขที่นั่งยังไง?', a: 'ดูบนจอบอร์ดหรือหน้าตั๋ว: 车厢 (เชอเซียง) = เลขตู้โดยสาร, 座位 (จั้วเว่ย) = เลขที่นั่ง (A/F ริมหน้าต่าง, C/D ริมทางเดิน)' },
+      { id: 26, cat: 'train', q: 'บนรถไฟ CRH มีปลั๊กชาร์จแบตไหม?', a: 'มีปลั๊กไฟใต้เบาะนั่งหรือระหว่างเบาะเกือบทุกแถวครับ สามารถเสียบชาร์จมือถือได้ตลอดทาง' },
+      { id: 27, cat: 'train', q: 'ถ้าตกรถไฟ CRH ต้องทำยังไง?', a: 'รีบไปเคาน์เตอร์เปลี่ยนตั๋ว (改签) ในสถานีพร้อมพาสปอร์ต สามารถเปลี่ยนเป็นขบวนถัดไปในวันเดียวกันได้ฟรี 1 ครั้ง (ถ้ามีที่ว่าง)' },
+      { id: 28, cat: 'train', q: 'สถานีคุนหมิงหนาน / กุ้ยหยางเป่ย / อูเจียงจ่าย ชื่อจีนว่าอะไร?', a: '• คุนหมิงหนาน: 昆明南站\n• กุ้ยหยางเป่ย: 贵阳北站\n• อูเจียงจ่าย: 乌江寨站', zh: '昆明南站 / 贵阳北站 / 乌江寨站' },
+      { id: 29, cat: 'train', q: 'ภาษาจีนคำว่า ช่องตรวจตั๋ว (เกต) อยู่ไหน?', a: 'เจี่ยนเพี่ยวโข่ว ไจ้หน่าหลี่? (ช่องตรวจตั๋วอยู่ไหน?)', zh: '检票口在哪里？' },
+      { id: 30, cat: 'train', q: 'ภาษาจีนคำว่า ช่องพนักงานตรวจพาสปอร์ตอยู่ไหน?', a: 'เหรินกงทงเต้า ไจ้หน่าหลี่? (ช่องตรวจตั๋วพนักงานอยู่ไหน?)', zh: '人工通道在哪里？' },
 
-      // Attractions & Highlights (36-52)
-      { id: 36, cat: '🗺️ ที่เที่ยว', q: 'ถนนหมินเชิงลู่ (Minsheng Road) มีอะไรน่าสนใจ?', a: 'เป็นถนนของกินท้องถิ่นชื่อดังของกุ้ยหยาง มีมันฝรั่งทอดกรอบ เต้าหู้ย่าง ไอศกรีมน้ำแข็งไส ป้ายไฟสวยๆ และรูปปั้นน้องมันฝรั่งให้ถ่ายรูป' },
-      { id: 37, cat: '🗺️ ที่เที่ยว', q: 'ถนนไท่ผิงลู่ (Taiping Road) อยู่ใกล้หมินเชิงลู่ไหม?', a: 'ใกล้มากครับ เดินต่อจากหมินเชิงลู่แค่ ~500 เมตร (5–7 นาที) เป็นย่านคาเฟ่และสตรีทฟู้ดริมคลอง บรรยากาศชิคๆ ถ่ายรูปสวย' },
-      { id: 38, cat: '🗺️ ที่เที่ยว', q: 'ตลาดกลางคืนชิงอวิ๋น (Qingyun Market) ปิดกี่โมง?', a: 'เปิดคึกคักตั้งแต่เย็นถึงประมาณ 23:00–00:00 น. มีทั้งโซนในร่มและกลางแจ้ง ของกิน คาเฟ่ ร้านของน่ารักๆ เยอะมาก และอยู่ใกล้โรงแรมแค่ 1 กม.' },
-      { id: 39, cat: '🗺️ ที่เที่ยว', q: 'หมู่บ้านอูเจียงจ่าย (Wujiangzhai) มีกิจกรรมไฮไลท์อะไรบ้าง?', a: '• 16:30–18:40: โชว์ตู๋จู๋เพียว (ยืนบนไม้ไผ่ท่อนเดียว) ริมน้ำ + พิธีเปิดไฟหมู่บ้าน (~18:30–19:00)\n• 19:30–21:30: ตู๋จู๋เพียวไฟกลางคืน, น้ำพุเต้นระบำ & โดรน, ตีดอกไม้ไฟเหล็ก (打铁花), ขบวนโคมปลา & รอบกองไฟ (จุดชมสวยสุด: เกาะหุยหลงเต่า)\n• 23:30–00:30 (31 ธ.ค.): ดนตรีสด, โดรนเคาท์ดาวน์ & พลุกลางแม่น้ำ\n• เช้าวันถัดไป: ล่องเรือพายผ่านม่านหมอก' },
-      { id: 40, cat: '🗺️ ที่เที่ยว', q: 'โชว์โดรนและเคาท์ดาวน์คืน 31 ธ.ค. ที่อูเจียงจ่ายมีกี่โมง?', a: 'ตารางคาดการณ์คืน 31 ธ.ค.:\n• 16:30–18:40: ตู๋จู๋เพียว + เปิดไฟหมู่บ้าน (~18:30–19:00)\n• 19:30–21:30: โชว์หลัก (โดรน, น้ำพุ, ตีดอกไม้ไฟเหล็ก 打铁花, โคมปลา, รอบกองไฟ)\n• 23:30–00:30: ดนตรีสด, โดรนเคาท์ดาวน์เที่ยงคืน & พลุกลางแม่น้ำ\n*เช็กตารางโชว์จริงใน WeChat "乌江寨服务" อีกครั้งครับ' },
-      { id: 41, cat: '🗺️ ที่เที่ยว', q: 'ล่องเรือยามเช้าที่อูเจียงจ่ายราคาเท่าไหร่?', a: 'ประมาณ 60 หยวน/คนครับ แนะนำไปช่วงเช้า 08:30–09:30 น. คนน้อยและมีม่านหมอกสวยมาก' },
-      { id: 42, cat: '🗺️ ที่เที่ยว', q: 'หอเจี่ยซิ่ว (Jiaxiu Pavilion) ไปช่วงไหนสวยสุด?', a: 'ช่วงเย็น 17:30–19:30 น. ตอนเริ่มเปิดไฟสะท้อนน้ำสวยมากครับ และห่างจาก Yihua Yisu Hostel แค่ 500 เมตร' },
-      { id: 43, cat: '🗺️ ที่เที่ยว', q: 'วันที่ 3 ม.ค. ที่คุนหมิงไปเที่ยวไหนแบบชิลๆ ดี?', a: 'แนะนำสวนทะเลสาบมรกต (翠湖公园 / Green Lake) ดูนกนางนวลอพยพหน้าหนาว ต่อด้วยถนนเก่าคุนหมิง (昆明老街) และจิบชา/ช้อปปิ้งย่าน Nanping Street' },
-      { id: 44, cat: '🗺️ ที่เที่ยว', q: 'ในกุ้ยหยางมีห้างอุ่นๆ ไว้หลบลมหนาวไหม?', a: 'มีห้าง Guiyang MixC (贵阳万象城) และห้างแถว Penshuichi (喷水池) สวยทันสมัย มี Pop Mart, Heytea, Chagee ครบครับ' },
-      { id: 45, cat: '🗺️ ที่เที่ยว', q: 'ตึกขาวฮวาโกว่หยวน (White Palace) ไปยังไง?', a: 'เรียก Didi จากโรงแรมไปประมาณ 15 นาที ลงริมบึงหน้าตึกขาว ถ่ายรูปตอนเปิดไฟช่วง 19:00–21:00 น. ไม่ต้องเดินเยอะครับ' },
-      { id: 46, cat: '🗺️ ที่เที่ยว', q: 'เมืองโบราณชิงเหยียน (Qingyan) ไกลจากกุ้ยหยางไหม?', a: 'นั่ง Didi ประมาณ 35–40 นาทีครับ ถ้าวันที่ 2 ม.ค. อยากออกไปเที่ยวก่อนขึ้นรถไฟ 17:58 น. สามารถไปช่วงเช้าได้' },
-      { id: 47, cat: '🗺️ ที่เที่ยว', q: 'ปราสาทหินเย่หลางกู่ (Yelang Valley) อยู่ทางเดียวกับชิงเหยียนไหม?', a: 'อยู่โซนเดียวกัน (เขตหัวซี) ห่างกันแค่ 15–20 นาทีครับ' },
-      { id: 48, cat: '🗺️ ที่เที่ยว', q: 'ซื้อของฝากอะไรดีจากคุนหมิงและกุ้ยโจว?', a: 'คุนหมิง: ขนมเค้กดอกกุหลาบ (鲜花饼), ชาผู่เอ๋อร์ | กุ้ยโจว: พริกเผาเหล่ากันมา, ขนมถั่วตัด, ของที่ระลึกเครื่องเงินชาวเหมียว' },
-      { id: 49, cat: '🗺️ ที่เที่ยว', q: 'อาหารขึ้นชื่อกุ้ยหยางมีอะไรบ้าง?', a: 'ปลากะพงต้มซุปเปรี้ยว (酸汤鱼), ก๋วยเตี๋ยวเนื้อ/แกะ (羊肉粉), ซือวาหวา (丝娃娃 แป้งห่อผัก), เต้าหู้ย่าง, มันฝรั่งทอดคลุกผงหมาล่า' },
-      { id: 50, cat: '🗺️ ที่เที่ยว', q: 'อาหารกุ้ยโจวเผ็ดไหม?', a: 'ค่อนข้างเผ็ดและเปรี้ยวครับ ถ้าไม่ทานเผ็ดให้โชว์คำว่า "不要辣 (ปู๋เย่าล่า)" หรือเผ็ดน้อย "微辣 (เวยล่า)" ทุกครั้ง' },
-      { id: 51, cat: '🗺️ ที่เที่ยว', q: 'อาหารขึ้นชื่อคุนหมิงมีอะไรบ้าง?', a: 'ขนมจีนข้ามสะพาน (过桥米线), หม้อไฟเห็ดป่า (野生菌火锅), เป็ดย่างอี๋เหลียง และเค้กดอกกุหลาบอบสด' },
-      { id: 52, cat: '🗺️ ที่เที่ยว', q: 'ร้านชานมดังๆ ในจีนมีอะไรบ้าง?', a: 'CHAGEE (霸王茶姬), HEYTEA (喜茶), Mixue (蜜雪冰城 ราคาถูกมาก), Luckin Coffee (瑞幸咖啡) สั่งผ่าน Alipay mini program ได้เลย' },
+      // ==================== 3. HOTELS (31-45) ====================
+      { id: 31, cat: 'hotel', q: 'คืนที่ 1 (29 ธ.ค.) พักโรงแรมไหน?', a: 'Fumanjia LOFT | Taofang Hotel ใกล้สถานีรถไฟคุนหมิงหนาน Ref: 1622932788244284', zh: '富满家LOFT酒店(昆明高铁南站店)' },
+      { id: 32, cat: 'hotel', q: 'คืนที่ 2 (30 ธ.ค.) และคืนที่ 4 (1 ม.ค.) พักที่ไหน?', a: 'Yihua Yisu Hostel เขตหนานหมิง กุ้ยหยาง เช็กอินได้ตั้งแต่ 12:00 น. Ref: 1622932788614221', zh: '怡华驿宿客栈' },
+      { id: 33, cat: 'hotel', q: 'Yihua Yisu Hostel ใกล้ที่เที่ยวไหนบ้าง?', a: 'ทำเลดีมากครับ ห่างหอเจี่ยซิ่วแค่ 500 ม. (เดิน 5 นาที), ห่างตลาดกลางคืนชิงอวิ๋น 1 กม. (เดิน 12 นาที / Didi 5 นาที), ห่างหมินเชิงลู่ 1.5 กม.' },
+      { id: 34, cat: 'hotel', q: 'ทางเข้า Yihua Yisu Hostel หายากไหม?', a: 'อยู่ในซอย Xinglong East Alley แนะนำเปิด Taxi Card ในแอปให้คนขับดู หรือทัก WeChat ให้พนักงานที่พักออกมารับและช่วยยกกระเป๋าครับ' },
+      { id: 35, cat: 'hotel', q: 'คืนที่ 3 (31 ธ.ค.) พักที่ไหน?', a: 'Zunyi Wujiang Zhai Yanbang Inn ตั้งอยู่ด้านในหมู่บ้านอูเจียงจ่าย Ref: 1622932788244284', zh: '遵义乌江寨盐帮客栈' },
+      { id: 36, cat: 'hotel', q: 'คืนที่ 5–6 (2–4 ม.ค.) พักที่ไหน?', a: 'Kunming Ange City Walk Inn / Ange Hotel คุนหมิง Ref: 1622932788820669', zh: '昆明安格酒店(火车站官南大道店)' },
+      { id: 37, cat: 'hotel', q: 'โรงแรมที่จีนมีไดร์เป่าผมและปลั๊กไฟไหม?', a: 'มีไดร์เป่าผมครบ ปลั๊กไฟจีนส่วนใหญ่เสียบขาแบน 2 ขาแบบไทยได้เลย แต่แนะนำพกปลั๊กพ่วงหรือหัวแปลง Universal ติดไปด้วย' },
+      { id: 38, cat: 'hotel', q: 'ฝากกระเป๋าที่โรงแรมก่อนเช็กอินหรือหลังเช็กเอาต์ได้ไหม?', a: 'ได้ทุกแห่งครับ โรงแรมจีนมีบริการรับฝากกระเป๋าฟรีทั้งก่อนเช็กอินและหลังเช็กเอาต์' },
+      { id: 39, cat: 'hotel', q: 'วันที่ 31 ธ.ค. ควรเอากระเป๋าใหญ่ไปอูเจียงจ่ายไหม?', a: 'ถ้าฝากกระเป๋าใหญ่ไว้ที่ Yihua Yisu Hostel แล้วแบ่งชุด 1 คืนใส่เป้เล็กไปอูเจียงจ่ายจะเดินสบายมากครับ แต่ถ้าเอาไปก็มีพนักงานหมู่บ้านช่วยขนให้' },
+      { id: 40, cat: 'hotel', q: 'เช็กอินโรงแรมจีนต้องใช้อะไรบ้าง?', a: 'ใช้พาสปอร์ตตัวจริงของทุกคนที่เข้าพัก (ทั้ง 5 ท่าน) เพื่อลงทะเบียนตำรวจท้องถิ่นครับ' },
+      { id: 41, cat: 'hotel', q: 'น้ำประปาในโรงแรมจีนดื่มได้ไหม?', a: 'ไม่ควรดื่มจากก๊อกโดยตรงครับ โรงแรมมีน้ำดื่มขวดฟรีให้ทุกวันและมีกาต้มน้ำร้อนทุกห้อง' },
+      { id: 42, cat: 'hotel', q: 'ภาษาจีนคำว่า ขอเช็กอินโรงแรม', a: 'หว่อเย่าป้านหลี่รู่จู้ (ต้องการเช็กอินครับ/ค่ะ)', zh: '我要办理入住' },
+      { id: 43, cat: 'hotel', q: 'ภาษาจีนคำว่า ขอเช็กเอาต์โรงแรม', a: 'หว่อเย่าทุ่ยฝาง (ต้องการเช็กเอาต์ครับ/ค่ะ)', zh: '我要退房' },
+      { id: 44, cat: 'hotel', q: 'ภาษาจีนคำว่า ขอฝากกระเป๋าหน่อยได้ไหม?', a: 'เข่ออี่จี้ฉุนสิงหลี่มะ? (ขอฝากกระเป๋าหน่อยได้ไหม?)', zh: '可以寄存行李吗？' },
+      { id: 45, cat: 'hotel', q: 'ภาษาจีนคำว่า ขอผ้าเช็ดตัวเพิ่ม / รหัส Wi-Fi คืออะไร?', a: 'ขอผ้าเช็ดตัวเพิ่ม: 请多给我两条毛巾 | รหัส Wi-Fi: Wi-Fi密码是什么？', zh: '请多给我两条毛巾 / Wi-Fi密码是什么？' },
 
-      // Weather, Money & Connectivity (53-70)
-      { id: 53, cat: '❄️ อากาศ', q: 'ปลาย ธ.ค. – ต้น ม.ค. ที่คุนหมิงอากาศหนาวไหม?', a: 'เย็นสบายถึงหนาวครับ กลางวันแดดออก ~13–17°C แต่เช้าและค่ำ ~3–7°C ควรใส่เสื้อคลุมแบบถอดสวมง่าย (Layering)' },
-      { id: 54, cat: '❄️ อากาศ', q: 'ปลาย ธ.ค. – ต้น ม.ค. ที่กุ้ยหยางและอูเจียงจ่ายหนาวแค่ไหน?', a: 'หนาวชื้นและลมแรงกว่าคุนหมิงครับ อุณหภูมิประมาณ 2–10°C โดยเฉพาะริมน้ำอูเจียงจ่ายตอนกลางคืน ต้องมีเสื้อขนเป็ด ผ้าพันคอ ถุงมือ และแผ่นแปะร้อน' },
-      { id: 55, cat: '❄️ อากาศ', q: 'รองเท้าแบบไหนเหมาะกับทริปนี้?', a: 'รองเท้าผ้าใบพื้นหนากันลื่นครับ เพราะในอูเจียงจ่ายเป็นทางเดินหิน อาจเปียกชื้นจากหมอกหรือฝนปรอย' },
-      { id: 56, cat: '💳 การเงิน', q: 'ในจีนใช้เงินสดได้ไหม?', a: 'ใช้ได้ตามกฎหมายแต่ร้านเล็กๆ มักไม่มีเงินทอน แนะนำใช้ Alipay / WeChat Pay เป็นหลัก และพกเงินสดหยวนติดตัวไว้ ~300–500 หยวนเผื่อฉุกเฉิน' },
-      { id: 57, cat: '💳 การเงิน', q: 'Alipay ผูกบัตรไทยเสียค่าธรรมเนียมไหม?', a: 'ยอดไม่เกิน 200 หยวนต่อครั้ง "ฟรีค่าธรรมเนียม 0%" ถ้ายอดเกิน 200 หยวนจะมีค่าธรรมเนียม 3% จาก Alipay (แนะนำใช้บัตร Travel Card เช่น YouTrip / Planet / Krungthai Travel)' },
-      { id: 58, cat: '💳 การเงิน', q: 'ต้องยืนยันตัวตน Alipay ก่อนไปไหม?', a: 'ต้องทำตั้งแต่ที่ไทยเลยครับ ถ่ายรูปพาสปอร์ตและสแกนหน้าในแอป Alipay ให้เรียบร้อย จะได้ไม่ติดลิมิตตอนจ่ายเงินหน้างาน' },
-      { id: 59, cat: '💳 การเงิน', q: 'เรทแลกเงิน 1 หยวนประมาณกี่บาท?', a: 'ประมาณ 4.6–4.8 บาทครับ สามารถกดสลับไปแท็บ "💱 แปลงเงิน ¥↔฿" ด้านบนเพื่อคำนวณราคาได้ทันที' },
-      { id: 60, cat: '💳 การเงิน', q: 'สแกนสั่งอาหารที่โต๊ะในจีนทำยังไง?', a: 'ใช้แอป Alipay สแกน QR Code ที่มุมโต๊ะได้เลย แล้วกดปุ่ม "แปลภาษา (Translate)" มุมขวาบนของ Alipay จะแปลเมนูจีนเป็นภาษาอังกฤษ/ไทยให้อัตโนมัติ' },
-      { id: 61, cat: '📱 อินเทอร์เน็ต', q: 'ไปจีนใช้ eSIM หรือโรมมิ่งดีกว่ากัน?', a: 'ทั้ง eSIM จีน (แบบไม่ต้องใช้ VPN) และแพ็กเกจโรมมิ่งค่ายไทย (AIS/True/dtac) ใช้งาน LINE, Facebook, IG, Google ได้เลยโดยไม่ต้องเปิด VPN แยกครับ' },
-      { id: 62, cat: '📱 อินเทอร์เน็ต', q: 'แอปที่ต้องโหลดติดเครื่องก่อนบินไปจีนมีอะไรบ้าง?', a: '1) Alipay (จ่ายเงิน+Didi+Metro) 2) WeChat (คุยกับโรงแรม+เช็กโชว์อูเจียงจ่าย) 3) Gaode Map / Amap (แผนที่) 4) Trip.com (ดูตั๋ว) 5) Google Translate (โหลดภาษาจีนออฟไลน์)' },
-      { id: 63, cat: '📱 อินเทอร์เน็ต', q: 'ถ้าแอป Amap เป็นภาษาจีน ใช้ยังไง?', a: 'สามารถเปลี่ยนเป็นภาษาอังกฤษได้ในการตั้งค่า Amap หรือกดปุ่ม "🗺️ Amap" ในแอปนี้ ระบบจะยิงพิกัดตรงเข้าแอป Amap ให้เลยครับ' },
-      { id: 64, cat: '📱 อินเทอร์เน็ต', q: 'ห้องน้ำในจีนเป็นแบบไหน ต้องเตรียมอะไรไหม?', a: 'บางจุดยังเป็นแบบนั่งยองและไม่มีกระดาษชำระ แนะนำพกทิชชู่แห้ง/ทิชชู่เปียก และเจลแอลกอฮอล์ติดกระเป๋าไว้เสมอครับ' },
-      { id: 65, cat: '🆘 ฉุกเฉิน', q: 'เบอร์ฉุกเฉินในประเทศจีนมีเบอร์อะไรบ้าง?', a: '• ตำรวจ: 110\n• รถพยาบาล: 120\n• ดับเพลิง: 119\n• สายด่วนกงสุลไทย (24 ชม.): +66 2 572 8442' },
-      { id: 66, cat: '🆘 ฉุกเฉิน', q: 'สถานกงสุลใหญ่ไทย ณ นครคุนหมิง อยู่ที่ไหน?', a: 'ตั้งอยู่ในเมืองคุนหมิง เบอร์โทรฉุกเฉิน: +86 871 6316 8916 หรือ +86 135 2911 2681 (เผื่อกรณีพาสปอร์ตหาย)' },
-      { id: 67, cat: '🆘 ฉุกเฉิน', q: 'ถ้าพาสปอร์ตหายในจีนต้องทำอย่างไร?', a: '1) แจ้งความสถานีตำรวจใกล้ที่สุดเพื่อขอใบแจ้งความ 2) นำใบแจ้งความและรูปถ่ายพาสปอร์ตติดต่อสถานกงสุลไทย ณ นครคุนหมิงเพื่อออกเอกสารเดินทางฉุกเฉิน' },
-      { id: 68, cat: '🆘 ฉุกเฉิน', q: 'ถ้าหลงกับเพื่อนในกลุ่มทำยังไง?', a: 'ให้หยุดอยู่จุดเดิมที่มีป้ายชัดเจน ถ่ายรูปส่งเข้ากลุ่ม LINE หรือแชร์พิกัดจาก Amap (แนะนำให้ทุกคนมีเน็ตติดเครื่อง)' },
-      { id: 69, cat: '🆘 ฉุกเฉิน', q: 'ร้านขายยาในจีนสังเกตยังไง?', a: 'มองหาป้ายสัญลักษณ์กากบาทสีเขียวและคำว่า "药房 (เหย้าฝาง)" หรือ "大药房"' },
-      { id: 70, cat: '🆘 ฉุกเฉิน', q: 'ควรพกยาอะไรไปเองจากไทย?', a: 'ยาแก้ปวดลดไข้, ยาแก้แพ้อากาศ, ยาแก้ท้องเสีย/เกลือแร่, ยาดม, แผ่นแปะแก้ปวดเมื่อย และยาประจำตัวพร้อมฉลากภาษาอังกฤษ' },
+      // ==================== 4. PLACES & WUJIANGZHAI (46-65) ====================
+      { id: 46, cat: 'place', q: 'โชว์โดรนและเคาท์ดาวน์คืน 31 ธ.ค. ที่อูเจียงจ่ายมีกี่โมง?', a: 'ตารางคาดการณ์คืน 31 ธ.ค.:\n• 16:30–18:40: ตู๋จู๋เพียว + เปิดไฟหมู่บ้าน (~18:30–19:00)\n• 19:30–21:30: โชว์หลัก (โดรน, น้ำพุ, ตีดอกไม้ไฟเหล็ก 打铁花, โคมปลา, รอบกองไฟ)\n• 23:30–00:30: ดนตรีสด, โดรนเคาท์ดาวน์เที่ยงคืน & พลุกลางแม่น้ำ\n*เช็กตารางจริงใน WeChat "乌江寨服务"' },
+      { id: 47, cat: 'place', q: 'จากสถานีรถไฟอูเจียงจ่ายเข้าหมู่บ้านยังไง?', a: 'นั่งรถชัตเทิลอุทยาน 10 หยวน (~20 นาที) ตรงถึงประตูตะวันตก (West Gate) หรือนั่งแท็กซี่ประมาณ 30 หยวนครับ' },
+      { id: 48, cat: 'place', q: 'บัตรเข้าหมู่บ้านอูเจียงจ่ายราคาเท่าไหร่?', a: 'บัตรเข้าชมทั้งวัน (All-day pass) ราคา 150 หยวน แต่แขกที่พักโรงแรมในหมู่บ้าน (Yanbang Inn) มักรวมบัตรเข้าและรถรับส่งฟรีแล้ว ให้ลงทะเบียนสแกนหน้าที่ศูนย์บริการ' },
+      { id: 49, cat: 'place', q: 'จุดชมโชว์โดรนและพลุที่อูเจียงจ่ายตรงไหนสวยสุด?', a: 'บริเวณเกาะหุยหลงเต่า (回龙岛) ริมแม่น้ำครับ แนะนำไปจับจองที่นั่งล่วงหน้า 20–30 นาทีก่อนโชว์เริ่ม' },
+      { id: 50, cat: 'place', q: 'ล่องเรือยามเช้าที่อูเจียงจ่ายราคาเท่าไหร่?', a: 'ประมาณ 60 หยวน/คนครับ แนะนำไปช่วงเช้า 08:30–09:30 น. คนน้อยและมีม่านหมอกสวยมาก' },
+      { id: 51, cat: 'place', q: 'ถนนหมินเชิงลู่ (Minsheng Road) มีอะไรน่าสนใจ?', a: 'ถนนของกินท้องถิ่นชื่อดังของกุ้ยหยาง มีมันฝรั่งทอด เต้าหู้ย่าง ของทอดพื้นเมือง และมาสคอตมันฝรั่งให้ถ่ายรูป ทางราบเดินง่าย', zh: '民生路好吃街' },
+      { id: 52, cat: 'place', q: 'ถนนไท่ผิงลู่ (Taiping Road) อยู่ใกล้หมินเชิงลู่ไหม?', a: 'ใกล้มากครับ เดินต่อจากหมินเชิงลู่แค่ ~500 เมตร (5–7 นาที) เป็นย่านคาเฟ่และสตรีทฟู้ดริมคลอง บรรยากาศชิคๆ', zh: '太平路市集' },
+      { id: 53, cat: 'place', q: 'หอเจี่ยซิ่ว (Jiaxiu Pavilion) ไปช่วงไหนสวยสุด?', a: 'ช่วงเย็น 17:30–19:30 น. ตอนเริ่มเปิดไฟสะท้อนน้ำสวยมากครับ และห่างจาก Yihua Yisu Hostel แค่ 500 เมตร', zh: '甲秀楼' },
+      { id: 54, cat: 'place', q: 'ตลาดกลางคืนชิงอวิ๋น (Qingyun Market) ปิดกี่โมง?', a: 'เปิดคึกคักตั้งแต่เย็นถึงประมาณ 23:00–00:00 น. มีโซนหลังคาไม่โดนลมหนาว ของกิน คาเฟ่ และร้านของน่ารักๆ เยอะมาก', zh: '青云市集' },
+      { id: 55, cat: 'place', q: 'ในกุ้ยหยางมีห้างอุ่นๆ ไว้หลบลมหนาวไหม?', a: 'มีห้าง Guiyang MixC (贵阳万象城) และห้างแถว Penshuichi (喷水池) สวยทันสมัย มี Pop Mart, Heytea, Chagee ครบครับ', zh: '贵阳万象城' },
+      { id: 56, cat: 'place', q: 'ตึกขาวฮวาโกว่หยวน (White Palace) ไปยังไง?', a: 'เรียก Didi จากโรงแรมไปประมาณ 15 นาที ลงริมบึงหน้าตึกขาว ถ่ายรูปตอนเปิดไฟช่วง 19:00–21:00 น. ไม่ต้องเดินเยอะครับ', zh: '花果园白宫' },
+      { id: 57, cat: 'place', q: 'เมืองโบราณชิงเหยียน (Qingyan) ไกลจากกุ้ยหยางไหม?', a: 'นั่ง Didi ประมาณ 35–40 นาทีครับ ถ้าวันที่ 2 ม.ค. อยากออกไปเที่ยวก่อนขึ้นรถไฟ 17:58 น. สามารถไปช่วงเช้าได้', zh: '青岩古镇' },
+      { id: 58, cat: 'place', q: 'ปราสาทหินเย่หลางกู่ (Yelang Valley) อยู่ทางเดียวกับชิงเหยียนไหม?', a: 'อยู่โซนเดียวกัน (เขตหัวซี) ห่างจากเมืองโบราณชิงเหยียนแค่ 15–20 นาทีครับ', zh: '花溪夜郎谷' },
+      { id: 59, cat: 'place', q: 'วันที่ 3 ม.ค. ที่คุนหมิงไปเที่ยวไหนแบบชิลๆ ดี?', a: 'แนะนำสวนทะเลสาบมรกต (Green Lake) ดูนกนางนวลอพยพหน้าหนาว ต่อด้วยถนนเก่าคุนหมิง (Kunming Old Street) และเดินช้อปย่าน Nanping Street' },
+      { id: 60, cat: 'place', q: 'สวนทะเลสาบมรกตคุนหมิง (Green Lake) ชื่อจีนว่าอะไร?', a: 'ชุ่ยหู กงหยวน (สวนสาธารณะทะเลสาบมรกต) หน้าหนาวมีนกนางนวลปากแดงบินมาเยอะมาก เข้าชมฟรีครับ', zh: '翠湖公园' },
+      { id: 61, cat: 'place', q: 'ถนนเก่าคุนหมิง (Kunming Old Street) ชื่อจีนว่าอะไร?', a: 'คุนหมิง เหล่าเจีย มีตึกโบราณ ร้านชา ร้านขนมเค้กดอกกุหลาบ และจุดถ่ายรูปตึกเหลือง (酒杯楼)', zh: '昆明老街' },
+      { id: 62, cat: 'place', q: 'ถนนคนเดินหนานผิง (Nanping Street) คุนหมิงมีอะไร?', a: 'เป็นย่านช้อปปิ้งใจกลางเมืองคุนหมิง มีห้าง ร้านอาหาร คาเฟ่ และร้านของฝากครบ', zh: '南屏步行街' },
+      { id: 63, cat: 'place', q: 'โชว์ตีดอกไม้ไฟเหล็ก (打铁花) ที่อูเจียงจ่ายคืออะไร?', a: 'เป็นการแสดงพื้นบ้านจีนที่สาดเหล็กหลอมร้อนขึ้นฟ้าให้แตกเป็นประกายไฟสีทองเหมือนฝนดาวตก สวยอลังการมากครับ' },
+      { id: 64, cat: 'place', q: 'มีผู้สูงอายุไปด้วย เดินเที่ยวในอูเจียงจ่ายไหวไหม?', a: 'ไหวครับ แต่ในหมู่บ้านมีทางเดินหินและบันไดบ้าง แนะนำเดินช้าๆ พักจิบชาริมน้ำ และใช้บริการรถกอล์ฟ/เรือพายช่วยทุ่นแรง' },
+      { id: 65, cat: 'place', q: 'เช็กตารางโชว์จริงของอูเจียงจ่ายได้ที่ไหน?', a: 'เปิดแอป WeChat แล้วค้นหา Mini Program ชื่อ "乌江寨服务" จะมีตารางเวลาโชว์อัปเดตแบบเรียลไทม์ของวันนั้นครับ', zh: '乌江寨服务' },
 
-      // Survival Thai -> Chinese Phrases (71-100)
-      { id: 71, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า สวัสดี พูดว่าอย่างไร?', a: '你好 (หนีห่าว) — สวัสดี' },
-      { id: 72, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ขอบคุณ พูดว่าอย่างไร?', a: '谢谢 (เซี่ยเซี่ย) — ขอบคุณ' },
-      { id: 73, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ขอโทษ / ขออนุญาต พูดว่าอย่างไร?', a: '不好意思 (ปู้ห่าวอี้ซือ) — ขอโทษครับ/ค่ะ (ใช้เรียกพนักงานหรือขอทาง)' },
-      { id: 74, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ไม่ใส่เผ็ด พูดว่าอย่างไร?', a: '不要辣 (ปู๋เย่าล่า) — ไม่ใส่เผ็ดเลย' },
-      { id: 75, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า เผ็ดน้อย พูดว่าอย่างไร?', a: '微辣 (เวยล่า) — เผ็ดน้อย' },
-      { id: 76, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ไม่ใส่ผักชี พูดว่าอย่างไร?', a: '不要香菜 (ปู๋เย่าเซียงไช่) — ไม่ใส่ผักชี' },
-      { id: 77, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ไม่ใส่เนื้อวัว พูดว่าอย่างไร?', a: '不吃牛肉 (ปู้ชือหนิวโร่ว) — ไม่ทานเนื้อวัว' },
-      { id: 78, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า 5 ท่าน พูดว่าอย่างไร?', a: '五个人 (อู่เก้อเหริน) — 5 ท่าน / 5 คน' },
-      { id: 79, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ราคาเท่าไหร่ พูดว่าอย่างไร?', a: '多少钱？ (ตัวเส่าเฉียน?) — ราคาเท่าไหร่?' },
-      { id: 80, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ลดราคาได้ไหม พูดว่าอย่างไร?', a: '便宜一点可以吗？ (เผียนอี่อี้เตี่ยน เข่ออี่มะ?) — ลดหน่อยได้ไหม?' },
-      { id: 81, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า เก็บเงิน / เช็กบิล พูดว่าอย่างไร?', a: '买单 (หม่ายตาน) — เก็บเงินด้วยครับ/ค่ะ' },
-      { id: 82, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า จ่ายด้วย Alipay พูดว่าอย่างไร?', a: '用支付宝 (ย่งจือฟู่เป่า) — จ่ายด้วย Alipay' },
-      { id: 83, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ห้องน้ำอยู่ไหน พูดว่าอย่างไร?', a: '洗手间在哪里？ (สีโส่วเจียน ไจ้หน่าหลี่?) — ห้องน้ำอยู่ไหน?' },
-      { id: 84, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ขอน้ำอุ่น / น้ำร้อน พูดว่าอย่างไร?', a: '请给我热水 (ฉิ่งเก่ยหว่อเร่อสุ่ย) — ขอน้ำร้อนครับ/ค่ะ' },
-      { id: 85, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ขอน้ำเย็น / น้ำแข็ง พูดว่าอย่างไร?', a: '请给我冰水 (ฉิ่งเก่ยหว่อปิงสุ่ย) — ขอน้ำเย็นครับ/ค่ะ' },
-      { id: 86, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า เอาอันนี้ พูดว่าอย่างไร?', a: '我要这个 (หว่อเย่าเจ้อเก้อ) — เอาอันนี้' },
-      { id: 87, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ไม่เอา / ไม่เป็นไร พูดว่าอย่างไร?', a: '不要 (ปู๋เย่า) = ไม่เอา | 没关系 (เหมยกวานซี่) = ไม่เป็นไร' },
-      { id: 88, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ห่อกลับบ้าน พูดว่าอย่างไร?', a: '打包 (ต่าเปา) — ห่อกลับบ้าน' },
-      { id: 89, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า หวานน้อย (สั่งชานม) พูดว่าอย่างไร?', a: '微糖 (เวยถัง) = หวานน้อย | 少冰 (เส่าปิง) = น้ำแข็งน้อย | 热 (เร่อ) = ร้อน' },
-      { id: 90, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า เช็กอินโรงแรม พูดว่าอย่างไร?', a: '我要办理入住 (หว่อเย่าป้านหลี่รู่จู้) — ต้องการเช็กอินครับ/ค่ะ' },
-      { id: 91, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า เช็กเอาต์โรงแรม พูดว่าอย่างไร?', a: '我要退房 (หว่อเย่าทุ่ยฝาง) — ต้องการเช็กเอาต์ครับ/ค่ะ' },
-      { id: 92, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ขอฝากกระเป๋าหน่อย พูดว่าอย่างไร?', a: '可以寄存行李吗？ (เข่ออี่จี้ฉุนสิงหลี่มะ?) — ขอฝากกระเป๋าหน่อยได้ไหม?' },
-      { id: 93, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า รหัส Wi-Fi คืออะไร พูดว่าอย่างไร?', a: 'Wi-Fi密码是什么？ (Wi-Fi มี่หม่า ซื่อเสินเมอ?) — รหัส Wi-Fi คืออะไร?' },
-      { id: 94, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ช่วยไปส่งที่นี่หน่อย (ขึ้นแท็กซี่)', a: '请带我去这里 (ฉิ่งไต้หว่อชวี่เจ้อหลี่) — กรุณาพาฉันไปที่นี่ (พร้อมโชว์ Taxi Card)' },
-      { id: 95, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า จอดตรงนี้ได้เลย พูดว่าอย่างไร?', a: '就在这里停，谢谢 (จิ้วไจ้เจ้อหลี่ถิง เซี่ยเซี่ย) — จอดตรงนี้ได้เลย ขอบคุณครับ' },
-      { id: 96, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ช่วยถ่ายรูปให้หน่อยได้ไหม?', a: '可以帮我们拍张照吗？ (เข่ออี่ปังหว่อเมิน พายจางเจ้ามะ?) — ช่วยถ่ายรูปให้พวกเราหน่อยได้ไหม?' },
-      { id: 97, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า ฉันเป็นคนไทย พูดว่าอย่างไร?', a: '我是泰国人 (หว่อซื่อไท่กั๋วเหริน) — ฉันเป็นคนไทย' },
-      { id: 98, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า พูดจีนไม่ได้ พูดว่าอย่างไร?', a: '我不会说中文 (หว่อปู๋ฮุ่ยซัวจงเหวิน) — ฉันพูดภาษาจีนไม่ได้' },
-      { id: 99, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า อร่อยมาก พูดว่าอย่างไร?', a: '很好吃！ (เหินห่าวชือ!) — อร่อยมาก!' },
-      { id: 100, cat: '🀄 ภาษาจีน', q: 'ภาษาจีนคำว่า สวัสดีปีใหม่ พูดว่าอย่างไร?', a: '新年快乐！ (ซินเหนียนไคว่เล่อ!) — สวัสดีปีใหม่ 2027 🎉' }
+      // ==================== 5. DIDI & TRANSPORT (66-80) ====================
+      { id: 66, cat: 'didi', q: 'ไปกัน 5 คน เรียกรถ Didi ยังไง?', a: 'รถแท็กซี่/Didi ธรรมดานั่งได้สูงสุด 4 คนครับ สำหรับ 5 คนให้กดเลือก "รถ 6 ที่นั่ง (Six-seater / 商务车)" หรือกดเรียก Didi ธรรมดา 2 คันพร้อมกัน (ถ้ามีกระเป๋าใหญ่ 5 ใบ แนะนำ 2 คันสะดวกสุด)' },
+      { id: 67, cat: 'didi', q: 'เรียก Didi ต้องโหลดแอปแยกไหม?', a: 'ไม่ต้องครับ เปิดในแอป Alipay → กดไอคอน "DiDi Travel" ได้เลย มีเมนูภาษาอังกฤษและหักเงินผ่าน Alipay อัตโนมัติ' },
+      { id: 68, cat: 'didi', q: 'วิธีดูว่ารถ Didi คันไหนคือรถที่เราเรียก?', a: 'ดูเลขทะเบียนรถบนหน้าจอแอป (ตัวอักษรจีนหน้าป้ายคือชื่อมณฑล เช่น 云A = คุนหมิง, 贵A = กุ้ยหยาง) แล้วเช็กเลข 4–5 ตัวท้ายให้ตรงกัน' },
+      { id: 69, cat: 'didi', q: 'ถ้าคนขับ Didi โทรมาแต่เราพูดจีนไม่ได้ทำยังไง?', a: 'ไม่ต้องตกใจครับ กดแชทในแอป Didi แทน (ระบบมีปุ่มแปลภาษาอัตโนมัติ) พิมพ์ภาษาอังกฤษสั้นๆ เช่น "I am waiting at the gate" ได้เลย' },
+      { id: 70, cat: 'didi', q: 'ขึ้นรถ Didi แล้วคนขับถามเลข 4 ตัวท้ายคืออะไร?', a: 'คือเลข 4 ตัวท้ายของเบอร์โทรศัพท์ที่เราผูกไว้กับ Alipay/Didi เพื่อยืนยันตัวตนก่อนออกรถครับ' },
+      { id: 71, cat: 'didi', q: 'ใช้แอปอะไรดูแผนที่ในจีนแม่นสุด?', a: 'ใช้ Gaode Map (Amap / 高德地图) แม่นยำกว่า Google Maps มาก และในแอปนี้กดปุ่ม "🗺️ Amap" จะยิงพิกัดตรงเข้าแอป Amap ให้ทันที' },
+      { id: 72, cat: 'didi', q: 'ขึ้นรถไฟฟ้าใต้ดิน (Metro) ในจีนจ่ายเงินยังไง?', a: 'เปิดแอป Alipay → กดเมนู Transport (出行) → เปิดบัตร Metro ของเมืองคุนหมิงหรือกุ้ยหยาง แล้วสแกน QR ตอนเข้า-ออกได้เลย' },
+      { id: 73, cat: 'didi', q: 'จากสนามบินคุนหมิงไป Fumanjia LOFT ไกลไหม?', a: 'ประมาณ 40–45 นาทีโดยรถ Didi โรงแรมอยู่ใกล้สถานีรถไฟคุนหมิงหนาน เพื่อความสะดวกเช้าวันที่ 30 ธ.ค.' },
+      { id: 74, cat: 'didi', q: 'จากสถานีกุ้ยหยางเป่ยไป Yihua Yisu Hostel ไกลไหม?', a: 'นั่ง Didi ประมาณ 20–25 นาที (~30–40 หยวน/คัน) สะดวกกว่านั่ง Metro เพราะมีกระเป๋าเดินทางครับ' },
+      { id: 75, cat: 'didi', q: 'เช้าวันที่ 4 ม.ค. เรียก Didi ตี 5 ครึ่งจะมีรถไหม?', a: 'มีครับ แต่แนะนำกด "จองล่วงหน้า (Reserve)" ใน Didi ตั้งแต่คืนวันที่ 3 ม.ค. เพื่อความชัวร์สำหรับ 5 ท่านพร้อมกระเป๋าใหญ่' },
+      { id: 76, cat: 'didi', q: 'โบกแท็กซี่ริมถนนในจีนต้องระวังอะไร?', a: 'ให้ดูรถแท็กซี่ที่มีมิเตอร์ถูกต้องและกดมิเตอร์เสมอ (打表) ไม่ควรขึ้นรถผี/รถบ้านที่เดินมาเรียกตามสถานีรถไฟครับ' },
+      { id: 77, cat: 'didi', q: 'ภาษาจีนคำว่า ช่วยไปส่งที่นี่หน่อย', a: 'ฉิ่งไต้หว่อชวี่เจ้อหลี่ (กรุณาพาฉันไปที่นี่ พร้อมโชว์ Taxi Card)', zh: '请带我去这里' },
+      { id: 78, cat: 'didi', q: 'ภาษาจีนคำว่า จอดตรงนี้ได้เลย ขอบคุณ', a: 'จิ้วไจ้เจ้อหลี่ถิง เซี่ยเซี่ย (จอดตรงนี้ได้เลย ขอบคุณครับ)', zh: '就在这里停，谢谢' },
+      { id: 79, cat: 'didi', q: 'ภาษาจีนคำว่า ช่วยเปิดท้ายรถเก็บกระเป๋าหน่อย', a: 'ฉิ่งไคอี๋เซี่ย โฮ่วเป้ยเซียง (กรุณาเปิดท้ายรถหน่อยครับ)', zh: '请开一下后备箱' },
+      { id: 80, cat: 'didi', q: 'ภาษาจีนคำว่า รอสักครู่ได้ไหม?', a: 'ฉิ่งเติ่งอี๋เซี่ย (กรุณารอสักครู่)', zh: '请等一下' },
+
+      // ==================== 6. FOOD & ORDERING (81-98) ====================
+      { id: 81, cat: 'food', q: 'อาหารขึ้นชื่อกุ้ยหยางมีอะไรบ้าง?', a: 'ปลากะพงต้มซุปเปรี้ยว (酸汤鱼), ก๋วยเตี๋ยวเนื้อ/แกะ (羊肉粉), ซือวาหวา (丝娃娃 แป้งห่อผัก), เต้าหู้ย่าง, มันฝรั่งทอดคลุกผงหมาล่า' },
+      { id: 82, cat: 'food', q: 'อาหารกุ้ยโจวเผ็ดไหม?', a: 'ค่อนข้างเผ็ดและเปรี้ยวครับ ถ้าไม่ทานเผ็ดให้โชว์คำว่า "不要辣 (ปู๋เย่าล่า)" หรือเผ็ดน้อย "微辣 (เวยล่า)" ทุกครั้ง' },
+      { id: 83, cat: 'food', q: 'อาหารขึ้นชื่อคุนหมิงมีอะไรบ้าง?', a: 'ขนมจีนข้ามสะพาน (过桥米线), หม้อไฟเห็ดป่า (野生菌火锅), เป็ดย่างอี๋เหลียง และเค้กดอกกุหลาบอบสด (鲜花饼)' },
+      { id: 84, cat: 'food', q: 'สแกนสั่งอาหารที่โต๊ะในจีนทำยังไง?', a: 'ใช้แอป Alipay สแกน QR Code ที่มุมโต๊ะได้เลย แล้วกดปุ่ม "แปลภาษา (Translate)" มุมขวาบนของ Alipay จะแปลเมนูจีนเป็นภาษาอังกฤษ/ไทยให้อัตโนมัติ' },
+      { id: 85, cat: 'food', q: 'ร้านชานมดังๆ ในจีนมีอะไรบ้าง?', a: 'CHAGEE (霸王茶姬), HEYTEA (喜茶), Mixue (蜜雪冰城 ราคาถูกมาก), Luckin Coffee (瑞幸咖啡) สั่งผ่าน Alipay ได้เลย' },
+      { id: 86, cat: 'food', q: 'ภาษาจีนคำว่า ไม่ใส่เผ็ดเลย', a: 'ปู๋เย่าล่า (ไม่ใส่เผ็ดเลย)', zh: '不要辣' },
+      { id: 87, cat: 'food', q: 'ภาษาจีนคำว่า เผ็ดน้อย', a: 'เวยล่า (เผ็ดน้อย)', zh: '微辣' },
+      { id: 88, cat: 'food', q: 'ภาษาจีนคำว่า ไม่ใส่ผักชี', a: 'ปู๋เย่าเซียงไช่ (ไม่ใส่ผักชี)', zh: '不要香菜' },
+      { id: 89, cat: 'food', q: 'ภาษาจีนคำว่า ไม่ใส่ต้นหอม / ไม่ใส่กระเทียม', a: 'ไม่ใส่ต้นหอม: 不要葱 | ไม่ใส่กระเทียม: 不要蒜', zh: '不要葱，不要蒜' },
+      { id: 90, cat: 'food', q: 'ภาษาจีนคำว่า ไม่ทานเนื้อวัว / ไม่ทานเนื้อหมู', a: 'ไม่ทานเนื้อวัว: 不吃牛肉 | ไม่ทานเนื้อหมู: 不吃猪肉', zh: '不吃牛肉' },
+      { id: 91, cat: 'food', q: 'ภาษาจีนคำว่า ทานมังสวิรัติ (เจ)', a: 'หว่อชือซู่ (ฉันทานมังสวิรัติ ไม่ใส่เนื้อสัตว์)', zh: '我吃素，不要肉' },
+      { id: 92, cat: 'food', q: 'ภาษาจีนคำว่า แพ้อาหารทะเล / แพ้ถั่ว', a: 'แพ้อาหารทะเล: 我对海鲜过敏 | แพ้ถั่วลิสง: 我对花生过敏', zh: '我对海鲜过敏' },
+      { id: 93, cat: 'food', q: 'ภาษาจีนคำว่า 5 ท่าน (จองโต๊ะ/เข้าร้านอาหาร)', a: 'อู่เก้อเหริน (5 ท่านครับ/ค่ะ)', zh: '五个人' },
+      { id: 94, cat: 'food', q: 'ภาษาจีนคำว่า ขอดูเมนูหน่อย / แนะนำเมนูอร่อย', a: 'ขอดูเมนู: 请给我菜单 | อะไรอร่อย: 有什么推荐的？', zh: '请给我菜单' },
+      { id: 95, cat: 'food', q: 'ภาษาจีนคำว่า เก็บเงิน / เช็กบิล', a: 'หม่ายตาน (เก็บเงินด้วยครับ/ค่ะ)', zh: '买单' },
+      { id: 96, cat: 'food', q: 'ภาษาจีนคำว่า ห่อกลับบ้าน', a: 'ต่าเปา (ห่อกลับบ้านครับ/ค่ะ)', zh: '打包' },
+      { id: 97, cat: 'food', q: 'ภาษาจีนคำว่า หวานน้อย / น้ำแข็งน้อย / ร้อน (สั่งชานม)', a: 'หวานน้อย: 微糖 | น้ำแข็งน้อย: 少冰 | ร้อน: 热', zh: '微糖，少冰' },
+      { id: 98, cat: 'food', q: 'ภาษาจีนคำว่า ขอน้ำร้อน / ขอน้ำแข็ง', a: 'ขอน้ำร้อน: 请给我热水 | ขอน้ำเย็น/น้ำแข็ง: 请给我冰水', zh: '请给我热水' },
+
+      // ==================== 7. SHOPPING & SOUVENIRS (99-112) ====================
+      { id: 99, cat: 'shop', q: 'ซื้อของฝากอะไรดีจากคุนหมิง?', a: 'ขนมเค้กดอกกุหลาบอบสด (鲜花饼 แนะนำยี่ห้อ Jiahua 嘉华), ชาผู่เอ๋อร์ (普洱茶), เห็ดแห้งยูนนาน และกาแฟยูนนาน' },
+      { id: 100, cat: 'shop', q: 'ซื้อของฝากอะไรดีจากกุ้ยโจว?', a: 'พริกเผาเหล่ากันมา (老干妈), ขนมถั่วตัดกุ้ยโจว, ชาเขียวกุ้ยโจว และของที่ระลึกงานปัก/เครื่องเงินชาวเหมียว' },
+      { id: 101, cat: 'shop', q: 'เค้กดอกกุหลาบคุนหมิงอยู่ได้กี่วัน?', a: 'แบบอบสดเก็บได้ประมาณ 3–5 วัน แนะนำซื้อวันที่ 3 ม.ค. ก่อนบินกลับไทยจะสดใหม่ที่สุด (แบบแพ็กสุญญากาศเก็บได้ 15–30 วัน)' },
+      { id: 102, cat: 'shop', q: 'Pop Mart ที่คุนหมิงหรือกุ้ยหยางมีไหม?', a: 'มีครับ ทั้งที่ห้าง Guiyang MixC (贵阳万象城), ตลาดชิงอวิ๋น และห้างใหญ่ใจกลางคุนหมิง (เช่น MixC Kunming / Shuncheng)' },
+      { id: 103, cat: 'shop', q: 'ซื้อของในจีนขอคืนภาษี (Tax Refund) ได้ไหม?', a: 'ได้เฉพาะร้านค้า/ห้างที่มีป้าย "Tax Free (离境退税)" เมื่อซื้อครบ 500 หยวนขึ้นไปต่อร้านต่อวัน โดยยื่นพาสปอร์ตขอเอกสารแล้วไปทำเรื่องที่สนามบินคุนหมิง' },
+      { id: 104, cat: 'shop', q: 'ต่อราคาของที่ตลาดกลางคืนได้ไหม?', a: 'ร้านของที่ระลึก/เสื้อผ้าในตลาดกลางคืนต่อรองได้บ้างครับ แต่ร้านอาหาร ร้านชานม และร้านในห้างเป็นราคาตายตัว' },
+      { id: 105, cat: 'shop', q: 'ของฝากประเภทเนื้อสัตว์/หมูแผ่น เอาเข้าไทยได้ไหม?', a: 'ไม่ควรนำผลิตภัณฑ์เนื้อหมู/ไส้กรอก/เนื้อสัตว์แปรรูปเข้าไทย เพราะอาจผิดกฎหมายกักกันสัตว์ที่ด่านศุลกากรสุวรรณภูมิครับ' },
+      { id: 106, cat: 'shop', q: 'ภาษาจีนคำว่า ราคาเท่าไหร่?', a: 'ตัวเส่าเฉียน? (ราคาเท่าไหร่?)', zh: '多少钱？' },
+      { id: 107, cat: 'shop', q: 'ภาษาจีนคำว่า ลดราคาหน่อยได้ไหม?', a: 'เผียนอี่อี้เตี่ยน เข่ออี่มะ? (ลดหน่อยได้ไหม?)', zh: '便宜一点可以吗？' },
+      { id: 108, cat: 'shop', q: 'ภาษาจีนคำว่า ขอดูอันนี้หน่อย / มีไซส์ใหญ่กว่านี้ไหม?', a: 'ขอดูอันนี้: 我看看这个 | มีไซส์ใหญ่กว่านี้ไหม: 有大一号的吗？', zh: '有大一号的吗？' },
+      { id: 109, cat: 'shop', q: 'ภาษาจีนคำว่า ขอลองใส่ได้ไหม?', a: 'เข่ออี่ซื่ออี๋เซี่ยมะ? (ขอลองได้ไหม?)', zh: '可以试一下吗？' },
+      { id: 110, cat: 'shop', q: 'ภาษาจีนคำว่า เอาอันนี้ / ขอถุงใส่ของหน่อย', a: 'เอาอันนี้: 我要这个 | ขอถุงหน่อย: 请给我一个袋子', zh: '我要这个，请给我一个袋子' },
+      { id: 111, cat: 'shop', q: 'ภาษาจีนคำว่า แพงไปหน่อย ขอเดินดูก่อน', a: 'ไท่กุ้ยเลอ หว่อไจ้คั่นคั่น (แพงไปหน่อย ขอเดินดูก่อนนะ)', zh: '太贵了，我再看看' },
+      { id: 112, cat: 'shop', q: 'ภาษาจีนคำว่า ขอใบเสร็จ / ขอเอกสาร Tax Refund', a: 'ขอใบเสร็จ: 请给我小票 | ขอ Tax Refund: 请帮我开退税单', zh: '请给我小票' },
+
+      // ==================== 8. PAYMENT & INTERNET (113-128) ====================
+      { id: 113, cat: 'pay', q: 'ในจีนใช้เงินสดได้ไหม?', a: 'ใช้ได้ตามกฎหมายแต่ร้านเล็กๆ มักไม่มีเงินทอน แนะนำใช้ Alipay / WeChat Pay เป็นหลัก และพกเงินสดหยวนติดตัวไว้ ~300–500 หยวนเผื่อฉุกเฉิน' },
+      { id: 114, cat: 'pay', q: 'Alipay ผูกบัตรไทยเสียค่าธรรมเนียมไหม?', a: 'ยอดไม่เกิน 200 หยวนต่อครั้ง "ฟรีค่าธรรมเนียม 0%" ถ้ายอดเกิน 200 หยวนจะมีค่าธรรมเนียม 3% จาก Alipay (แนะนำใช้บัตร Travel Card เช่น YouTrip / Planet / Krungthai Travel)' },
+      { id: 115, cat: 'pay', q: 'ถ้าซื้อของเกิน 200 หยวน ทำยังไงไม่ให้เสีย 3%?', a: 'ถ้าซื้อหลายชิ้น สามารถขอแยกจ่ายเป็นบิลละไม่เกิน 200 หยวน หรือใช้เงินสดหยวนจ่ายแทนได้ครับ' },
+      { id: 116, cat: 'pay', q: 'ต้องยืนยันตัวตน Alipay ก่อนไปไหม?', a: 'ต้องทำตั้งแต่ที่ไทยเลยครับ ถ่ายรูปพาสปอร์ตและสแกนหน้าในแอป Alipay ให้เรียบร้อย จะได้ไม่ติดลิมิตตอนจ่ายเงินหน้างาน' },
+      { id: 117, cat: 'pay', q: 'WeChat Pay ใช้จ่ายเงินในจีนได้เหมือนกันไหม?', a: 'ได้ครับ ผูกบัตร Travel Card และยืนยันตัวตนด้วยพาสปอร์ตไว้เป็นแอปสำรองคู่กับ Alipay อุ่นใจที่สุด (เกณฑ์ 200 หยวนฟรี 0% เหมือนกัน)' },
+      { id: 118, cat: 'pay', q: 'เรทแลกเงิน 1 หยวนประมาณกี่บาท?', a: 'ประมาณ 4.6–4.8 บาทครับ สามารถกดสลับไปแท็บ "💱 แปลงเงิน ¥↔฿" ด้านบนเพื่อคำนวณราคาได้ทันที' },
+      { id: 119, cat: 'pay', q: 'ไปจีนใช้ eSIM หรือโรมมิ่งดีกว่ากัน?', a: 'ทั้ง eSIM จีน (แบบทะลุบล็อกไม่ต้องใช้ VPN) และแพ็กเกจโรมมิ่งค่ายไทย (AIS/True/dtac) ใช้งาน LINE, Facebook, IG, Google ได้เลยโดยไม่ต้องเปิด VPN แยกครับ' },
+      { id: 120, cat: 'pay', q: 'Wi-Fi โรงแรมจีนเล่น LINE / Facebook / Google ได้ไหม?', a: 'ไม่ได้ครับเพราะติด Great Firewall หากจะเล่น LINE/IG/Google ให้ปิด Wi-Fi แล้วใช้เน็ตจาก eSIM/โรมมิ่งไทยแทน' },
+      { id: 121, cat: 'pay', q: 'แอปที่ต้องโหลดติดเครื่องก่อนบินไปจีนมีอะไรบ้าง?', a: '1) Alipay (จ่ายเงิน+Didi+Metro) 2) WeChat (คุยกับโรงแรม+เช็กโชว์อูเจียงจ่าย) 3) Gaode Map / Amap (แผนที่) 4) Trip.com (ดูตั๋ว) 5) Google Translate (โหลดภาษาจีนออฟไลน์)' },
+      { id: 122, cat: 'pay', q: 'ถ้าแอป Amap เป็นภาษาจีน ใช้ยังไง?', a: 'สามารถเปลี่ยนเมนูเป็นภาษาอังกฤษได้ในการตั้งค่า Amap หรือกดปุ่ม "🗺️ Amap" ในแอปนี้ ระบบจะยิงพิกัดตรงเข้าแอป Amap ให้เลยครับ' },
+      { id: 123, cat: 'pay', q: 'งบค่าใช้จ่ายหลักที่จองแล้วรวมทั้งหมดเท่าไหร่?', a: 'รวมตั๋วเครื่องบิน + รถไฟ 4 ขบวน + ที่พัก 6 คืน ประมาณ 82,317 บาทสำหรับ 5 ท่าน (เฉลี่ยราว 16,500–17,000 บาท/คน)' },
+      { id: 124, cat: 'pay', q: 'ไป 7 วัน ควรเตรียมงบกิน+เดินทาง+ช้อปเพิ่มคนละเท่าไหร่?', a: 'ประมาณ 8,000–12,000 บาท/คน (หรือ ~1,700–2,500 หยวน) กำลังสบายๆ สำหรับค่าอาหาร Didi ค่าล่องเรือ และของฝากครับ' },
+      { id: 125, cat: 'pay', q: 'ถ้าสแกนจ่าย Alipay ไม่ผ่านทำยังไง?', a: '1) เช็กว่าเปิดการใช้จ่ายต่างประเทศในแอปบัตรแล้ว 2) ลองเปลี่ยนจากเราสแกนร้าน เป็นให้ร้านสแกน QR จ่ายเงินของเรา (Pay/Receive) 3) สลับใช้ WeChat Pay หรือเงินสด' },
+      { id: 126, cat: 'pay', q: 'ตู้ ATM ในจีนกดเงินสดจากบัตรไทยได้ไหม?', a: 'ได้ครับ มองหาตู้ที่มีสัญลักษณ์ Visa / Mastercard (เช่น Bank of China / ICBC) แต่จะมีค่าธรรมเนียมกดเงินต่างประเทศ' },
+      { id: 127, cat: 'pay', q: 'ภาษาจีนคำว่า จ่ายด้วย Alipay / จ่ายด้วย WeChat', a: 'จ่ายด้วย Alipay: 用支付宝 | จ่ายด้วย WeChat: 用微信', zh: '用支付宝' },
+      { id: 128, cat: 'pay', q: 'ภาษาจีนคำว่า จ่ายด้วยเงินสดได้ไหม?', a: 'เข่ออี่ย่งเสี้ยนจินมะ? (จ่ายเงินสดได้ไหม?)', zh: '可以用现金吗？' },
+
+      // ==================== 9. WINTER & PACKING (129-142) ====================
+      { id: 129, cat: 'winter', q: 'ปลาย ธ.ค. – ต้น ม.ค. ที่คุนหมิงอากาศหนาวไหม?', a: 'เย็นสบายถึงหนาวครับ กลางวันแดดออก ~13–17°C แต่เช้าและค่ำ ~3–7°C ควรใส่เสื้อคลุมแบบถอดสวมง่าย (Layering)' },
+      { id: 130, cat: 'winter', q: 'ปลาย ธ.ค. – ต้น ม.ค. ที่กุ้ยหยางและอูเจียงจ่ายหนาวแค่ไหน?', a: 'หนาวชื้นและลมแรงกว่าคุนหมิงครับ อุณหภูมิประมาณ 2–10°C โดยเฉพาะริมน้ำอูเจียงจ่ายตอนกลางคืน ต้องมีเสื้อขนเป็ด ผ้าพันคอ ถุงมือ และแผ่นแปะร้อน' },
+      { id: 131, cat: 'winter', q: 'แต่งตัวหน้าหนาวจีนยังไงให้เดินสบายไม่เทอะทะ?', a: 'สูตร 3 ชั้น: ชั้นใน (ฮีทเทค/ลองจอน) + ชั้นกลาง (สเวตเตอร์/ฟลีซ) + ชั้นนอก (เสื้อขนเป็ด/โค้ทกันลม) เวลาเข้าร้านอาหารหรือห้างอุ่นๆ จะได้ถอดชั้นนอกง่าย' },
+      { id: 132, cat: 'winter', q: 'รองเท้าแบบไหนเหมาะกับทริปนี้?', a: 'รองเท้าผ้าใบพื้นหนากันลื่นครับ เพราะในอูเจียงจ่ายเป็นทางเดินหิน อาจเปียกชื้นจากหมอกหรือฝนปรอย และเดินค่อนข้างเยอะ' },
+      { id: 133, cat: 'winter', q: 'แผ่นแปะกันหนาว (Heat Pack) เอาขึ้นเครื่องได้ไหม?', a: 'เอาขึ้นได้ทั้งถือขึ้นเครื่องและโหลดใต้ท้องเครื่องครับ แนะนำแปะทับเสื้อชั้นใน (ห้ามแปะโดนผิวหนังโดยตรงเดี๋ยวพอง)' },
+      { id: 134, cat: 'winter', q: 'ห้องน้ำในจีนเป็นแบบไหน ต้องเตรียมอะไรไหม?', a: 'บางจุดยังเป็นแบบนั่งยองและไม่มีกระดาษชำระ แนะนำพกทิชชู่แห้ง/ทิชชู่เปียก และเจลแอลกอฮอล์ติดกระเป๋าไว้เสมอครับ' },
+      { id: 135, cat: 'winter', q: 'อากาศแห้งหน้าหนาวควรพกอะไรบำรุงผิว?', a: 'ลิปมัน, แฮนด์ครีม, โลชั่นทาผิว และสเปรย์น้ำแร่/น้ำเกลือพ่นจมูก เพราะอากาศบนที่ราบสูงคุนหมิง-กุ้ยโจวค่อนข้างแห้งครับ' },
+      { id: 136, cat: 'winter', q: 'ควรพกร่มพับหรือเสื้อกันฝนไหม?', a: 'ควรพกร่มพับคันเล็กติดกระเป๋าไว้ครับ กุ้ยหยางมีฉายาว่าฟ้าครึ้มและอาจมีฝนปรอยได้ง่ายในหน้าหนาว' },
+      { id: 137, cat: 'winter', q: 'ทิปส์ดูแลผู้สูงอายุเที่ยวหน้าหนาวในจีน?', a: '1) ใส่หมวกไหมพรมและผ้าพันคอปิดหู/คอเสมอ 2) พกกระติกน้ำอุ่นจิบตลอดวัน 3) ใส่รองเท้ากันลื่น 4) พักจิบชาในร้านอุ่นๆ ทุก 1–2 ชม.' },
+      { id: 138, cat: 'winter', q: 'ปลั๊กไฟที่จีนใช้กับเครื่องใช้ไฟฟ้าไทยได้ไหม?', a: 'ไฟ 220V เท่าไทยครับ เต้ารับจีนส่วนใหญ่เป็นแบบ 2 ขาแบนและ 3 ขาเฉียง เสียบหัวชาร์จมือถือไทย 2 ขาแบนได้เลย' },
+      { id: 139, cat: 'winter', q: 'แบตมือถือหมดไวในอากาศหนาวทำยังไง?', a: 'อากาศหนาวจัดทำให้แบตลดเร็ว ควรเก็บมือถือไว้ในกระเป๋าเสื้อด้านในที่อุ่น และพกพาวเวอร์แบงก์ที่มีตรา 3C (CCC) ติดตัวเสมอ' },
+      { id: 140, cat: 'winter', q: 'ในหมู่บ้านอูเจียงจ่ายมีร้านขายเสื้อกันหนาวหรือถุงมือไหม?', a: 'มีร้านขายผ้าพันคอ หมวก ถุงมือ และแผ่นแปะร้อนอยู่บ้าง แต่แนะนำเตรียมไปให้พร้อมจากไทยจะอุ่นและประหยัดกว่าครับ' },
+      { id: 141, cat: 'winter', q: 'กระเป๋าเดินทาง 5 คน ควรจัดขนาดไหน?', a: 'แนะนำใบละ 24–26 นิ้วกำลังดีครับ ยกขึ้นชั้นวางบนรถไฟ CRH และใส่ท้ายรถ Didi 2 คันได้พอดีไม่เบียดเกินไป' },
+      { id: 142, cat: 'winter', q: 'ลืมของไว้บนรถ Didi หรือโรงแรมทำยังไง?', a: 'ถ้าลืมบน Didi ให้กดเมนู "Lost & Found" ในประวัติการเดินทางของแอป Didi เพื่อติดต่อคนขับได้ทันที' },
+
+      // ==================== 10. CHINESE SURVIVAL PHRASES (143-166) ====================
+      { id: 143, cat: 'phrase', q: 'ภาษาจีนคำว่า สวัสดี', a: 'หนีห่าว — สวัสดี', zh: '你好' },
+      { id: 144, cat: 'phrase', q: 'ภาษาจีนคำว่า ขอบคุณ', a: 'เซี่ยเซี่ย — ขอบคุณ', zh: '谢谢' },
+      { id: 145, cat: 'phrase', q: 'ภาษาจีนคำว่า ขอโทษ / ขออนุญาต', a: 'ปู้ห่าวอี้ซือ — ขอโทษครับ/ค่ะ (ใช้เรียกพนักงานหรือขอทาง)', zh: '不好意思' },
+      { id: 146, cat: 'phrase', q: 'ภาษาจีนคำว่า ห้องน้ำอยู่ไหน?', a: 'สีโส่วเจียน ไจ้หน่าหลี่? — ห้องน้ำอยู่ไหน?', zh: '洗手间在哪里？' },
+      { id: 147, cat: 'phrase', q: 'ภาษาจีนคำว่า ไม่เอา / ไม่เป็นไร', a: 'ไม่เอา: 不要 (ปู๋เย่า) | ไม่เป็นไร: 没关系 (เหมยกวานซี่)', zh: '不要 / 没关系' },
+      { id: 148, cat: 'phrase', q: 'ภาษาจีนคำว่า ช่วยถ่ายรูปให้พวกเราหน่อยได้ไหม?', a: 'เข่ออี่ปังหว่อเมิน พายจางเจ้ามะ? — ช่วยถ่ายรูปให้หน่อยได้ไหม?', zh: '可以帮我们拍张照吗？' },
+      { id: 149, cat: 'phrase', q: 'ภาษาจีนคำว่า ฉันเป็นคนไทย', a: 'หว่อซื่อไท่กั๋วเหริน — ฉันเป็นคนไทย', zh: '我是泰国人' },
+      { id: 150, cat: 'phrase', q: 'ภาษาจีนคำว่า ฉันพูดภาษาจีนไม่ได้', a: 'หว่อปู๋ฮุ่ยซัวจงเหวิน — ฉันพูดภาษาจีนไม่ได้', zh: '我不会说中文' },
+      { id: 151, cat: 'phrase', q: 'ภาษาจีนคำว่า อร่อยมาก!', a: 'เหินห่าวชือ! — อร่อยมาก!', zh: '很好吃！' },
+      { id: 152, cat: 'phrase', q: 'ภาษาจีนคำว่า สวัสดีปีใหม่!', a: 'ซินเหนียนไคว่เล่อ! — สวัสดีปีใหม่ 2027 🎉', zh: '新年快乐！' },
+      { id: 153, cat: 'phrase', q: 'ภาษาจีนคำว่า ทางออกอยู่ไหน?', a: 'ชูโข่ว ไจ้หน่าหลี่? — ทางออกอยู่ไหน?', zh: '出口在哪里？' },
+      { id: 154, cat: 'phrase', q: 'ภาษาจีนคำว่า ลิฟต์อยู่ไหน?', a: 'เตี้ยนที ไจ้หน่าหลี่? — ลิฟต์อยู่ไหน?', zh: '电梯在哪里？' },
+      { id: 155, cat: 'phrase', q: 'ภาษาจีนคำว่า เปิดกี่โมง / ปิดกี่โมง?', a: 'จี๋เตี่ยนไคเหมิน / จี๋เตี่ยนกวนเหมิน?', zh: '几点开门？几点关门？' },
+      { id: 156, cat: 'phrase', q: 'ภาษาจีนคำว่า ขอทิชชู่หน่อย', a: 'ฉิ่งเก่ยหว่อจื่อจิน — ขอทิชชู่หน่อยครับ/ค่ะ', zh: '请给我纸巾' },
+      { id: 157, cat: 'phrase', q: 'ภาษาจีนคำว่า ขอช้อนส้อมหน่อย (ถ้าใช้ตะเกียบไม่ถนัด)', a: 'ฉิ่งเก่ยหว่อ เส้าจื่อ เหอ ชาจื่อ — ขอช้อนกับส้อมหน่อย', zh: '请给我勺子和叉子' },
+      { id: 158, cat: 'phrase', q: 'ภาษาจีนคำว่า ช่วยชาร์จแบตมือถือหน่อยได้ไหม?', a: 'เข่ออี่ชงเตี้ยนมะ? — ขอชาร์จแบตหน่อยได้ไหม?', zh: '可以充电吗？' },
+      { id: 159, cat: 'phrase', q: 'ภาษาจีนคำว่า หนาวมาก / เปิดฮีตเตอร์หน่อย', a: 'เหินเหลิ่ง ฉิ่งไคหน่วนชี่ — หนาวมาก ช่วยเปิดฮีตเตอร์หน่อย', zh: '很冷，请开暖气' },
+      { id: 160, cat: 'phrase', q: 'ภาษาจีนคำว่า กี่นาทีถึง?', a: 'ห่ายเย่าจี๋เฟินจงเต้า? — อีกกี่นาทีถึง?', zh: '还要几分钟到？' },
+      { id: 161, cat: 'phrase', q: 'ภาษาจีนคำว่า ตัวเลข 1–10 พูดยังไง?', a: '1 อี (一), 2 เอ้อร์ (二), 3 ซาน (三), 4 ซื่อ (四), 5 อู่ (五), 6 ลิ่ว (六), 7 ชี (七), 8 ปา (八), 9 จิ่ว (九), 10 สือ (十)', zh: '一 二 三 四 五 六 七 八 九 十' },
+      { id: 162, cat: 'phrase', q: 'ภาษาจีนคำว่า ช่วยพูดช้าๆ หน่อย', a: 'ฉิ่งซัวมั่นอี้เตี่ยน — ช่วยพูดช้าๆ หน่อยครับ', zh: '请说慢一点' },
+      { id: 163, cat: 'phrase', q: 'ภาษาจีนคำว่า ช่วยเขียนให้ดูหน่อย', a: 'ฉิ่งเสี่ยเซี่ยไหล — ช่วยเขียนให้ดูหน่อย', zh: '请写下来' },
+      { id: 164, cat: 'phrase', q: 'ภาษาจีนคำว่า ตรงนี้ถ่ายรูปได้ไหม?', a: 'เจ้อหลี่ เข่ออี่พายเจ้ามะ? — ตรงนี้ถ่ายรูปได้ไหม?', zh: '这里可以拍照吗？' },
+      { id: 165, cat: 'phrase', q: 'ภาษาจีนคำว่า ซื้อตั๋วตรงไหน?', a: 'ไจ้หน่าหลี่ หม่ายเพี่ยว? — ซื้อตั๋วตรงไหน?', zh: '在哪里买票？' },
+      { id: 166, cat: 'phrase', q: 'ภาษาจีนคำว่า ลาก่อน', a: 'ไจ้เจี้ยน — ลาก่อน / แล้วเจอกัน', zh: '再见' },
+
+      // ==================== 11. EMERGENCY & HEALTH (167-180) ====================
+      { id: 167, cat: 'emergency', q: 'เบอร์ฉุกเฉินในประเทศจีนมีเบอร์อะไรบ้าง?', a: '• ตำรวจ: 110\n• รถพยาบาล: 120\n• ดับเพลิง: 119\n• อุบัติเหตุจราจร: 122\n• สายด่วนกงสุลไทย (24 ชม.): +66 2 572 8442' },
+      { id: 168, cat: 'emergency', q: 'สถานกงสุลใหญ่ไทย ณ นครคุนหมิง ติดต่อยังไง?', a: 'ตั้งอยู่ในเมืองคุนหมิง\n• โทรศัพท์: +86 871 6316 8916\n• เบอร์ฉุกเฉิน (24 ชม.): +86 135 2911 2681' },
+      { id: 169, cat: 'emergency', q: 'ถ้าพาสปอร์ตหายในจีนต้องทำอย่างไร?', a: '1) แจ้งความสถานีตำรวจใกล้ที่สุดเพื่อขอใบแจ้งความ\n2) นำใบแจ้งความ + รูปถ่ายหน้าพาสปอร์ต ติดต่อสถานกงสุลไทย ณ นครคุนหมิงเพื่อออกเอกสารเดินทางฉุกเฉิน (ETD)' },
+      { id: 170, cat: 'emergency', q: 'ถ้าหลงกับคนในกลุ่มทำยังไง?', a: 'ให้หยุดอยู่จุดเดิมที่มีป้ายหรือร้านค้าชัดเจน ถ่ายรูปจุดที่ยืนส่งเข้ากลุ่ม LINE หรือแชร์พิกัดจาก Amap' },
+      { id: 171, cat: 'emergency', q: 'ร้านขายยาในจีนสังเกตยังไง?', a: 'มองหาป้ายสัญลักษณ์กากบาทสีเขียวและคำว่า "药房 (เหย้าฝาง)" หรือ "大药房"', zh: '药房' },
+      { id: 172, cat: 'emergency', q: 'ควรพกยาอะไรไปเองจากไทย?', a: 'ยาแก้ปวดลดไข้ (พาราฯ), ยาแก้แพ้อากาศ, ยาแก้ท้องเสีย/เกลือแร่, ยาแก้เมารถ, ยาดม, พลาสเตอร์, แผ่นแปะแก้ปวดเมื่อย และยาประจำตัวพร้อมฉลากอังกฤษ' },
+      { id: 173, cat: 'emergency', q: 'ภาษาจีนคำว่า ช่วยด้วย! / เรียกรถพยาบาลให้หน่อย', a: 'ช่วยด้วย: 救命！(จิ้วมิ่ง) | เรียกรถพยาบาล: 请叫救护车！(ฉิ่งเจี้ยว จิ้วฮู่เชอ)', zh: '请叫救护车！' },
+      { id: 174, cat: 'emergency', q: 'ภาษาจีนคำว่า ฉันไม่สบาย / ปวดหัว / เป็นไข้', a: 'ฉันไม่สบาย: 我不舒服 | เป็นไข้: 我发烧了 | ปวดหัว: 我头疼', zh: '我不舒服，我发烧了' },
+      { id: 175, cat: 'emergency', q: 'ภาษาจีนคำว่า ปวดท้อง / ท้องเสีย', a: 'ปวดท้อง: 我肚子疼 | ท้องเสีย: 我拉肚子', zh: '我肚子疼，拉肚子' },
+      { id: 176, cat: 'emergency', q: 'ภาษาจีนคำว่า โรงพยาบาลที่ใกล้ที่สุดอยู่ที่ไหน?', a: 'จุ้ยจิ้นเตอ อีเยวี่ยน ไจ้หน่าหลี่? (โรงพยาบาลที่ใกล้ที่สุดอยู่ไหน?)', zh: '最近的医院在哪里？' },
+      { id: 177, cat: 'emergency', q: 'ภาษาจีนคำว่า ร้านขายยาอยู่ที่ไหน?', a: 'เหย้าฝาง ไจ้หน่าหลี่? (ร้านขายยาอยู่ไหน?)', zh: '药房在哪里？' },
+      { id: 178, cat: 'emergency', q: 'ภาษาจีนคำว่า ฉันหลงทาง ช่วยหน่อยได้ไหม?', a: 'หว่อหมีลู่เลอ เข่ออี่ปางหว่อมะ? (ฉันหลงทาง ช่วยหน่อยได้ไหม?)', zh: '我迷路了，可以帮我吗？' },
+      { id: 179, cat: 'emergency', q: 'ภาษาจีนคำว่า พาสปอร์ตฉันหาย / กระเป๋าตังค์หาย', a: 'พาสปอร์ตหาย: 我的护照丢了 | กระเป๋าตังค์หาย: 我的钱包丢了', zh: '我的护照丢了' },
+      { id: 180, cat: 'emergency', q: 'ทำประกันการเดินทางแล้ว ถ้าต้องหาหมอในจีนทำยังไง?', a: 'เก็บใบเสร็จค่ารักษา + ใบรับรองแพทย์ (ภาษาอังกฤษหรือจีน) ไว้ให้ครบทุกใบ เพื่อนำกลับมาเบิกเคลมประกันการเดินทางที่ไทยครับ' }
     ];
 
     /* =========================================================================
@@ -867,10 +914,11 @@
     let activeDayIdx = 0;
     let activeMainTab = 'plan';
     let carouselScope = 'day';
-    let activeAiSubTab = 'chat';
+    let activeAssistantMode = 'browse';
+    let activeQaCategory = 'all';
 
     /* =========================================================================
-       6. PACKING CHECKLIST STATE (PERSISTENT IN LOCALSTORAGE)
+       6. PACKING CHECKLIST STATE (IN-MEMORY FOR AUTO-RESET ON CLOSE)
        ========================================================================= */
     const DEFAULT_PACKING = [
       { id: 'p1', text: 'พาสปอร์ตตัวจริง (อายุเหลือเกิน 6 เดือน)', done: false, custom: false },
@@ -887,15 +935,11 @@
 
     let packingItems = [];
     function loadPacking() {
-      // Always start fresh from latest HTML defaults (no stale localStorage cache)
       packingItems = DEFAULT_PACKING.map(x => ({ ...x }));
-    }
-    function savePacking() {
-      // Intentionally kept in-memory only so state resets cleanly when the app closes
     }
 
     /* =========================================================================
-       6B. AUTO-RESET ON CLOSE & AUTO-UPDATE FROM GITHUB PAGES
+       7. AUTO-RESET ON CLOSE & AUTO-UPDATE FROM GITHUB PAGES
        ========================================================================= */
     function hashText(str) {
       let h = 2166136261;
@@ -907,57 +951,56 @@
     }
 
     function resetAppState() {
-      // Clear any legacy cached state so GitHub updates always appear immediately
       try {
         localStorage.removeItem('kg_packing_v1');
         localStorage.removeItem('kg_rate');
         localStorage.removeItem('kg_large_text');
+        localStorage.removeItem('kg_gemini_key');
       } catch (e) {}
 
-      // Reset font scale
       document.body.classList.remove('large-text');
       const fontBtn = document.getElementById('fontToggleBtn');
       if (fontBtn) fontBtn.textContent = 'ก+';
 
-      // Reset packing list & inputs
       loadPacking();
-      const idsToClear = ['cnyInput', 'thbInput', 'customPackingInput', 'aiUserInput', 'offlineSearchInput'];
-      idsToClear.forEach(id => {
+      ['cnyInput', 'thbInput', 'customPackingInput', 'chatUserInput', 'offlineSearchInput'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
       const rateEl = document.getElementById('rateInput');
       if (rateEl) rateEl.value = '4.80';
 
-      // Close any open modals
-      ['detailModal', 'taxiModal', 'weatherModal', 'aiModal'].forEach(hideModal);
+      ['detailModal', 'taxiModal', 'weatherModal', 'assistantModal'].forEach(hideModal);
 
-      // Reset AI chat pane
-      const aiBox = document.getElementById('aiMessages');
-      if (aiBox) {
-        aiBox.innerHTML = '';
-        appendChatMsg('bot', 'สวัสดีครับ! ถามข้อมูลทริปคุนหมิง–กุ้ยโจว เวลาขึ้นรถไฟ รหัสจอง ตารางโชว์ 31 ธ.ค. หรือคำศัพท์ภาษาจีนได้เลยครับ (ใช้งานได้ทั้งออนไลน์และออฟไลน์ 100 ข้อ)', '🤖 พร้อมช่วยเหลือ');
+      const chatBox = document.getElementById('chatMessages');
+      if (chatBox) {
+        chatBox.innerHTML = '';
+        appendChatMsg(
+          'bot',
+          'สวัสดีครับ! ผมคือคู่มือถาม-ตอบออฟไลน์ 100% (180 ข้อ) ถามเรื่องไฟลท์บิน รถไฟ CRH รหัสจอง โชว์คืน 31 ธ.ค. Didi 5 คน หรือคำศัพท์ภาษาจีนได้เลย ไม่ต้องใช้เน็ตครับ',
+          '🤖 พร้อมช่วยเหลือออฟไลน์'
+        );
       }
 
-      // Reset active tabs & views
       carouselScope = 'day';
-      activeAiSubTab = 'chat';
+      activeAssistantMode = 'browse';
+      activeQaCategory = 'all';
       switchMainTab('plan');
       selectDay(0);
       renderCurrencyRefTable();
       renderPacking();
       renderBookings();
+      renderQaCategories();
+      renderOfflineDb();
     }
 
     async function checkForAppUpdate() {
       if (!navigator.onLine || location.protocol === 'file:') return;
       try {
-        // Unregister any old service workers so Home Screen never serves stale bundles
         if ('serviceWorker' in navigator) {
           const regs = await navigator.serviceWorker.getRegistrations();
           regs.forEach(r => r.unregister());
         }
-        // Fetch latest HTML directly from GitHub Pages bypassing HTTP cache
         const cleanPath = window.location.pathname || '/';
         const res = await fetch(`${cleanPath}?_cb=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
@@ -969,7 +1012,6 @@
           localStorage.setItem('kg_server_html_hash', latestHash);
           return;
         }
-
         if (savedHash !== latestHash) {
           localStorage.setItem('kg_server_html_hash', latestHash);
           if ('caches' in window) {
@@ -981,16 +1023,11 @@
             window.location.replace(`${cleanPath}?v=${Date.now()}`);
           }, 450);
         }
-      } catch (e) {
-        // Silently ignore if offline in China
-      }
-    }
-    function savePacking() {
-      try { localStorage.setItem('kg_packing_v1', JSON.stringify(packingItems)); } catch (e) {}
+      } catch (e) {}
     }
 
     /* =========================================================================
-       7. HELPERS: TOAST, CLIPBOARD, MODALS, DIRECT AMAP NAVIGATION
+       8. HELPERS: TOAST, CLIPBOARD, MODALS, DIRECT AMAP NAVIGATION
        ========================================================================= */
     let toastTimer = null;
     function showToast(msg) {
@@ -1028,6 +1065,11 @@
       if (lang === 'en') copyText(loc.en, 'ชื่ออังกฤษ');
       else if (lang === 'zh') copyText(loc.zh, 'ชื่อภาษาจีน');
       else if (lang === 'addr') copyText(loc.addr, 'ที่อยู่ภาษาจีน');
+    }
+
+    function copyQaZh(qaId) {
+      const item = OFFLINE_QA.find(x => x.id === qaId);
+      if (item && item.zh) copyText(item.zh, 'ภาษาจีน');
     }
 
     function showModal(id, displayClass) {
@@ -1068,13 +1110,12 @@
 
     function toggleFontSize() {
       const isLarge = document.body.classList.toggle('large-text');
-      const btn = document.getElementById('fontToggleBtn');
-      btn.textContent = isLarge ? 'ก-' : 'ก+';
+      document.getElementById('fontToggleBtn').textContent = isLarge ? 'ก-' : 'ก+';
       showToast(isLarge ? '🔎 เปลี่ยนเป็นตัวหนังสือใหญ่แล้ว' : '🔤 เปลี่ยนเป็นตัวหนังสือปกติแล้ว');
     }
 
     /* =========================================================================
-       8. INLINE SCENIC SVG ILLUSTRATIONS FOR CAROUSEL
+       9. INLINE SCENIC SVG ILLUSTRATIONS FOR CAROUSEL
        ========================================================================= */
     function getSceneSvg(scene) {
       const svgs = {
@@ -1086,65 +1127,48 @@
           <path d="M127 57 L115 44 L126 44 L142 56 Z" fill="#ef4444"/>
           <rect x="0" y="114" width="360" height="36" fill="#0f172a"/>
           <rect x="40" y="102" width="230" height="22" rx="6" fill="#334155"/>
-          <rect x="55" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/>
-          <rect x="92" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/>
-          <rect x="129" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/>
-          <rect x="166" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/>
+          <rect x="55" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/><rect x="92" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/>
+          <rect x="129" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/><rect x="166" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/>
           <rect x="203" y="108" width="26" height="8" rx="2" fill="#7dd3fc"/>
-          <rect x="288" y="64" width="14" height="50" fill="#cbd5e1"/>
-          <rect x="278" y="54" width="34" height="14" rx="4" fill="#1e293b"/>
+          <rect x="288" y="64" width="14" height="50" fill="#cbd5e1"/><rect x="278" y="54" width="34" height="14" rx="4" fill="#1e293b"/>
         </svg>`,
         train: `<svg viewBox="0 0 360 150" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
           <defs><linearGradient id="gTr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs>
           <rect width="360" height="150" fill="url(#gTr)"/>
           <path d="M0 110 Q70 50 140 110 T280 105 T360 115 L360 150 L0 150 Z" fill="#4ade80" opacity="0.65"/>
-          <rect x="0" y="118" width="360" height="32" fill="#334155"/>
-          <rect x="0" y="115" width="360" height="5" fill="#94a3b8"/>
+          <rect x="0" y="118" width="360" height="32" fill="#334155"/><rect x="0" y="115" width="360" height="5" fill="#94a3b8"/>
           <path d="M35 112 L255 112 Q305 112 315 98 Q305 82 260 82 L35 82 Z" fill="#ffffff"/>
           <rect x="35" y="96" width="248" height="5" fill="#2563eb"/>
           <path d="M262 86 L296 86 Q304 92 294 95 L262 95 Z" fill="#0f172a"/>
-          <rect x="55" y="87" width="30" height="7" rx="2" fill="#38bdf8"/>
-          <rect x="95" y="87" width="30" height="7" rx="2" fill="#38bdf8"/>
-          <rect x="135" y="87" width="30" height="7" rx="2" fill="#38bdf8"/>
-          <rect x="175" y="87" width="30" height="7" rx="2" fill="#38bdf8"/>
+          <rect x="55" y="87" width="30" height="7" rx="2" fill="#38bdf8"/><rect x="95" y="87" width="30" height="7" rx="2" fill="#38bdf8"/>
+          <rect x="135" y="87" width="30" height="7" rx="2" fill="#38bdf8"/><rect x="175" y="87" width="30" height="7" rx="2" fill="#38bdf8"/>
           <rect x="215" y="87" width="30" height="7" rx="2" fill="#38bdf8"/>
         </svg>`,
         hotel: `<svg viewBox="0 0 360 150" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
           <defs><linearGradient id="gHo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
-          <rect width="360" height="150" fill="url(#gHo)"/>
-          <circle cx="65" cy="36" r="14" fill="#fef08a"/>
+          <rect width="360" height="150" fill="url(#gHo)"/><circle cx="65" cy="36" r="14" fill="#fef08a"/>
           <rect x="115" y="34" width="130" height="116" rx="8" fill="#1e293b"/>
-          <rect x="130" y="48" width="20" height="18" rx="3" fill="#fde047"/>
-          <rect x="170" y="48" width="20" height="18" rx="3" fill="#fde047"/>
-          <rect x="210" y="48" width="20" height="18" rx="3" fill="#7dd3fc"/>
-          <rect x="130" y="76" width="20" height="18" rx="3" fill="#7dd3fc"/>
-          <rect x="170" y="76" width="20" height="18" rx="3" fill="#fde047"/>
-          <rect x="210" y="76" width="20" height="18" rx="3" fill="#fde047"/>
+          <rect x="130" y="48" width="20" height="18" rx="3" fill="#fde047"/><rect x="170" y="48" width="20" height="18" rx="3" fill="#fde047"/>
+          <rect x="210" y="48" width="20" height="18" rx="3" fill="#7dd3fc"/><rect x="130" y="76" width="20" height="18" rx="3" fill="#7dd3fc"/>
+          <rect x="170" y="76" width="20" height="18" rx="3" fill="#fde047"/><rect x="210" y="76" width="20" height="18" rx="3" fill="#fde047"/>
           <rect x="162" y="114" width="36" height="36" rx="4" fill="#38bdf8"/>
         </svg>`,
         street: `<svg viewBox="0 0 360 150" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
           <defs><linearGradient id="gSt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
           <rect width="360" height="150" fill="url(#gSt)"/>
-          <rect x="25" y="45" width="75" height="105" rx="6" fill="#0f172a"/>
-          <rect x="260" y="38" width="75" height="112" rx="6" fill="#0f172a"/>
-          <rect x="35" y="58" width="55" height="18" rx="4" fill="#f43f5e"/>
-          <rect x="270" y="52" width="55" height="18" rx="4" fill="#38bdf8"/>
+          <rect x="25" y="45" width="75" height="105" rx="6" fill="#0f172a"/><rect x="260" y="38" width="75" height="112" rx="6" fill="#0f172a"/>
+          <rect x="35" y="58" width="55" height="18" rx="4" fill="#f43f5e"/><rect x="270" y="52" width="55" height="18" rx="4" fill="#38bdf8"/>
           <rect x="270" y="78" width="55" height="18" rx="4" fill="#f59e0b"/>
           <path d="M100 50 Q180 75 260 50" stroke="#fbbf24" stroke-width="2" fill="none"/>
-          <circle cx="135" cy="61" r="7" fill="#ef4444"/>
-          <circle cx="180" cy="67" r="8" fill="#f59e0b"/>
-          <circle cx="225" cy="61" r="7" fill="#ef4444"/>
+          <circle cx="135" cy="61" r="7" fill="#ef4444"/><circle cx="180" cy="67" r="8" fill="#f59e0b"/><circle cx="225" cy="61" r="7" fill="#ef4444"/>
           <path d="M110 150 L150 95 L210 95 L250 150 Z" fill="#334155"/>
         </svg>`,
         pavilion: `<svg viewBox="0 0 360 150" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
           <defs><linearGradient id="gPv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
-          <rect width="360" height="150" fill="url(#gPv)"/>
-          <rect x="0" y="106" width="360" height="44" fill="#0369a1"/>
-          <path d="M125 60 L180 28 L235 60 Z" fill="#f59e0b"/>
-          <path d="M115 80 L180 50 L245 80 Z" fill="#d97706"/>
+          <rect width="360" height="150" fill="url(#gPv)"/><rect x="0" y="106" width="360" height="44" fill="#0369a1"/>
+          <path d="M125 60 L180 28 L235 60 Z" fill="#f59e0b"/><path d="M115 80 L180 50 L245 80 Z" fill="#d97706"/>
           <rect x="148" y="80" width="64" height="26" fill="#991b1b"/>
-          <rect x="160" y="86" width="12" height="14" fill="#fde047"/>
-          <rect x="188" y="86" width="12" height="14" fill="#fde047"/>
+          <rect x="160" y="86" width="12" height="14" fill="#fde047"/><rect x="188" y="86" width="12" height="14" fill="#fde047"/>
           <path d="M60 112 Q180 86 300 112" stroke="#e2e8f0" stroke-width="8" fill="none"/>
         </svg>`,
         village: `<svg viewBox="0 0 360 150" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
@@ -1153,14 +1177,10 @@
           <circle cx="80" cy="34" r="2.5" fill="#fde047"/><circle cx="110" cy="24" r="2" fill="#38bdf8"/><circle cx="140" cy="36" r="2.5" fill="#f472b6"/>
           <circle cx="230" cy="28" r="2.5" fill="#fde047"/><circle cx="260" cy="38" r="2" fill="#38bdf8"/><circle cx="290" cy="26" r="2.5" fill="#f472b6"/>
           <path d="M0 95 Q90 35 180 82 T360 88 L360 150 L0 150 Z" fill="#14532d" opacity="0.8"/>
-          <rect x="45" y="74" width="62" height="34" fill="#78350f"/>
-          <polygon points="38,74 76,56 114,74" fill="#1e293b"/>
-          <rect x="58" y="82" width="12" height="12" fill="#fde047"/>
-          <rect x="82" y="82" width="12" height="12" fill="#fde047"/>
-          <rect x="230" y="70" width="70" height="38" fill="#78350f"/>
-          <polygon points="222,70 265,50 308,70" fill="#1e293b"/>
-          <rect x="245" y="80" width="14" height="14" fill="#fde047"/>
-          <rect x="272" y="80" width="14" height="14" fill="#fde047"/>
+          <rect x="45" y="74" width="62" height="34" fill="#78350f"/><polygon points="38,74 76,56 114,74" fill="#1e293b"/>
+          <rect x="58" y="82" width="12" height="12" fill="#fde047"/><rect x="82" y="82" width="12" height="12" fill="#fde047"/>
+          <rect x="230" y="70" width="70" height="38" fill="#78350f"/><polygon points="222,70 265,50 308,70" fill="#1e293b"/>
+          <rect x="245" y="80" width="14" height="14" fill="#fde047"/><rect x="272" y="80" width="14" height="14" fill="#fde047"/>
           <rect x="0" y="108" width="360" height="42" fill="#0f766e"/>
           <path d="M135 128 Q175 138 215 128 L205 136 L145 136 Z" fill="#92400e"/>
         </svg>`
@@ -1169,77 +1189,35 @@
     }
 
     /* =========================================================================
-       9. WEATHER LOGIC (STRICT WMO CODES — NO FAKE SNOW AT 0°C)
+       10. WEATHER LOGIC (STRICT WMO CODES — NO FAKE SNOW AT 0°C)
        ========================================================================= */
     function classifyWeather(wmoCode, tempC) {
       const code = Number(wmoCode);
-      // Actual snowfall WMO codes ONLY
-      if ([71, 73, 75, 77, 85, 86].includes(code)) {
-        return { type: 'snow', label: 'หิมะตก' };
-      }
-      // Thunderstorm
-      if ([95, 96, 99].includes(code)) {
-        return { type: 'storm', label: 'ฟ้าคะนอง' };
-      }
-      // Rain / Drizzle / Showers
-      if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
-        return { type: 'rain', label: 'ฝนตก' };
-      }
-      // Cold wind if <= 8°C and not raining/snowing/storming
-      if (typeof tempC === 'number' && tempC <= 8) {
-        return { type: 'cold', label: 'อากาศหนาว' };
-      }
-      // Clear / Sunny
-      if ([0, 1].includes(code)) {
-        return { type: 'sunny', label: 'แดดออก' };
-      }
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return { type: 'snow', label: 'หิมะตก' };
+      if ([95, 96, 99].includes(code)) return { type: 'storm', label: 'ฟ้าคะนอง' };
+      if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { type: 'rain', label: 'ฝนตก' };
+      if (typeof tempC === 'number' && tempC <= 8) return { type: 'cold', label: 'อากาศหนาว' };
+      if ([0, 1].includes(code)) return { type: 'sunny', label: 'แดดออก' };
       return { type: 'cloudy', label: 'มีเมฆ/หมอก' };
     }
 
     function getWeatherSvg(type) {
       if (type === 'sunny') {
-        return `<svg viewBox="0 0 36 36" class="w-full h-full">
-          <g class="anim-sun" stroke="#facc15" stroke-width="2.4" stroke-linecap="round">
-            <line x1="18" y1="3" x2="18" y2="7"/><line x1="18" y1="29" x2="18" y2="33"/>
-            <line x1="3" y1="18" x2="7" y2="18"/><line x1="29" y1="18" x2="33" y2="18"/>
-            <line x1="7.4" y1="7.4" x2="10.2" y2="10.2"/><line x1="25.8" y1="25.8" x2="28.6" y2="28.6"/>
-            <line x1="28.6" y1="7.4" x2="25.8" y2="10.2"/><line x1="10.2" y1="25.8" x2="7.4" y2="28.6"/>
-          </g>
-          <circle cx="18" cy="18" r="7.5" fill="#fde047"/>
-        </svg>`;
+        return `<svg viewBox="0 0 36 36" class="w-full h-full"><g class="anim-sun" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="3" x2="18" y2="7"/><line x1="18" y1="29" x2="18" y2="33"/><line x1="3" y1="18" x2="7" y2="18"/><line x1="29" y1="18" x2="33" y2="18"/><line x1="7.4" y1="7.4" x2="10.2" y2="10.2"/><line x1="25.8" y1="25.8" x2="28.6" y2="28.6"/><line x1="28.6" y1="7.4" x2="25.8" y2="10.2"/><line x1="10.2" y1="25.8" x2="7.4" y2="28.6"/></g><circle cx="18" cy="18" r="7.5" fill="#fde047"/></svg>`;
       }
       if (type === 'rain') {
-        return `<svg viewBox="0 0 36 36" class="w-full h-full">
-          <path class="anim-cloud" d="M10 22h17a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.5-1.5A5 5 0 0 0 10 22z" fill="#cbd5e1"/>
-          <line class="anim-rain-1" x1="12" y1="24" x2="10" y2="30" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
-          <line class="anim-rain-2" x1="18" y1="24" x2="16" y2="30" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
-          <line class="anim-rain-3" x1="24" y1="24" x2="22" y2="30" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>`;
+        return `<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 22h17a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.5-1.5A5 5 0 0 0 10 22z" fill="#cbd5e1"/><line class="anim-rain-1" x1="12" y1="24" x2="10" y2="30" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/><line class="anim-rain-2" x1="18" y1="24" x2="16" y2="30" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/><line class="anim-rain-3" x1="24" y1="24" x2="22" y2="30" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/></svg>`;
       }
       if (type === 'storm') {
-        return `<svg viewBox="0 0 36 36" class="w-full h-full">
-          <path class="anim-cloud" d="M10 20h17a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.5-1.5A5 5 0 0 0 10 20z" fill="#94a3b8"/>
-          <polygon class="anim-bolt" points="19,19 14,27 18,27 16,34 23,24 19,24" fill="#facc15"/>
-        </svg>`;
+        return `<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 20h17a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.5-1.5A5 5 0 0 0 10 20z" fill="#94a3b8"/><polygon class="anim-bolt" points="19,19 14,27 18,27 16,34 23,24 19,24" fill="#facc15"/></svg>`;
       }
       if (type === 'cold') {
-        return `<svg viewBox="0 0 36 36" class="w-full h-full">
-          <path class="anim-wind" d="M4 13h18a3.5 3.5 0 1 0-3.5-3.5" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="anim-wind" d="M6 20h23a3.5 3.5 0 1 1-3.5 3.5" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="anim-wind" d="M4 26h14" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>`;
+        return `<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-wind" d="M4 13h18a3.5 3.5 0 1 0-3.5-3.5" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/><path class="anim-wind" d="M6 20h23a3.5 3.5 0 1 1-3.5 3.5" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><path class="anim-wind" d="M4 26h14" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/></svg>`;
       }
       if (type === 'snow') {
-        return `<svg viewBox="0 0 36 36" class="w-full h-full">
-          <path class="anim-cloud" d="M10 21h17a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.5-1.5A5 5 0 0 0 10 21z" fill="#e2e8f0"/>
-          <circle class="anim-snow-1" cx="12" cy="25" r="2" fill="#e0f2fe"/>
-          <circle class="anim-snow-2" cx="18" cy="26" r="2" fill="#ffffff"/>
-          <circle class="anim-snow-3" cx="24" cy="25" r="2" fill="#e0f2fe"/>
-        </svg>`;
+        return `<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 21h17a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.5-1.5A5 5 0 0 0 10 21z" fill="#e2e8f0"/><circle class="anim-snow-1" cx="12" cy="25" r="2" fill="#e0f2fe"/><circle class="anim-snow-2" cx="18" cy="26" r="2" fill="#ffffff"/><circle class="anim-snow-3" cx="24" cy="25" r="2" fill="#e0f2fe"/></svg>`;
       }
-      return `<svg viewBox="0 0 36 36" class="w-full h-full">
-        <path class="anim-cloud" d="M9 24h18a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.5-1.5A5 5 0 0 0 9 24z" fill="#e2e8f0"/>
-      </svg>`;
+      return `<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M9 24h18a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.5-1.5A5 5 0 0 0 9 24z" fill="#e2e8f0"/></svg>`;
     }
 
     async function fetchCityWeather(cityKey) {
@@ -1316,7 +1294,6 @@
           </div>
           <div class="w-16 h-16 bg-[#0f172a] rounded-2xl p-2 shrink-0">${getWeatherSvg(w.type)}</div>
         `;
-
         const d = data.daily;
         listBox.innerHTML = d.time.map((dateStr, i) => {
           const minT = Math.round(d.temperature_2m_min[i]);
@@ -1347,7 +1324,7 @@
     }
 
     /* =========================================================================
-       10. NAVIGATION & RENDERING: TABS, DAY SELECTOR, CAROUSEL, TIMELINE
+       11. NAVIGATION & RENDERING: TABS, DAY SELECTOR, CAROUSEL, TIMELINE
        ========================================================================= */
     function switchMainTab(tabName) {
       activeMainTab = tabName;
@@ -1359,9 +1336,7 @@
       document.querySelectorAll('.main-tab-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = `main-tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition active:scale-95 ${
-          active
-            ? 'bg-white text-[#0f172a] shadow'
-            : 'bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700'
+          active ? 'bg-white text-[#0f172a] shadow' : 'bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700'
         }`;
       });
     }
@@ -1376,15 +1351,12 @@
     }
 
     function renderDaySelector() {
-      const bar = document.getElementById('daySelectorBar');
-      bar.innerHTML = DAYS.map((d, idx) => {
+      document.getElementById('daySelectorBar').innerHTML = DAYS.map((d, idx) => {
         const active = idx === activeDayIdx;
         return `
           <button type="button" onclick="selectDay(${idx})"
                   class="shrink-0 px-3 py-1.5 rounded-xl text-left transition active:scale-95 ${
-                    active
-                      ? 'bg-white text-[#0f172a] shadow-sm'
-                      : 'bg-slate-800/80 text-slate-200 border border-slate-700/80 hover:bg-slate-700'
+                    active ? 'bg-white text-[#0f172a] shadow-sm' : 'bg-slate-800/80 text-slate-200 border border-slate-700/80 hover:bg-slate-700'
                   }">
             <div class="text-[11px] font-bold ${active ? 'text-sky-700' : 'text-sky-300'}">Day ${d.day} • ${d.date}</div>
             <div class="text-xs font-extrabold leading-tight">${d.shortCity}</div>
@@ -1410,10 +1382,8 @@
     }
 
     function renderCarousel() {
-      const dayBtn = document.getElementById('scopeDayBtn');
-      const allBtn = document.getElementById('scopeAllBtn');
-      dayBtn.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${carouselScope === 'day' ? 'bg-[#0f172a] text-white' : 'text-slate-600'}`;
-      allBtn.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${carouselScope === 'all' ? 'bg-[#0f172a] text-white' : 'text-slate-600'}`;
+      document.getElementById('scopeDayBtn').className = `px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${carouselScope === 'day' ? 'bg-[#0f172a] text-white' : 'text-slate-600'}`;
+      document.getElementById('scopeAllBtn').className = `px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${carouselScope === 'all' ? 'bg-[#0f172a] text-white' : 'text-slate-600'}`;
 
       const locList = carouselScope === 'day'
         ? DAYS[activeDayIdx].locIds.map(id => LOCATIONS[id])
@@ -1440,32 +1410,19 @@
               </div>
 
               <div class="grid grid-cols-2 gap-2 pt-0.5">
-                <button type="button" onclick="openNavigation('${loc.id}')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm active:scale-95 transition">
-                  ${navLabel}
-                </button>
-                <button type="button" onclick="openTaxiCard('${loc.id}')" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] font-extrabold text-xs sm:text-sm active:scale-95 transition">
-                  🚕 Taxi Card
-                </button>
-                <button type="button" onclick="copyLocName('${loc.id}', 'en')" class="py-2 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold text-xs active:scale-95 transition">
-                  📋 Copy EN
-                </button>
-                <button type="button" onclick="copyLocName('${loc.id}', 'zh')" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 font-bold text-xs active:scale-95 transition">
-                  🀄 Copy 中文
-                </button>
-                <button type="button" onclick="openLocationDetail('${loc.id}')" class="col-span-2 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0f172a] border border-slate-200 font-extrabold text-xs active:scale-95 transition">
-                  ℹ️ รายละเอียด${loc.timetable ? ' &amp; ตารางโชว์ 31 ธ.ค.' : ''}
-                </button>
+                <button type="button" onclick="openNavigation('${loc.id}')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm active:scale-95 transition">${navLabel}</button>
+                <button type="button" onclick="openTaxiCard('${loc.id}')" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] font-extrabold text-xs sm:text-sm active:scale-95 transition">🚕 Taxi Card</button>
+                <button type="button" onclick="copyLocName('${loc.id}', 'en')" class="py-2 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold text-xs active:scale-95 transition">📋 Copy EN</button>
+                <button type="button" onclick="copyLocName('${loc.id}', 'zh')" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 font-bold text-xs active:scale-95 transition">🀄 Copy 中文</button>
+                <button type="button" onclick="openLocationDetail('${loc.id}')" class="col-span-2 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0f172a] border border-slate-200 font-extrabold text-xs active:scale-95 transition">ℹ️ รายละเอียด${loc.timetable ? ' &amp; ตารางโชว์ 31 ธ.ค.' : ''}</button>
               </div>
             </div>
           </article>
         `;
       }).join('');
 
-      // Render dots
       const dots = document.getElementById('carouselDots');
-      dots.innerHTML = locList.map((_, i) => `
-        <span class="carousel-dot h-1.5 rounded-full transition-all ${i === 0 ? 'w-5 bg-[#0f172a]' : 'w-1.5 bg-slate-300'}"></span>
-      `).join('');
+      dots.innerHTML = locList.map((_, i) => `<span class="carousel-dot h-1.5 rounded-full transition-all ${i === 0 ? 'w-5 bg-[#0f172a]' : 'w-1.5 bg-slate-300'}"></span>`).join('');
 
       track.onscroll = () => {
         const cardW = track.firstElementChild ? track.firstElementChild.offsetWidth + 12 : 280;
@@ -1511,7 +1468,7 @@
     }
 
     /* =========================================================================
-       11. DETAIL MODAL & FULL-SCREEN TAXI CARD
+       12. DETAIL MODAL & FULL-SCREEN TAXI / BIG CHINESE CARD
        ========================================================================= */
     function renderDetailExtras(bullets, timetable, timetableTitle) {
       let html = '';
@@ -1561,22 +1518,12 @@
           <div class="text-lg font-black text-indigo-900 break-words"><span class="text-sm">中文:</span> ${loc.zh}</div>
           <div class="text-xs text-slate-600 pt-1 break-words">ที่อยู่: ${loc.addr}</div>
         </div>
-
         ${renderDetailExtras(loc.bullets, loc.timetable, loc.timetableTitle)}
-
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="openNavigation('${loc.id}')" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm active:scale-95">
-            ${loc.isGoogle ? '🗺️ Google Maps' : '🗺️ เปิด Amap นำทาง'}
-          </button>
-          <button type="button" onclick="hideModal('detailModal'); openTaxiCard('${loc.id}')" class="py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] font-extrabold text-sm active:scale-95">
-            🚕 เปิด Taxi Card
-          </button>
-          <button type="button" onclick="copyLocName('${loc.id}', 'en')" class="py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs active:scale-95">
-            📋 Copy EN
-          </button>
-          <button type="button" onclick="copyLocName('${loc.id}', 'zh')" class="py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold text-xs active:scale-95">
-            🀄 Copy 中文
-          </button>
+          <button type="button" onclick="openNavigation('${loc.id}')" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm active:scale-95">${loc.isGoogle ? '🗺️ Google Maps' : '🗺️ เปิด Amap นำทาง'}</button>
+          <button type="button" onclick="hideModal('detailModal'); openTaxiCard('${loc.id}')" class="py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] font-extrabold text-sm active:scale-95">🚕 เปิด Taxi Card</button>
+          <button type="button" onclick="copyLocName('${loc.id}', 'en')" class="py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs active:scale-95">📋 Copy EN</button>
+          <button type="button" onclick="copyLocName('${loc.id}', 'zh')" class="py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold text-xs active:scale-95">🀄 Copy 中文</button>
         </div>
       `;
       showModal('detailModal', 'flex');
@@ -1605,7 +1552,6 @@
           <div class="text-lg font-black text-indigo-900 break-words"><span class="text-sm">中文:</span> ${loc.zh}</div>
           <div class="text-xs text-slate-600 pt-1 break-words">ที่อยู่: ${loc.addr}</div>
         </div>
-
         ${item.ref ? `
           <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -1615,27 +1561,16 @@
             <button type="button" onclick="copyText('${item.ref}', 'รหัสจอง')" class="px-3 py-2 rounded-xl bg-amber-400 text-[#0f172a] font-extrabold text-xs shrink-0 active:scale-95">📋 คัดลอก</button>
           </div>
         ` : ''}
-
         ${renderDetailExtras(bullets, timetable, timetableTitle)}
-
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1">
           <div class="text-xs font-extrabold text-slate-700">💡 คำแนะนำเพิ่มเติม</div>
           <p class="text-sm text-slate-700 leading-relaxed">${item.tip}</p>
         </div>
-
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="openNavigation('${loc.id}')" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm active:scale-95">
-            ${loc.isGoogle ? '🗺️ Google Maps' : '🗺️ เปิด Amap นำทาง'}
-          </button>
-          <button type="button" onclick="hideModal('detailModal'); openTaxiCard('${loc.id}')" class="py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] font-extrabold text-sm active:scale-95">
-            🚕 เปิด Taxi Card
-          </button>
-          <button type="button" onclick="copyLocName('${loc.id}', 'en')" class="py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs active:scale-95">
-            📋 Copy EN
-          </button>
-          <button type="button" onclick="copyLocName('${loc.id}', 'zh')" class="py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold text-xs active:scale-95">
-            🀄 Copy 中文
-          </button>
+          <button type="button" onclick="openNavigation('${loc.id}')" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm active:scale-95">${loc.isGoogle ? '🗺️ Google Maps' : '🗺️ เปิด Amap นำทาง'}</button>
+          <button type="button" onclick="hideModal('detailModal'); openTaxiCard('${loc.id}')" class="py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] font-extrabold text-sm active:scale-95">🚕 เปิด Taxi Card</button>
+          <button type="button" onclick="copyLocName('${loc.id}', 'en')" class="py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs active:scale-95">📋 Copy EN</button>
+          <button type="button" onclick="copyLocName('${loc.id}', 'zh')" class="py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold text-xs active:scale-95">🀄 Copy 中文</button>
         </div>
       `;
       showModal('detailModal', 'flex');
@@ -1644,6 +1579,7 @@
     function openTaxiCard(locId) {
       const loc = LOCATIONS[locId];
       if (!loc) return;
+      document.getElementById('taxiHeaderBadge').textContent = '🚕 TAXI CARD • โชว์ให้คนขับรถดู';
       document.getElementById('taxiBody').innerHTML = `
         <div class="text-amber-300 text-sm font-extrabold tracking-wide">请带我去这里 (Please take me here)</div>
         <div class="bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-6 space-y-4 shadow-2xl">
@@ -1662,39 +1598,52 @@
       showModal('taxiModal', 'flex');
     }
 
+    // Full-Screen Big Chinese Card for any Q&A Survival Phrase / Address
+    function openQaBigCard(qaId) {
+      const item = OFFLINE_QA.find(x => x.id === qaId);
+      if (!item || !item.zh) return;
+      document.getElementById('taxiHeaderBadge').textContent = '🗣️ โชว์จอใหญ่ • ยื่นให้คนจีนดู';
+      document.getElementById('taxiBody').innerHTML = `
+        <div class="text-amber-300 text-sm font-extrabold">${item.q}</div>
+        <div class="bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-6 space-y-4 shadow-2xl">
+          <div class="text-4xl sm:text-5xl font-black text-white leading-snug break-words">${item.zh}</div>
+          <div class="h-px bg-slate-700"></div>
+          <div class="text-sm sm:text-base text-sky-200 leading-relaxed whitespace-pre-line break-words">${item.a}</div>
+        </div>
+      `;
+      document.getElementById('taxiActions').innerHTML = `
+        <button type="button" onclick="copyQaZh(${item.id})" class="col-span-2 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm active:scale-95">📋 คัดลอกภาษาจีน (${item.zh})</button>
+      `;
+      showModal('taxiModal', 'flex');
+    }
+
     /* =========================================================================
-       12. CURRENCY CONVERTER (2 CLEAN BOXES)
+       13. CURRENCY CONVERTER (2 CLEAN BOXES)
        ========================================================================= */
     function getRate() {
       const val = parseFloat(document.getElementById('rateInput').value);
       return isNaN(val) || val <= 0 ? 4.80 : val;
     }
-
     function onRateChange() {
       if (document.getElementById('cnyInput').value !== '') convertFromCNY();
       renderCurrencyRefTable();
     }
-
     function convertFromCNY() {
       const cny = parseFloat(document.getElementById('cnyInput').value);
       document.getElementById('thbInput').value = isNaN(cny) ? '' : (cny * getRate()).toFixed(2);
     }
-
     function convertFromTHB() {
       const thb = parseFloat(document.getElementById('thbInput').value);
       document.getElementById('cnyInput').value = isNaN(thb) ? '' : (thb / getRate()).toFixed(2);
     }
-
     function quickCNY(amt) {
       document.getElementById('cnyInput').value = amt;
       convertFromCNY();
     }
-
     function clearCurrency() {
       document.getElementById('cnyInput').value = '';
       document.getElementById('thbInput').value = '';
     }
-
     function renderCurrencyRefTable() {
       const r = getRate();
       const samples = [10, 20, 30, 50, 100, 150, 200, 300, 500];
@@ -1707,7 +1656,7 @@
     }
 
     /* =========================================================================
-       13. PACKING CHECKLIST
+       14. PACKING CHECKLIST
        ========================================================================= */
     function renderPacking() {
       const doneCount = packingItems.filter(x => x.done).length;
@@ -1719,8 +1668,7 @@
       document.getElementById('packingListContainer').innerHTML = packingItems.map((item, idx) => `
         <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${item.done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
           <label class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
-            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="togglePackingItem(${idx})"
-                   class="w-5 h-5 rounded accent-emerald-600 shrink-0" />
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="togglePackingItem(${idx})" class="w-5 h-5 rounded accent-emerald-600 shrink-0" />
             <span class="text-sm leading-snug break-words ${item.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${item.text}</span>
           </label>
           ${item.custom ? `<button type="button" onclick="deletePackingItem(${idx})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-extrabold shrink-0">ลบ</button>` : ''}
@@ -1730,7 +1678,6 @@
 
     function togglePackingItem(idx) {
       packingItems[idx].done = !packingItems[idx].done;
-      savePacking();
       renderPacking();
     }
 
@@ -1741,19 +1688,17 @@
       if (!txt) return;
       packingItems.unshift({ id: 'c_' + Date.now(), text: txt, done: false, custom: true });
       input.value = '';
-      savePacking();
       renderPacking();
       showToast('✅ เพิ่มรายการ "' + txt + '" แล้ว');
     }
 
     function deletePackingItem(idx) {
       packingItems.splice(idx, 1);
-      savePacking();
       renderPacking();
     }
 
     /* =========================================================================
-       14. BOOKINGS RENDERER
+       15. BOOKINGS RENDERER
        ========================================================================= */
     function renderBookings() {
       document.getElementById('bookingsContainer').innerHTML = BOOKINGS.map(b => `
@@ -1769,68 +1714,133 @@
             <button type="button" onclick="openTaxiCard('${b.locId}')" class="py-2 rounded-xl bg-indigo-100 text-indigo-900 font-extrabold text-xs active:scale-95">🚕 Taxi Card</button>
             <button type="button" onclick="openNavigation('${b.locId}')" class="py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs active:scale-95">🗺️ Amap</button>
           </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="copyLocName('${b.locId}', 'en')" class="py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs active:scale-95">📋 Copy EN</button>
+            <button type="button" onclick="copyLocName('${b.locId}', 'zh')" class="py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold text-xs active:scale-95">🀄 Copy 中文</button>
+          </div>
         </div>
       `).join('');
     }
 
     /* =========================================================================
-       15. AI ASSISTANT (LIVE GEMINI API + 100 OFFLINE Q&A FALLBACK)
+       16. 100% OFFLINE SMART TRIP ASSISTANT (180 Q&A + SEARCH + CHAT)
        ========================================================================= */
-    function openAiModal() {
-      const savedKey = getGeminiKey();
-      document.getElementById('geminiKeyInput').value = savedKey;
-      updateAiModeLabel();
-      switchAiSubTab(activeAiSubTab);
-      showModal('aiModal', 'flex');
+    function openAssistantModal() {
+      switchAssistantMode(activeAssistantMode);
+      renderQaCategories();
+      renderOfflineDb();
+      showModal('assistantModal', 'flex');
     }
 
-    function getGeminiKey() {
-      try { return localStorage.getItem('kg_gemini_key') || ''; } catch (e) { return ''; }
+    function switchAssistantMode(mode) {
+      activeAssistantMode = mode;
+      const isBrowse = mode === 'browse';
+      document.getElementById('asstBrowsePane').classList.toggle('hidden', !isBrowse);
+      document.getElementById('asstBrowsePane').classList.toggle('flex', isBrowse);
+      document.getElementById('asstChatPane').classList.toggle('hidden', isBrowse);
+      document.getElementById('asstChatPane').classList.toggle('flex', !isBrowse);
+
+      document.getElementById('asstTabBrowse').className = `flex-1 py-1.5 rounded-xl text-xs font-extrabold transition ${isBrowse ? 'bg-[#0f172a] text-white shadow' : 'text-slate-600'}`;
+      document.getElementById('asstTabChat').className = `flex-1 py-1.5 rounded-xl text-xs font-extrabold transition ${!isBrowse ? 'bg-[#0f172a] text-white shadow' : 'text-slate-600'}`;
     }
 
-    function saveGeminiKey() {
-      const k = document.getElementById('geminiKeyInput').value.trim();
-      try { localStorage.setItem('kg_gemini_key', k); } catch (e) {}
-      updateAiModeLabel();
-      document.getElementById('aiSettingsBox').classList.add('hidden');
-      showToast(k ? '✅ บันทึก Gemini API Key แล้ว' : 'ℹ️ ล้าง API Key แล้ว (ใช้โหมดออฟไลน์)');
+    function renderQaCategories() {
+      document.getElementById('qaCategoryBar').innerHTML = QA_CATEGORIES.map(c => {
+        const active = c.id === activeQaCategory;
+        return `
+          <button type="button" onclick="selectQaCategory('${c.id}')"
+                  class="shrink-0 px-2.5 py-1.5 rounded-full text-xs font-extrabold transition active:scale-95 ${
+                    active ? 'bg-[#0f172a] text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }">
+            ${c.label}
+          </button>
+        `;
+      }).join('');
     }
 
-    function toggleAiSettings() {
-      document.getElementById('aiSettingsBox').classList.toggle('hidden');
+    function selectQaCategory(catId) {
+      activeQaCategory = catId;
+      renderQaCategories();
+      renderOfflineDb();
     }
 
-    function updateAiModeLabel() {
-      const hasKey = !!getGeminiKey();
-      document.getElementById('aiModeLabel').textContent = hasKey
-        ? '🟢 โหมดออนไลน์ (Gemini AI) + สำรองออฟไลน์ 100 ข้อ'
-        : '📚 โหมดออฟไลน์ (100 ข้อ) • กด ⚙️ Key เพื่อเชื่อม Gemini';
+    function clearOfflineSearch() {
+      document.getElementById('offlineSearchInput').value = '';
+      renderOfflineDb();
     }
 
-    function switchAiSubTab(sub) {
-      activeAiSubTab = sub;
-      const isChat = sub === 'chat';
-      document.getElementById('aiChatPane').classList.toggle('hidden', !isChat);
-      document.getElementById('aiChatPane').classList.toggle('flex', isChat);
-      document.getElementById('aiDbPane').classList.toggle('hidden', isChat);
-      document.getElementById('aiDbPane').classList.toggle('flex', !isChat);
-
-      document.getElementById('aiSubChatBtn').className = `flex-1 py-1.5 rounded-xl text-xs font-extrabold transition ${isChat ? 'bg-[#0f172a] text-white shadow' : 'text-slate-600'}`;
-      document.getElementById('aiSubDbBtn').className = `flex-1 py-1.5 rounded-xl text-xs font-extrabold transition ${!isChat ? 'bg-[#0f172a] text-white shadow' : 'text-slate-600'}`;
-
-      if (!isChat) renderOfflineDb();
+    function getCatLabel(catId) {
+      const found = QA_CATEGORIES.find(c => c.id === catId);
+      return found ? found.label : '';
     }
 
-    function appendChatMsg(role, text, badge) {
-      const box = document.getElementById('aiMessages');
+    function renderOfflineDb() {
+      const q = (document.getElementById('offlineSearchInput').value || '').toLowerCase().trim();
+      const filtered = OFFLINE_QA.filter(item => {
+        const catOk = activeQaCategory === 'all' || item.cat === activeQaCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        const hay = (item.q + ' ' + item.a + ' ' + (item.zh || '') + ' ' + getCatLabel(item.cat)).toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById('offlineDbCount').textContent = `พบ ${filtered.length} รายการ (จากทั้งหมด ${OFFLINE_QA.length} ข้อ • ใช้งานออฟไลน์ได้ 100%)`;
+
+      if (!filtered.length) {
+        document.getElementById('offlineDbList').innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 text-center space-y-1">
+            <div class="text-2xl">🔍</div>
+            <div class="text-sm font-extrabold text-slate-700">ไม่พบคำถามที่ตรงกับ "${q}"</div>
+            <div class="text-xs text-slate-500">ลองพิมพ์คำสั้นลง เช่น "รถไฟ", "ไม่เผ็ด", "อูเจียงจ่าย" หรือเลือกหมวด "ทั้งหมด"</div>
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('offlineDbList').innerHTML = filtered.map(item => `
+        <details class="bg-white border border-slate-200 rounded-xl p-3" ${q ? 'open' : ''}>
+          <summary class="cursor-pointer font-bold text-xs sm:text-sm text-[#0f172a] list-none flex items-start justify-between gap-2">
+            <span class="leading-snug"><span class="text-sky-700 font-extrabold">#${item.id}</span> ${item.q}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${getCatLabel(item.cat)}</span>
+          </summary>
+          <div class="mt-2 pt-2 border-t border-slate-100 space-y-2">
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${item.a}</p>
+            ${item.zh ? `
+              <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5 space-y-2">
+                <div class="text-base font-black text-indigo-950 break-words">${item.zh}</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="copyQaZh(${item.id})" class="py-1.5 px-2 rounded-lg bg-white border border-indigo-200 text-indigo-900 font-extrabold text-xs active:scale-95">📋 คัดลอกจีน</button>
+                  <button type="button" onclick="openQaBigCard(${item.id})" class="py-1.5 px-2 rounded-lg bg-amber-400 text-[#0f172a] font-extrabold text-xs active:scale-95">🚕 โชว์จอใหญ่</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </details>
+      `).join('');
+    }
+
+    function appendChatMsg(role, text, badge, qaItem) {
+      const box = document.getElementById('chatMessages');
       const div = document.createElement('div');
       div.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
       const safeText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+
+      const zhActionHtml = qaItem && qaItem.zh ? `
+        <div class="mt-2 pt-2 border-t border-slate-100 space-y-1.5">
+          <div class="text-base font-black text-indigo-950 break-words">${qaItem.zh}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="copyQaZh(${qaItem.id})" class="py-1.5 px-2 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 font-extrabold text-xs active:scale-95">📋 คัดลอกจีน</button>
+            <button type="button" onclick="openQaBigCard(${qaItem.id})" class="py-1.5 px-2 rounded-lg bg-amber-400 text-[#0f172a] font-extrabold text-xs active:scale-95">🚕 โชว์จอใหญ่</button>
+          </div>
+        </div>
+      ` : '';
+
       div.innerHTML = role === 'user'
         ? `<div class="max-w-[85%] bg-indigo-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm shadow-sm">${safeText}</div>`
-        : `<div class="max-w-[90%] bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm shadow-sm space-y-1">
+        : `<div class="max-w-[92%] bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm shadow-sm space-y-1">
             ${badge ? `<div class="text-[10px] font-extrabold text-sky-700">${badge}</div>` : ''}
             <div class="leading-relaxed">${safeText}</div>
+            ${zhActionHtml}
            </div>`;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
@@ -1843,11 +1853,12 @@
       let bestScore = 0;
 
       for (const item of OFFLINE_QA) {
-        const hay = (item.q + ' ' + item.a + ' ' + item.cat).toLowerCase();
+        const hay = (item.q + ' ' + item.a + ' ' + (item.zh || '') + ' ' + getCatLabel(item.cat)).toLowerCase();
         let score = 0;
-        if (hay.includes(q)) score += 10;
+        if (hay.includes(q)) score += 12;
         for (const tk of tokens) {
-          if (item.q.toLowerCase().includes(tk)) score += 3;
+          if (item.q.toLowerCase().includes(tk)) score += 3.5;
+          else if ((item.zh || '').toLowerCase().includes(tk)) score += 3;
           else if (hay.includes(tk)) score += 1.5;
         }
         if (score > bestScore) {
@@ -1858,108 +1869,53 @@
       return bestScore >= 2 ? best : null;
     }
 
-    function askAiQuick(q) {
-      document.getElementById('aiUserInput').value = q;
-      handleAiSubmit(new Event('submit'));
+    function askChatQuick(q) {
+      document.getElementById('chatUserInput').value = q;
+      handleChatSubmit(new Event('submit'));
     }
 
-    async function handleAiSubmit(e) {
+    function handleChatSubmit(e) {
       e.preventDefault();
-      const input = document.getElementById('aiUserInput');
+      const input = document.getElementById('chatUserInput');
       const question = input.value.trim();
       if (!question) return;
       input.value = '';
       appendChatMsg('user', question);
 
-      const apiKey = getGeminiKey();
-      if (apiKey && navigator.onLine) {
-        try {
-          const tripContext = `คุณคือผู้ช่วยทริปคุนหมิง–กุ้ยโจว 29 ธ.ค. 2026 – 4 ม.ค. 2027 (5 ท่าน) ตอบสั้น กระชับ เป็นภาษาไทย (ใส่ภาษาจีนพร้อมคำอ่านไทยถ้าถามเรื่องคำศัพท์)
-ข้อมูลหลัก: ไฟลท์ MU9642 (29 ธ.ค. 08:30-11:55), MU9635 (4 ม.ค. 08:15-09:50) Ref 1622933310710340;
-รถไฟ CRH: 30 ธ.ค. 08:34-11:33, 31 ธ.ค. 09:02-09:39, 1 ม.ค. 14:35-15:18, 2 ม.ค. 17:58-20:49;
-ที่พัก: Fumanjia LOFT (29 ธ.ค.), Yihua Yisu Hostel (30 ธ.ค., 1 ม.ค.), Yanbang Inn อูเจียงจ่าย (31 ธ.ค.), Kunming Ange Hotel (2-4 ม.ค.).`;
-
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: tripContext + '\n\nคำถามผู้ใช้: ' + question }] }]
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (reply) {
-              appendChatMsg('bot', reply.trim(), '✨ Gemini AI ออนไลน์');
-              return;
-            }
-          }
-        } catch (err) {
-          // Fall through silently to offline database
-        }
-      }
-
-      // Offline 100 Q&A fallback
       const match = searchOfflineBestMatch(question);
       if (match) {
-        appendChatMsg('bot', match.a, `📚 คลังออฟไลน์ #${match.id} (${match.cat})`);
+        appendChatMsg('bot', match.a, `📚 คู่มือออฟไลน์ #${match.id} (${getCatLabel(match.cat)})`, match);
       } else {
         appendChatMsg(
           'bot',
-          'ไม่พบคำตอบตรงกันในคลังออฟไลน์ครับ ลองกดแท็บ "📚 คลังออฟไลน์ (100 ข้อ)" เพื่อดูหัวข้อทั้งหมด หรือตั้งค่า Gemini API Key (ปุ่ม ⚙️ Key) เพื่อถามสดออนไลน์ครับ',
-          '🤖 ผู้ช่วยออฟไลน์'
+          'ไม่พบคำตอบตรงกันเป๊ะๆ ลองพิมพ์คำสั้นลง (เช่น "รถไฟ", "ไม่เผ็ด", "อูเจียงจ่าย", "Didi") หรือกดแท็บ "📚 ค้นหา & หมวดหมู่ (180)" ด้านบนเพื่อเลือกดูตามหมวดได้เลยครับ',
+          '🤖 คู่มือออฟไลน์'
         );
       }
     }
 
-    function renderOfflineDb() {
-      const q = (document.getElementById('offlineSearchInput').value || '').toLowerCase().trim();
-      const filtered = q
-        ? OFFLINE_QA.filter(item => (item.q + ' ' + item.a + ' ' + item.cat).toLowerCase().includes(q))
-        : OFFLINE_QA;
-
-      document.getElementById('offlineDbList').innerHTML = filtered.map(item => `
-        <details class="bg-white border border-slate-200 rounded-xl p-3">
-          <summary class="cursor-pointer font-bold text-xs sm:text-sm text-[#0f172a] list-none flex items-start justify-between gap-2">
-            <span><span class="text-sky-700 font-extrabold">#${item.id}</span> ${item.q}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${item.cat}</span>
-          </summary>
-          <p class="mt-2 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${item.a}</p>
-        </details>
-      `).join('');
-    }
-
     /* =========================================================================
-       16. INITIALIZATION
+       17. INITIALIZATION, AUTO-RESET ON CLOSE & AUTO-UPDATE FROM GITHUB
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', () => {
-      // Clean cache-busting query string (?v=...) from URL bar after auto-update
       if (window.location.search && window.history && window.history.replaceState) {
         try {
           window.history.replaceState(null, '', window.location.pathname + window.location.hash);
         } catch (e) {}
       }
-
       resetAppState();
       fetchAllWeather(false);
       checkForAppUpdate();
     });
 
-    // Reset app state every time the app is closed or restored from mobile bfcache
     window.addEventListener('pagehide', resetAppState);
     window.addEventListener('beforeunload', resetAppState);
     window.addEventListener('pageshow', (e) => {
-      if (e.persisted) {
-        resetAppState();
-      }
+      if (e.persisted) resetAppState();
       checkForAppUpdate();
     });
-
-    // Also check for GitHub updates whenever the user returns to the app
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        checkForAppUpdate();
-      }
+      if (document.visibilityState === 'visible') checkForAppUpdate();
     });
   </script>
 </body>
