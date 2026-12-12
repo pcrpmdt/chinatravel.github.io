@@ -92,8 +92,10 @@
     #intro-screen {
       position: fixed;
       inset: 0;
+      height: 100vh;
+      height: 100dvh;
       z-index: 9999;
-      background: linear-gradient(180deg, #0b132b 0%, #132547 48%, #1e3a5f 72%, #0d2b45 100%);
+      background: linear-gradient(180deg, #070d1f 0%, #102040 42%, #1a355b 66%, #0b2640 100%);
       transition: opacity 0.4s ease;
       opacity: 1;
     }
@@ -107,11 +109,33 @@
     }
     @keyframes introTwinkle {
       0%, 100% { opacity: 0.25; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.15); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes introShootingStar {
+      0%, 72% { transform: translate(0, 0) scaleX(0.4); opacity: 0; }
+      76% { opacity: 1; }
+      88% { transform: translate(-150px, 68px) scaleX(1); opacity: 0; }
+      100% { transform: translate(-150px, 68px) scaleX(1); opacity: 0; }
     }
     @keyframes introCloudDrift {
       0% { transform: translateX(-18%); }
       100% { transform: translateX(118%); }
+    }
+    @keyframes introSkyLantern {
+      0% { transform: translate(0, 48px) scale(0.75); opacity: 0; }
+      15% { opacity: 0.92; }
+      50% { transform: translate(12px, -45px) scale(0.92); opacity: 0.85; }
+      85% { opacity: 0.55; }
+      100% { transform: translate(-8px, -135px) scale(0.65); opacity: 0; }
+    }
+    @keyframes introMistDrift {
+      0%, 100% { transform: translateX(-4%); opacity: 0.28; }
+      50% { transform: translateX(5%); opacity: 0.52; }
+    }
+    @keyframes introFirefly {
+      0%, 100% { transform: translate(0, 0) scale(0.7); opacity: 0.15; }
+      45% { transform: translate(8px, -10px) scale(1.25); opacity: 0.95; }
+      75% { transform: translate(-5px, -16px) scale(0.9); opacity: 0.45; }
     }
     @keyframes introLanternSway {
       0%, 100% { transform: rotate(-4deg); }
@@ -122,32 +146,60 @@
       100% { transform: translateX(-50%); }
     }
     @keyframes introBoatGlide {
-      0% { transform: translateX(-22vw); }
-      100% { transform: translateX(115vw); }
+      0% { transform: translateX(-28vw); }
+      100% { transform: translateX(116vw); }
     }
     @keyframes introBoatBob {
       0%, 100% { transform: translateY(0px) rotate(-1.8deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes introWakePulse {
+      0%, 100% { opacity: 0.3; transform: scaleX(0.92); }
+      50% { opacity: 0.85; transform: scaleX(1.06); }
+    }
+    @keyframes introPandaHead {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes introPandaBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+    @keyframes introScarfFlutter {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
     }
     @keyframes introPandaWave {
       0%, 100% { transform: rotate(0deg); }
-      35% { transform: rotate(-22deg); }
+      35% { transform: rotate(-24deg); }
       65% { transform: rotate(10deg); }
     }
     @keyframes introShimmer {
       0%, 100% { opacity: 0.25; }
-      50% { opacity: 0.7; }
+      50% { opacity: 0.78; }
     }
     .intro-star-1 { animation: introTwinkle 2.6s ease-in-out infinite; }
     .intro-star-2 { animation: introTwinkle 3.4s ease-in-out 0.8s infinite; }
     .intro-star-3 { animation: introTwinkle 2.9s ease-in-out 1.5s infinite; }
+    .intro-shooting-star { animation: introShootingStar 7.5s ease-out infinite; }
     .intro-cloud-slow { animation: introCloudDrift 34s linear infinite; }
     .intro-cloud-fast { animation: introCloudDrift 24s linear -10s infinite; }
+    .intro-sky-lantern-1 { animation: introSkyLantern 13s ease-in-out infinite; }
+    .intro-sky-lantern-2 { animation: introSkyLantern 16s ease-in-out 4.5s infinite; }
+    .intro-sky-lantern-3 { animation: introSkyLantern 14.5s ease-in-out 8.5s infinite; }
+    .intro-mist { animation: introMistDrift 11s ease-in-out infinite; }
+    .intro-firefly-1 { animation: introFirefly 4.2s ease-in-out infinite; }
+    .intro-firefly-2 { animation: introFirefly 5.1s ease-in-out 1.4s infinite; }
+    .intro-firefly-3 { animation: introFirefly 4.6s ease-in-out 2.6s infinite; }
     .intro-lantern { transform-origin: top center; animation: introLanternSway 3.6s ease-in-out infinite; }
     .intro-wave-back { animation: introWaveShift 14s linear infinite; }
     .intro-wave-front { animation: introWaveShift 9s linear infinite; }
-    .intro-boat-track { animation: introBoatGlide 18s linear infinite; }
+    .intro-boat-track { animation: introBoatGlide 19s linear infinite; }
     .intro-boat-bob { animation: introBoatBob 2.8s ease-in-out infinite; }
+    .intro-wake { transform-origin: 24px 98px; animation: introWakePulse 1.9s ease-in-out infinite; }
+    .intro-panda-head { transform-origin: 70px 52px; animation: introPandaHead 3.2s ease-in-out infinite; }
+    .intro-panda-eyes { transform-origin: 70px 39.5px; animation: introPandaBlink 4.2s ease-in-out infinite; }
+    .intro-scarf-tail { transform-origin: 74px 59px; animation: introScarfFlutter 2.2s ease-in-out infinite; }
     .intro-panda-arm { transform-origin: 83px 54px; animation: introPandaWave 1.8s ease-in-out infinite; }
     .intro-shimmer { animation: introShimmer 2.8s ease-in-out infinite; }
   </style>
@@ -155,74 +207,127 @@
 <body class="pb-28">
 
   <!-- ==================== FULL-SCREEN ANIMATED INTRODUCTION PAGE ==================== -->
-  <div id="intro-screen" class="flex flex-col items-center justify-center overflow-hidden">
+  <div id="intro-screen" class="flex flex-col items-center justify-start overflow-hidden">
     <!-- Animated Kunming & Guizhou Twilight River, Boat & Panda Background -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-      <!-- Twinkling Stars, Moon, Clouds, Karst Mountains & Lanterns -->
-      <svg viewBox="0 0 400 320" class="absolute inset-x-0 top-0 w-full h-[65%]" preserveAspectRatio="xMidYMin slice">
-        <circle class="intro-star-1" cx="42" cy="36" r="1.6" fill="#fef08a"/>
-        <circle class="intro-star-2" cx="110" cy="24" r="1.2" fill="#e0f2fe"/>
-        <circle class="intro-star-3" cx="188" cy="48" r="1.8" fill="#fde047"/>
-        <circle class="intro-star-1" cx="265" cy="28" r="1.4" fill="#ffffff"/>
-        <circle class="intro-star-2" cx="340" cy="52" r="1.7" fill="#fef08a"/>
-        <circle class="intro-star-3" cx="76" cy="86" r="1.1" fill="#bae6fd"/>
-        <circle class="intro-star-1" cx="308" cy="92" r="1.3" fill="#ffffff"/>
-        <circle class="intro-star-2" cx="220" cy="82" r="1.1" fill="#fde047"/>
+      <!-- Twinkling Stars, Shooting Star, Moon, Clouds, Sky Lanterns, Karst Mountains & Mist -->
+      <svg viewBox="0 0 400 360" class="absolute inset-x-0 top-0 w-full h-[68%]" preserveAspectRatio="xMidYMin slice">
+        <defs>
+          <linearGradient id="shootingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="skyLanternGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Twinkling Stars -->
+        <circle class="intro-star-1" cx="42" cy="34" r="1.6" fill="#fef08a"/>
+        <circle class="intro-star-2" cx="110" cy="22" r="1.2" fill="#e0f2fe"/>
+        <circle class="intro-star-3" cx="188" cy="46" r="1.8" fill="#fde047"/>
+        <circle class="intro-star-1" cx="265" cy="26" r="1.4" fill="#ffffff"/>
+        <circle class="intro-star-2" cx="340" cy="50" r="1.7" fill="#fef08a"/>
+        <circle class="intro-star-3" cx="76" cy="84" r="1.1" fill="#bae6fd"/>
+        <circle class="intro-star-1" cx="308" cy="90" r="1.3" fill="#ffffff"/>
+        <circle class="intro-star-2" cx="220" cy="80" r="1.1" fill="#fde047"/>
+
+        <!-- Delicate Shooting Star -->
+        <g class="intro-shooting-star">
+          <line x1="355" y1="34" x2="395" y2="16" stroke="url(#shootingGrad)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="355" cy="34" r="1.8" fill="#ffffff"/>
+        </g>
 
         <!-- Soft Moon -->
-        <circle cx="330" cy="64" r="22" fill="#fef08a" opacity="0.16"/>
-        <circle cx="330" cy="64" r="14" fill="#fef9c3" opacity="0.9"/>
+        <circle cx="332" cy="60" r="22" fill="#fef08a" opacity="0.16"/>
+        <circle cx="332" cy="60" r="13.5" fill="#fef9c3" opacity="0.92"/>
 
         <!-- Drifting Soft Clouds -->
-        <g class="intro-cloud-slow" opacity="0.22">
+        <g class="intro-cloud-slow" opacity="0.2">
           <path d="M10 92 Q25 76 46 84 Q60 72 78 86 Q92 86 92 98 L10 98 Z" fill="#e0f2fe"/>
         </g>
-        <g class="intro-cloud-fast" opacity="0.16">
+        <g class="intro-cloud-fast" opacity="0.14">
           <path d="M0 132 Q16 118 36 125 Q50 114 68 128 Q80 128 80 138 L0 138 Z" fill="#bae6fd"/>
         </g>
 
+        <!-- Floating Glowing Sky Lanterns (โคมลอย) Rising Behind Karst Peaks -->
+        <g class="intro-sky-lantern-1" transform="translate(88, 225)">
+          <circle cx="0" cy="0" r="11" fill="url(#skyLanternGlow)"/>
+          <path d="M-4 -5 Q0 -8 4 -5 L3 5 L-3 5 Z" fill="#fb923c" stroke="#fef08a" stroke-width="0.7"/>
+          <circle cx="0" cy="3" r="1.4" fill="#fef9c3"/>
+        </g>
+        <g class="intro-sky-lantern-2" transform="translate(296, 232)">
+          <circle cx="0" cy="0" r="10" fill="url(#skyLanternGlow)"/>
+          <path d="M-3.5 -4.5 Q0 -7 3.5 -4.5 L2.5 4.5 L-2.5 4.5 Z" fill="#f97316" stroke="#fde047" stroke-width="0.7"/>
+          <circle cx="0" cy="2.5" r="1.2" fill="#fef9c3"/>
+        </g>
+        <g class="intro-sky-lantern-3" transform="translate(198, 240)">
+          <circle cx="0" cy="0" r="9" fill="url(#skyLanternGlow)"/>
+          <path d="M-3 -4 Q0 -6.5 3 -4 L2.2 4 L-2.2 4 Z" fill="#fb923c" stroke="#fef08a" stroke-width="0.6"/>
+        </g>
+
         <!-- Layered Misty Guizhou Karst Mountains -->
-        <path d="M-10 320 L-10 225 Q30 145 72 210 Q118 115 168 205 Q215 130 262 212 Q315 140 365 208 Q392 175 415 218 L415 320 Z" fill="#0f2544" opacity="0.88"/>
-        <path d="M-10 320 L-10 250 Q45 182 95 236 Q152 162 208 238 Q268 174 328 240 Q374 195 415 238 L415 320 Z" fill="#0b1d36" opacity="0.95"/>
+        <path d="M-10 360 L-10 258 Q30 180 72 244 Q118 150 168 238 Q215 166 262 246 Q315 174 365 242 Q392 210 415 250 L415 360 Z" fill="#0f2544" opacity="0.9"/>
+        <path d="M-10 360 L-10 282 Q45 215 95 270 Q152 198 208 272 Q268 208 328 274 Q374 228 415 272 L415 360 Z" fill="#0b1d36" opacity="0.96"/>
+
+        <!-- Drifting Translucent Valley Mist -->
+        <g class="intro-mist">
+          <ellipse cx="95" cy="312" rx="115" ry="18" fill="#bae6fd" opacity="0.22"/>
+          <ellipse cx="295" cy="318" rx="130" ry="20" fill="#e0f2fe" opacity="0.18"/>
+        </g>
 
         <!-- Warm Glowing Traditional Red Lanterns -->
-        <g class="intro-lantern" transform="translate(52, 168)">
+        <g class="intro-lantern" transform="translate(36, 206)">
           <line x1="0" y1="0" x2="0" y2="14" stroke="#fbbf24" stroke-width="1.2"/>
-          <circle cx="0" cy="22" r="13" fill="#f97316" opacity="0.22"/>
-          <ellipse cx="0" cy="22" rx="7" ry="8.5" fill="#dc2626" stroke="#fbbf24" stroke-width="1"/>
-          <line x1="0" y1="30.5" x2="0" y2="37" stroke="#fbbf24" stroke-width="1.3"/>
+          <circle cx="0" cy="22" r="13" fill="#f97316" opacity="0.24"/>
+          <ellipse cx="0" cy="22" rx="6.5" ry="8" fill="#dc2626" stroke="#fbbf24" stroke-width="1"/>
+          <line x1="0" y1="30" x2="0" y2="36" stroke="#fbbf24" stroke-width="1.3"/>
         </g>
-        <g class="intro-lantern" transform="translate(348, 176)">
+        <g class="intro-lantern" transform="translate(364, 212)">
           <line x1="0" y1="0" x2="0" y2="14" stroke="#fbbf24" stroke-width="1.2"/>
-          <circle cx="0" cy="22" r="13" fill="#f97316" opacity="0.22"/>
-          <ellipse cx="0" cy="22" rx="7" ry="8.5" fill="#dc2626" stroke="#fbbf24" stroke-width="1"/>
-          <line x1="0" y1="30.5" x2="0" y2="37" stroke="#fbbf24" stroke-width="1.3"/>
+          <circle cx="0" cy="22" r="13" fill="#f97316" opacity="0.24"/>
+          <ellipse cx="0" cy="22" rx="6.5" ry="8" fill="#dc2626" stroke="#fbbf24" stroke-width="1"/>
+          <line x1="0" y1="30" x2="0" y2="36" stroke="#fbbf24" stroke-width="1.3"/>
         </g>
       </svg>
 
-      <!-- Animated River (Bottom ~36%) -->
-      <div class="absolute inset-x-0 bottom-0 h-[36%] overflow-hidden"
-           style="background: linear-gradient(180deg, #0e3a5c 0%, #0a2540 55%, #07172b 100%);">
+      <!-- Lower Unobstructed River Stage (Bottom ~34%, min 195px) -->
+      <div class="absolute inset-x-0 bottom-0 h-[34%] min-h-[195px] overflow-hidden"
+           style="background: linear-gradient(180deg, #0e3a5c 0%, #0a2540 52%, #061528 100%);">
         <!-- Back Flowing Wave -->
-        <svg viewBox="0 0 800 90" class="intro-wave-back absolute top-0 left-0 w-[200%] h-14 opacity-50" preserveAspectRatio="none">
+        <svg viewBox="0 0 800 90" class="intro-wave-back absolute top-0 left-0 w-[200%] h-14 opacity-55" preserveAspectRatio="none">
           <path d="M0 30 Q50 10 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 L800 90 L0 90 Z" fill="#1e6091"/>
         </svg>
 
-        <!-- Shimmering Water Reflections -->
-        <svg viewBox="0 0 400 120" class="intro-shimmer absolute inset-0 w-full h-full" preserveAspectRatio="none">
-          <rect x="38" y="34" width="44" height="3" rx="1.5" fill="#7dd3fc" opacity="0.45"/>
-          <rect x="145" y="54" width="58" height="3" rx="1.5" fill="#fde047" opacity="0.35"/>
-          <rect x="275" y="40" width="52" height="3" rx="1.5" fill="#7dd3fc" opacity="0.4"/>
-          <rect x="95" y="82" width="66" height="3" rx="1.5" fill="#38bdf8" opacity="0.3"/>
-          <rect x="255" y="88" width="48" height="3" rx="1.5" fill="#fde047" opacity="0.28"/>
+        <!-- Soft Golden Fireflies Floating Near Riverbanks -->
+        <svg viewBox="0 0 400 160" class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+          <circle class="intro-firefly-1" cx="46" cy="26" r="2.2" fill="#fef08a"/>
+          <circle class="intro-firefly-2" cx="128" cy="18" r="1.8" fill="#fde047"/>
+          <circle class="intro-firefly-3" cx="268" cy="22" r="2.1" fill="#fef08a"/>
+          <circle class="intro-firefly-1" cx="354" cy="30" r="1.9" fill="#fde047"/>
+          <circle class="intro-firefly-2" cx="84" cy="48" r="1.6" fill="#fef9c3"/>
+          <circle class="intro-firefly-3" cx="322" cy="52" r="1.7" fill="#fef08a"/>
         </svg>
 
-        <!-- Gliding Traditional Wooden Boat & Cute Waving Winter Panda -->
-        <div class="intro-boat-track absolute bottom-[26%] left-0 w-36 h-28">
-          <svg viewBox="0 0 150 115" class="intro-boat-bob w-full h-full drop-shadow-lg">
-            <!-- Trailing Water Ripples -->
-            <path d="M4 96 Q18 92 32 96" stroke="#7dd3fc" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
-            <path d="M12 103 Q28 100 44 103" stroke="#bae6fd" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+        <!-- Shimmering Golden Lantern & Moon Water Reflections -->
+        <svg viewBox="0 0 400 150" class="intro-shimmer absolute inset-0 w-full h-full" preserveAspectRatio="none">
+          <rect x="24" y="28" width="44" height="3" rx="1.5" fill="#fb923c" opacity="0.45"/>
+          <rect x="140" y="50" width="60" height="3" rx="1.5" fill="#fde047" opacity="0.38"/>
+          <rect x="278" y="34" width="54" height="3" rx="1.5" fill="#7dd3fc" opacity="0.42"/>
+          <rect x="336" y="44" width="38" height="3" rx="1.5" fill="#fb923c" opacity="0.4"/>
+          <rect x="92" y="96" width="68" height="3" rx="1.5" fill="#38bdf8" opacity="0.32"/>
+          <rect x="252" y="108" width="50" height="3" rx="1.5" fill="#fde047" opacity="0.3"/>
+        </svg>
+
+        <!-- Gliding Traditional Wooden Boat & Cute Waving Winter Panda (Positioned Lower & Completely Clear of Card) -->
+        <div class="intro-boat-track absolute bottom-[28px] left-0 w-40 h-32">
+          <svg viewBox="0 0 150 115" class="intro-boat-bob w-full h-full drop-shadow-xl">
+            <!-- Animated Trailing Water Ripples / Wake -->
+            <g class="intro-wake">
+              <path d="M2 95 Q17 90 32 95" stroke="#7dd3fc" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+              <path d="M10 103 Q28 99 46 103" stroke="#bae6fd" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.5"/>
+            </g>
 
             <!-- Cute Panda Body -->
             <ellipse cx="70" cy="67" rx="17" ry="18" fill="#ffffff"/>
@@ -231,83 +336,87 @@
             <!-- Panda Waving Right Arm -->
             <g class="intro-panda-arm">
               <ellipse cx="88" cy="52" rx="5.5" ry="10.5" transform="rotate(-32 88 52)" fill="#1e293b"/>
-              <circle cx="93" cy="44" r="3" fill="#fda4af" opacity="0.85"/>
+              <circle cx="93" cy="44" r="3" fill="#fda4af" opacity="0.88"/>
             </g>
-            <!-- Cozy Red & White Checkered Scarf -->
+            <!-- Cozy Red & White Checkered Scarf with Gently Fluttering Tail -->
+            <path class="intro-scarf-tail" d="M76 59 L84 72 L77 74 L70 60 Z" fill="#b91c1c"/>
             <rect x="55" y="53" width="30" height="7" rx="3.5" fill="#dc2626"/>
             <path d="M61 53 V60 M68 53 V60 M75 53 V60 M81 53 V60" stroke="#ffffff" stroke-width="1.4" opacity="0.85"/>
-            <path d="M76 59 L82 72 L75 74 L70 60 Z" fill="#b91c1c"/>
 
-            <!-- Panda Head & Ears -->
-            <circle cx="56" cy="30" r="6.5" fill="#1e293b"/>
-            <circle cx="84" cy="30" r="6.5" fill="#1e293b"/>
-            <circle cx="70" cy="40" r="16" fill="#ffffff"/>
-            <!-- Cute Eyes, Cheeks & Smile -->
-            <ellipse cx="63.5" cy="39.5" rx="4.2" ry="5" transform="rotate(-12 63.5 39.5)" fill="#1e293b"/>
-            <ellipse cx="76.5" cy="39.5" rx="4.2" ry="5" transform="rotate(12 76.5 39.5)" fill="#1e293b"/>
-            <circle cx="64.5" cy="38.5" r="1.4" fill="#ffffff"/>
-            <circle cx="75.5" cy="38.5" r="1.4" fill="#ffffff"/>
-            <circle cx="59" cy="44.5" r="2.5" fill="#fda4af" opacity="0.75"/>
-            <circle cx="81" cy="44.5" r="2.5" fill="#fda4af" opacity="0.75"/>
-            <ellipse cx="70" cy="43.5" rx="2.6" ry="1.8" fill="#1e293b"/>
-            <path d="M66.5 46.5 Q70 50 73.5 46.5" stroke="#1e293b" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+            <!-- Panda Head, Ears, Blinking Eyes & Yellow Pom-Pom Beanie with Subtle Sway -->
+            <g class="intro-panda-head">
+              <circle cx="56" cy="30" r="6.5" fill="#1e293b"/>
+              <circle cx="84" cy="30" r="6.5" fill="#1e293b"/>
+              <circle cx="70" cy="40" r="16" fill="#ffffff"/>
+              <!-- Blinking Eyes -->
+              <g class="intro-panda-eyes">
+                <ellipse cx="63.5" cy="39.5" rx="4.2" ry="5" transform="rotate(-12 63.5 39.5)" fill="#1e293b"/>
+                <ellipse cx="76.5" cy="39.5" rx="4.2" ry="5" transform="rotate(12 76.5 39.5)" fill="#1e293b"/>
+                <circle cx="64.5" cy="38.5" r="1.4" fill="#ffffff"/>
+                <circle cx="75.5" cy="38.5" r="1.4" fill="#ffffff"/>
+              </g>
+              <circle cx="59" cy="44.5" r="2.5" fill="#fda4af" opacity="0.78"/>
+              <circle cx="81" cy="44.5" r="2.5" fill="#fda4af" opacity="0.78"/>
+              <ellipse cx="70" cy="43.5" rx="2.6" ry="1.8" fill="#1e293b"/>
+              <path d="M66.5 46.5 Q70 50 73.5 46.5" stroke="#1e293b" stroke-width="1.7" fill="none" stroke-linecap="round"/>
 
-            <!-- Cozy Yellow Winter Beanie -->
-            <path d="M54 31 Q70 15 86 31 Z" fill="#f59e0b"/>
-            <rect x="53" y="27" width="34" height="6" rx="3" fill="#fbbf24"/>
-            <circle cx="70" cy="17" r="4.5" fill="#fde047"/>
+              <!-- Cozy Yellow Winter Beanie -->
+              <path d="M54 31 Q70 15 86 31 Z" fill="#f59e0b"/>
+              <rect x="53" y="27" width="34" height="6" rx="3" fill="#fbbf24"/>
+              <circle cx="70" cy="17" r="4.5" fill="#fde047"/>
+            </g>
 
             <!-- Traditional Wooden River Boat -->
             <path d="M22 76 Q75 84 128 73 L115 95 Q75 101 35 95 Z" fill="#92400e" stroke="#78350f" stroke-width="1.5"/>
-            <path d="M28 82 Q75 89 122 80" stroke="#d97706" stroke-width="2" fill="none" opacity="0.8"/>
+            <path d="M28 82 Q75 89 122 80" stroke="#d97706" stroke-width="2" fill="none" opacity="0.85"/>
             <!-- Small Glowing Bow Lantern on Boat -->
             <line x1="120" y1="74" x2="124" y2="62" stroke="#d97706" stroke-width="1.6"/>
-            <circle cx="124" cy="66" r="7" fill="#f97316" opacity="0.3"/>
+            <circle cx="124" cy="66" r="8.5" fill="#f97316" opacity="0.34"/>
             <ellipse cx="124" cy="66" rx="3.5" ry="4.5" fill="#ef4444" stroke="#fde047" stroke-width="0.9"/>
           </svg>
         </div>
 
         <!-- Front Flowing Wave -->
-        <svg viewBox="0 0 800 70" class="intro-wave-front absolute bottom-0 left-0 w-[200%] h-12 opacity-75" preserveAspectRatio="none">
-          <path d="M0 24 Q45 8 90 24 T180 24 T270 24 T360 24 T450 24 T540 24 T630 24 T720 24 T800 24 L800 70 L0 70 Z" fill="#071a30"/>
+        <svg viewBox="0 0 800 70" class="intro-wave-front absolute bottom-0 left-0 w-[200%] h-11 opacity-80" preserveAspectRatio="none">
+          <path d="M0 24 Q45 8 90 24 T180 24 T270 24 T360 24 T450 24 T540 24 T630 24 T720 24 T800 24 L800 70 L0 70 Z" fill="#061629"/>
         </svg>
       </div>
     </div>
 
-    <!-- Foreground Glassmorphic Introduction Card -->
-    <div class="relative z-10 w-full max-w-md px-4 overflow-y-auto max-h-full no-scrollbar"
-         style="padding-top: calc(env(safe-area-inset-top, 0px) + 20px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);">
-      <div class="rounded-3xl p-5 sm:p-6 text-white shadow-2xl border border-white/15 space-y-4"
-           style="background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-        <!-- Header with App Icon & Title -->
-        <div class="flex flex-col items-center text-center space-y-2">
+    <!-- Upper Zone: Compact Glassmorphic Welcome Card (Leaves Bottom River & Panda 100% Unobstructed) -->
+    <div class="relative z-10 w-full max-w-md px-3.5 max-h-[63dvh] overflow-y-auto no-scrollbar"
+         style="padding-top: calc(env(safe-area-inset-top, 0px) + 14px); padding-bottom: 8px;">
+      <div class="rounded-3xl p-4 text-white shadow-2xl border border-white/15 space-y-2.5"
+           style="background: rgba(15, 23, 42, 0.76); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <!-- Compact Header with App Icon & Title -->
+        <div class="flex items-center gap-3">
           <img
             src="apple-touch-icon.png"
             alt="ChinaTrip26-27"
-            class="w-16 h-16 rounded-2xl object-cover shadow-lg border-2 border-white/25 bg-sky-400"
+            class="w-12 h-12 rounded-2xl object-cover shadow-lg border-2 border-white/25 bg-sky-400 shrink-0"
             onerror="applyPandaFallback(this)"
           />
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">ChinaTrip26-27</h2>
-            <p class="text-xs sm:text-sm text-sky-200 font-medium mt-0.5">ทริปคุนหมิง–กุ้ยโจว • 29 ธ.ค. – 4 ม.ค. • 5 ท่าน</p>
+          <div class="min-w-0 text-left">
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">ChinaTrip26-27</h2>
+            <p class="text-[11px] sm:text-xs text-sky-200 font-medium leading-snug">ทริปคุนหมิง–กุ้ยโจว • 29 ธ.ค. – 4 ม.ค. • 5 ท่าน</p>
           </div>
         </div>
 
         <!-- Exact 8 Short Bold Thai Highlights -->
-        <ul class="space-y-2 text-sm text-white/95 bg-slate-950/40 rounded-2xl p-3.5 border border-white/10">
-          <li class="flex items-start gap-2.5"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">ดูแผนเที่ยวครบทั้ง 7 วัน</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">อ่านง่าย ปรับตัวหนังสือใหญ่ได้</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">กดนำทาง Amap &amp; โชว์การ์ดภาษาจีนให้คนขับรถได้ทันที</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">คิดแปลงเงิน หยวน ↔ บาท ไว</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">เช็กสภาพอากาศได้ตลอด</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">รวมรหัสจองตั๋ว-ที่พัก &amp; เช็กลิสต์จัดกระเป๋า</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">มีคู่มือและประโยคจีน 180 ข้อ (ใช้ได้แม้ไม่มีเน็ต)</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">อัปเดตแผนให้อัตโนมัติ ไม่ต้องลงแอปใหม่</span></li>
+        <ul class="space-y-1 text-xs sm:text-[13px] text-white/95 bg-slate-950/40 rounded-2xl p-3 border border-white/10">
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">ดูแผนเที่ยวครบทั้ง 7 วัน</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">อ่านง่าย ปรับตัวหนังสือใหญ่ได้</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">กดนำทาง Amap &amp; โชว์การ์ดภาษาจีนให้คนขับรถได้ทันที</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">คิดแปลงเงิน หยวน ↔ บาท ไว</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">เช็กสภาพอากาศได้ตลอด</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">รวมรหัสจองตั๋ว-ที่พัก &amp; เช็กลิสต์จัดกระเป๋า</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">มีคู่มือและประโยคจีน 180 ข้อ (ใช้ได้แม้ไม่มีเน็ต)</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-black">•</span><span class="font-bold leading-snug">อัปเดตแผนให้อัตโนมัติ ไม่ต้องลงแอปใหม่</span></li>
         </ul>
 
         <!-- Prominent Enter CTA Button -->
         <button type="button" onclick="enterMainApp()"
-                class="w-full min-h-[52px] py-3.5 px-5 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-500 hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-base shadow-lg shadow-sky-900/40 border border-white/25 transition">
+                class="w-full min-h-[46px] py-2.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-500 hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sky-900/40 border border-white/25 transition">
           เข้าสู่แอป ChinaTrip26-27 →
         </button>
       </div>
