@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ทริปคุนหมิง–กุ้ยโจว 2026–2027</title>
+  <title>ChinaTrip26-27</title>
 
-  <!-- Add to Home Screen / PWA Icons (iOS & Android) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./app-icon.png?v=6" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./app-icon.png?v=6" />
-  <link rel="apple-touch-icon-precomposed" href="./app-icon.png?v=6" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./app-icon.png?v=6" />
-  <link rel="shortcut icon" href="./app-icon.png?v=6" />
+  <!-- Add to Home Screen / PWA Icons (iOS & Android — Clean Paths Without Query Strings) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="app-icon.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="ChinaTrip26-27" />
+  <meta name="application-name" content="ChinaTrip26-27" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="คุนหมิง–กุ้ยโจว" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0f172a" />
 
   <!-- Prevent Stale Mobile / Home Screen Caching -->
@@ -99,13 +100,13 @@
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <img
-            src="./app-icon.png?v=6"
-            alt="Kunming Guizhou"
+            src="apple-touch-icon.png"
+            alt="ChinaTrip26-27"
             class="w-10 h-10 rounded-xl object-cover shadow-md border border-white/20 shrink-0 bg-sky-400"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2338bdf8%22/><circle cx=%2220%22 cy=%2220%22 r=%228%22 fill=%22%231e293b%22/><circle cx=%2244%22 cy=%2220%22 r=%228%22 fill=%22%231e293b%22/><circle cx=%2232%22 cy=%2235%22 r=%2218%22 fill=%22%23ffffff%22/><ellipse cx=%2225%22 cy=%2233%22 rx=%224.5%22 ry=%225.5%22 fill=%22%231e293b%22/><ellipse cx=%2239%22 cy=%2233%22 rx=%224.5%22 ry=%225.5%22 fill=%22%231e293b%22/><circle cx=%2226%22 cy=%2232%22 r=%221.5%22 fill=%22%23fff%22/><circle cx=%2238%22 cy=%2232%22 r=%221.5%22 fill=%22%23fff%22/><ellipse cx=%2232%22 cy=%2239%22 rx=%223%22 ry=%222%22 fill=%22%231e293b%22/><path d=%22M28 43 Q32 47 36 43%22 stroke=%22%231e293b%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>';"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='app-icon.png';}else{this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2338bdf8%22/><circle cx=%2220%22 cy=%2220%22 r=%228%22 fill=%22%231e293b%22/><circle cx=%2244%22 cy=%2220%22 r=%228%22 fill=%22%231e293b%22/><circle cx=%2232%22 cy=%2235%22 r=%2218%22 fill=%22%23ffffff%22/><ellipse cx=%2225%22 cy=%2233%22 rx=%224.5%22 ry=%225.5%22 fill=%22%231e293b%22/><ellipse cx=%2239%22 cy=%2233%22 rx=%224.5%22 ry=%225.5%22 fill=%22%231e293b%22/><circle cx=%2226%22 cy=%2232%22 r=%221.5%22 fill=%22%23fff%22/><circle cx=%2238%22 cy=%2232%22 r=%221.5%22 fill=%22%23fff%22/><ellipse cx=%2232%22 cy=%2239%22 rx=%223%22 ry=%222%22 fill=%22%231e293b%22/><path d=%22M28 43 Q32 47 36 43%22 stroke=%22%231e293b%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>';}"
           />
           <div class="min-w-0">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight tracking-tight text-white">ทริปคุนหมิง–กุ้ยโจว</h1>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight tracking-tight text-white">ChinaTrip26-27</h1>
             <p class="text-[11px] text-sky-200/90 leading-tight">29 ธ.ค.–4 ม.ค. • 5 ท่าน</p>
           </div>
         </div>
@@ -339,6 +340,18 @@
         <div class="space-y-2">
           <div class="text-xs font-extrabold text-slate-600">🌐 เว็บพยากรณ์อากาศเพิ่มเติม</div>
           <div id="weatherExtLinks" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <div class="text-xs font-extrabold text-slate-600">✨ ทดสอบอนิเมชั่นสภาพอากาศ</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="previewWeatherAnim('sunny', 'แดดออก')" class="py-1.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-900 active:scale-95">☀️ แดดออก</button>
+            <button type="button" onclick="previewWeatherAnim('cloudy', 'มีเมฆ/หมอก')" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-800 active:scale-95">☁️ มีเมฆ</button>
+            <button type="button" onclick="previewWeatherAnim('rain', 'ฝนตก')" class="py-1.5 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-900 active:scale-95">🌧️ ฝนตก</button>
+            <button type="button" onclick="previewWeatherAnim('storm', 'ฟ้าคะนอง')" class="py-1.5 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900 active:scale-95">⛈️ ฟ้าคะนอง</button>
+            <button type="button" onclick="previewWeatherAnim('cold', 'อากาศหนาว')" class="py-1.5 px-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-xs font-bold text-cyan-900 active:scale-95">🌬️ หนาวมาก</button>
+            <button type="button" onclick="previewWeatherAnim('snow', 'หิมะตก')" class="py-1.5 px-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-bold text-blue-900 active:scale-95">❄️ หิมะตก</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1001,8 +1014,7 @@
           const regs = await navigator.serviceWorker.getRegistrations();
           regs.forEach(r => r.unregister());
         }
-        const cleanPath = window.location.pathname || '/';
-        const res = await fetch(`${cleanPath}?_cb=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(window.location.href, { cache: 'no-store' });
         if (!res.ok) return;
         const latestHtml = await res.text();
         const latestHash = hashText(latestHtml);
@@ -1020,7 +1032,7 @@
           }
           showToast('✨ พบเวอร์ชันใหม่จาก GitHub กำลังอัปเดต...');
           setTimeout(() => {
-            window.location.replace(`${cleanPath}?v=${Date.now()}`);
+            window.location.reload();
           }, 450);
         }
       } catch (e) {}
@@ -1100,9 +1112,9 @@
       const encodedName = encodeURIComponent(loc.zh);
 
       if (isIOS) {
-        window.location.href = `iosamap://path?sourceApplication=TripApp&dlat=${loc.lat}&dlon=${loc.lng}&dname=${encodedName}&dev=0&t=0`;
+        window.location.href = `iosamap://viewMap?sourceApplication=ChinaTrip26-27&poiname=${encodedName}&lat=${loc.lat}&lon=${loc.lng}&dev=0`;
       } else if (isAndroid) {
-        window.location.href = `androidamap://route/plan/?sourceApplication=TripApp&dlat=${loc.lat}&dlon=${loc.lng}&dname=${encodedName}&dev=0&t=0`;
+        window.location.href = `androidamap://viewMap?sourceApplication=ChinaTrip26-27&poiname=${encodedName}&lat=${loc.lat}&lon=${loc.lng}&dev=0`;
       } else {
         window.open(loc.fallbackUrl, '_blank', 'noopener');
       }
@@ -1270,6 +1282,18 @@
     function selectWeatherCity(cityKey) {
       activeWeatherCity = cityKey;
       renderWeatherModalBody();
+    }
+
+    function previewWeatherAnim(type, label) {
+      const iconHtml = getWeatherSvg(type);
+      const pillIcon = document.getElementById('weatherPillIcon');
+      if (pillIcon) pillIcon.innerHTML = iconHtml;
+      const curBox = document.getElementById('weatherCurrentBox');
+      if (curBox) {
+        const previewIcon = curBox.querySelector('.w-16');
+        if (previewIcon) previewIcon.innerHTML = iconHtml;
+      }
+      showToast('✨ ทดสอบอนิเมชั่น: ' + label);
     }
 
     function renderWeatherModalBody() {
