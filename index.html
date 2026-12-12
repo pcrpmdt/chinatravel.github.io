@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ทริปคุนหมิง – กุ้ยโจว (29 ธ.ค. 2026 – 4 ม.ค. 2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #0F172A;
+      --navy-mid: #1E293B;
+      --ice-bg: #F1F5F9;
+      --emerald-amap: #0F9D58;
+    }
+
+    html {
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Senior-friendly Large Text Mode */
+    html.large-text {
+      font-size: 19px;
+    }
+
+    body {
+      background-color: var(--ice-bg);
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbars cleanly while keeping smooth horizontal swipe */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Swipeable Carousel */
+    .carousel-track {
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+    .carousel-track:active { cursor: grabbing; }
+    .carousel-slide {
+      scroll-snap-align: center;
+      flex: 0 0 92%;
+    }
+    @media (min-width: 640px) {
+      .carousel-slide { flex: 0 0 74%; }
+    }
+    @media (min-width: 1024px) {
+      .carousel-slide { flex: 0 0 48%; }
+    }
+
+    /* Bottom Sheet & Modal Transitions */
+    .sheet-backdrop { transition: opacity 0.22s ease; }
+    .sheet-panel { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Toast Pop Animation */
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translate(-50%, 16px); }
+      12% { opacity: 1; transform: translate(-50%, 0); }
+      88% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, 10px); }
+    }
+    .toast-active { animation: toastPop 2.5s ease forwards; }
+
+    /* ==================== WEATHER SVG ANIMATIONS ==================== */
+    @keyframes spinSun {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseSun {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes driftCloud {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(3px); }
+    }
+    @keyframes fallRain {
+      0% { transform: translateY(-2px); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(9px); opacity: 0; }
+    }
+    @keyframes flashBolt {
+      0%, 45%, 100% { opacity: 0.15; }
+      50%, 60% { opacity: 1; }
+      65% { opacity: 0.25; }
+      72% { opacity: 1; }
+    }
+    @keyframes fallSnow {
+      0% { transform: translate(0, -3px); opacity: 0; }
+      25% { opacity: 1; }
+      50% { transform: translate(2px, 4px); opacity: 1; }
+      100% { transform: translate(-1px, 10px); opacity: 0; }
+    }
+    @keyframes blowWind {
+      0% { stroke-dashoffset: 24; opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.3; }
+    }
+    @keyframes sparkleFrost {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .anim-sun-rays { transform-origin: 18px 18px; animation: spinSun 12s linear infinite; }
+    .anim-sun-core { transform-origin: 18px 18px; animation: pulseSun 3s ease-in-out infinite; }
+    .anim-cloud { animation: driftCloud 3.6s ease-in-out infinite; }
+    .anim-rain-1 { animation: fallRain 1.1s linear infinite; }
+    .anim-rain-2 { animation: fallRain 1.1s linear 0.35s infinite; }
+    .anim-rain-3 { animation: fallRain 1.1s linear 0.7s infinite; }
+    .anim-bolt { animation: flashBolt 2.2s ease-in-out infinite; }
+    .anim-snow-1 { animation: fallSnow 2.2s linear infinite; }
+    .anim-snow-2 { animation: fallSnow 2.2s linear 0.7s infinite; }
+    .anim-snow-3 { animation: fallSnow 2.2s linear 1.4s infinite; }
+    .anim-wind { stroke-dasharray: 12 12; animation: blowWind 1.8s linear infinite; }
+    .anim-frost { transform-origin: center; animation: sparkleFrost 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- ==================== STICKY HEADER (SAFE FROM MOBILE TOP-LEFT CLOSE BTN) ==================== -->
+  <header class="sticky top-0 z-40 bg-[#0F172A] text-white shadow-lg">
+    <div class="max-w-3xl mx-auto px-3 sm:px-4 pt-4 pb-3 space-y-3">
+
+      <!-- Top Row: Safe-padded Title + Compact Top-Right Weather Widget -->
+      <div class="flex items-start justify-between gap-2 pl-10 sm:pl-2">
+        <!-- Title & Dates -->
+        <div class="min-w-0 flex-1 pt-0.5">
+          <h1 class="text-lg sm:text-2xl font-extrabold leading-snug tracking-tight text-white">
+            ✈️ ทริปคุนหมิง – กุ้ยโจว
+          </h1>
+          <p class="text-xs sm:text-sm text-sky-200 font-medium leading-snug mt-0.5">
+            29 ธ.ค. 2026 – 4 ม.ค. 2027 • 5 ท่าน
+          </p>
+        </div>
+
+        <!-- TOP-RIGHT LIVE WEATHER WIDGET (Compact, non-overlapping) -->
+        <button
+          id="weatherWidgetBtn"
+          type="button"
+          onclick="openWeatherModal()"
+          class="shrink-0 bg-[#1E293B] hover:bg-slate-700 border border-sky-400/35 rounded-2xl px-2.5 py-1.5 flex items-center gap-2 shadow-md active:scale-95 transition text-left"
+          aria-label="ดูพยากรณ์อากาศและอุณหภูมิ"
+        >
+          <div id="weatherAnimBox" class="w-9 h-9 shrink-0 flex items-center justify-center">
+            <!-- Animated Weather SVG injected here -->
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-baseline gap-1">
+              <span id="weatherTempText" class="text-base sm:text-lg font-extrabold text-white">--°C</span>
+            </div>
+            <div id="weatherCityText" class="text-[11px] font-bold text-sky-300">คุนหมิง</div>
+            <div id="weatherCondText" class="text-[10px] text-slate-300">กำลังโหลด...</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Second Row: Font Size Toggle + Quick Status -->
+      <div class="flex items-center justify-between gap-2">
+        <button
+          id="fontToggleBtn"
+          type="button"
+          onclick="toggleFontSize()"
+          class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-bold border border-white/20 flex items-center gap-1.5"
+        >
+          <span id="fontToggleIcon">ก+</span>
+          <span id="fontToggleLabel">ตัวใหญ่</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openWeatherModal()"
+          class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 text-xs sm:text-sm font-semibold active:scale-95 transition"
+        >
+          🌤️ พยากรณ์ 7 วัน & เว็บอากาศ
+        </button>
+      </div>
+
+      <!-- Third Row: 4 Main Navigation Tabs (Clean 2x2 grid on mobile, 4-col on sm+) -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="เมนูหลัก">
+        <button
+          id="nav-itinerary"
+          type="button"
+          onclick="switchMainTab('itinerary')"
+          class="py-2.5 px-2.5 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-[0.98] flex items-center justify-center gap-1.5 bg-white text-[#0F172A] shadow-md"
+        >
+          <span>📅</span><span>แผนเที่ยว</span>
+        </button>
+        <button
+          id="nav-currency"
+          type="button"
+          onclick="switchMainTab('currency')"
+          class="py-2.5 px-2.5 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-[0.98] flex items-center justify-center gap-1.5 bg-[#1E293B] text-sky-100 border border-white/15 hover:bg-slate-700"
+        >
+          <span>💱</span><span>แปลงเงิน ¥↔฿</span>
+        </button>
+        <button
+          id="nav-packing"
+          type="button"
+          onclick="switchMainTab('packing')"
+          class="py-2.5 px-2.5 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-[0.98] flex items-center justify-center gap-1.5 bg-[#1E293B] text-sky-100 border border-white/15 hover:bg-slate-700"
+        >
+          <span>🎒</span><span>จัดกระเป๋า</span>
+        </button>
+        <button
+          id="nav-bookings"
+          type="button"
+          onclick="switchMainTab('bookings')"
+          class="py-2.5 px-2.5 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-[0.98] flex items-center justify-center gap-1.5 bg-[#1E293B] text-sky-100 border border-white/15 hover:bg-slate-700"
+        >
+          <span>📋</span><span>ตั๋ว & ที่พัก</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Day Selector Bar (Visible only on Itinerary Tab) -->
+    <div id="daySelectorWrapper" class="bg-[#1E293B] border-t border-white/10">
+      <div id="daySelector" class="max-w-3xl mx-auto px-3 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+        <!-- Day buttons injected by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-4 pt-4">
+
+    <!-- ==================== TAB 1: ITINERARY & SWIPEABLE CAROUSEL ==================== -->
+    <div id="tab-itinerary" class="space-y-5">
+      <!-- Day Summary Banner -->
+      <section id="daySummaryBar" class="bg-white border border-slate-200 rounded-2xl px-4 py-3.5 shadow-sm space-y-1.5">
+        <!-- Injected by JS -->
+      </section>
+
+      <!-- Swipeable Destination Photo Carousel -->
+      <section class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] flex items-center gap-1.5">
+              <span>📸</span><span>รูปสถานที่ & นำทาง</span>
+            </h2>
+            <p class="text-xs text-slate-600">ปัดซ้าย-ขวา เพื่อดูรูป คัดลอกชื่อ หรือเปิด Taxi Card 👉</p>
+          </div>
+
+          <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm text-xs font-bold">
+            <button
+              id="modeDayBtn"
+              type="button"
+              onclick="setCarouselMode('day')"
+              class="px-3 py-1.5 rounded-lg transition bg-[#0F172A] text-white"
+            >
+              วันนี้
+            </button>
+            <button
+              id="modeAllBtn"
+              type="button"
+              onclick="setCarouselMode('all')"
+              class="px-3 py-1.5 rounded-lg transition text-slate-600 hover:text-[#0F172A]"
+            >
+              ทุกที่ (13)
+            </button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button
+            type="button"
+            onclick="scrollCarousel(-1)"
+            aria-label="สถานที่ก่อนหน้า"
+            class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#0F172A] shadow-md border border-slate-200 absolute left-2 top-1/2 -translate-y-1/2 z-20 active:scale-95 transition"
+          >
+            ◀
+          </button>
+
+          <div id="carouselTrack" class="carousel-track flex gap-3.5 overflow-x-auto no-scrollbar py-1 px-1">
+            <!-- Carousel slides injected by JS -->
+          </div>
+
+          <button
+            type="button"
+            onclick="scrollCarousel(1)"
+            aria-label="สถานที่ถัดไป"
+            class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#0F172A] shadow-md border border-slate-200 absolute right-2 top-1/2 -translate-y-1/2 z-20 active:scale-95 transition"
+          >
+            ▶
+          </button>
+        </div>
+
+        <div class="flex items-center justify-center pt-0.5">
+          <div id="carouselDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+        </div>
+      </section>
+
+      <!-- Timeline Schedule -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-1 px-1">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] flex items-center gap-1.5">
+            <span>🗓️</span><span>ตารางเวลาวันนี้</span>
+          </h2>
+          <span class="text-xs font-medium text-slate-600">แตะการ์ดเพื่อดูรายละเอียดทั้งหมด</span>
+        </div>
+        <div id="timelineList" class="space-y-3">
+          <!-- Timeline cards injected by JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: CURRENCY CONVERTER (¥ ↔ ฿) ==================== -->
+    <div id="tab-currency" class="hidden space-y-4">
+      <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">💱 เครื่องคิดเลขแปลงเงิน</h2>
+            <p class="text-xs sm:text-sm text-slate-600">พิมพ์ราคาเงินหยวน (¥) แล้วดูเป็นเงินบาท (฿) ได้ทันที</p>
+          </div>
+          <button
+            type="button"
+            onclick="clearCurrency()"
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold border border-rose-200 active:scale-95 transition"
+          >
+            🧹 ล้างค่า
+          </button>
+        </div>
+
+        <!-- Editable Exchange Rate Box -->
+        <div class="bg-[#F1F5F9] rounded-2xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-bold text-[#0F172A]">
+            อัตราแลกเปลี่ยน: 1 หยวน (¥) =
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              id="exchangeRateInput"
+              type="number"
+              step="0.01"
+              min="0.1"
+              value="4.80"
+              oninput="onRateChange()"
+              class="w-24 px-3 py-1.5 rounded-xl bg-white border-2 border-slate-300 focus:border-[#0F172A] text-center font-extrabold text-base text-[#0F172A] outline-none"
+            />
+            <span class="text-sm font-bold text-slate-700">บาท (฿)</span>
+          </div>
+        </div>
+
+        <!-- Giant Real-Time Result Display -->
+        <div class="bg-[#0F172A] text-white rounded-3xl p-5 text-center space-y-1.5 shadow-md">
+          <div id="convResultLabel" class="text-xs sm:text-sm text-sky-300 font-semibold">
+            คิดเป็นเงินไทย (THB)
+          </div>
+          <div id="convResultBig" class="text-4xl sm:text-5xl font-black tracking-tight text-amber-300 break-all">
+            ฿ 0.00
+          </div>
+          <div id="convSubNote" class="text-xs text-slate-300">
+            เรท 1 ¥ = 4.80 ฿
+          </div>
+        </div>
+
+        <!-- Dual Inputs (CNY & THB) + Swap Direction -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-blue-50/70 border-2 border-blue-200 rounded-2xl p-3.5 space-y-1.5">
+            <label for="cnyInput" class="block text-xs sm:text-sm font-bold text-[#0F172A]">
+              🇨🇳 เงินหยวนจีน (CNY ¥)
+            </label>
+            <input
+              id="cnyInput"
+              type="number"
+              inputmode="decimal"
+              placeholder="พิมพ์จำนวนหยวน เช่น 50"
+              oninput="convertFromCNY()"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-blue-300 text-xl font-extrabold text-[#0F172A] outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-3.5 space-y-1.5">
+            <label for="thbInput" class="block text-xs sm:text-sm font-bold text-[#0F172A]">
+              🇹🇭 เงินบาทไทย (THB ฿)
+            </label>
+            <input
+              id="thbInput"
+              type="number"
+              inputmode="decimal"
+              placeholder="พิมพ์จำนวนบาท เช่น 240"
+              oninput="convertFromTHB()"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-emerald-300 text-xl font-extrabold text-[#0F172A] outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+        </div>
+
+        <!-- Quick-Tap Amount Chips -->
+        <div class="space-y-2">
+          <div class="text-xs sm:text-sm font-bold text-slate-700">⚡ กดเลือกราคาหยวนที่ใช้บ่อย:</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="quickSetCNY(10)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white font-bold text-sm text-[#0F172A] border border-slate-200 active:scale-95 transition">¥10</button>
+            <button type="button" onclick="quickSetCNY(20)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white font-bold text-sm text-[#0F172A] border border-slate-200 active:scale-95 transition">¥20</button>
+            <button type="button" onclick="quickSetCNY(30)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white font-bold text-sm text-[#0F172A] border border-slate-200 active:scale-95 transition">¥30</button>
+            <button type="button" onclick="quickSetCNY(50)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white font-bold text-sm text-[#0F172A] border border-slate-200 active:scale-95 transition">¥50</button>
+            <button type="button" onclick="quickSetCNY(100)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white font-bold text-sm text-[#0F172A] border border-slate-200 active:scale-95 transition">¥100</button>
+            <button type="button" onclick="quickSetCNY(200)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white font-bold text-sm text-[#0F172A] border border-slate-200 active:scale-95 transition">¥200</button>
+            <button type="button" onclick="quickSetCNY(500)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white font-bold text-sm text-[#0F172A] border border-slate-200 active:scale-95 transition">¥500</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Reference Table -->
+      <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-[#0F172A]">📊 ตารางเทียบราคาด่วน (ไม่ต้องพิมพ์)</h3>
+        <div id="quickRefTable" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 3: PACKING CHECKLIST ==================== -->
+    <div id="tab-packing" class="hidden space-y-4">
+      <!-- Progress Card -->
+      <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">🎒 เช็กลิสต์จัดกระเป๋า</h2>
+            <p class="text-xs sm:text-sm text-slate-600">บันทึกอัตโนมัติในเครื่อง • ติ๊กเช็กก่อนออกเดินทาง</p>
+          </div>
+          <div id="resetWrap">
+            <button
+              type="button"
+              onclick="askResetPacking()"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs sm:text-sm font-bold border border-slate-200 active:scale-95 transition"
+            >
+              🔄 ล้างการติ๊ก
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-sm font-bold text-[#0F172A]">
+            <span id="packingProgressText">0 / 18 รายการ</span>
+            <span id="packingPercentText" class="text-emerald-600">0%</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="packingProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Custom Item (Other) -->
+      <section class="bg-white rounded-3xl p-5 shadow-sm border-2 border-blue-200 space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-[#0F172A]">✨ เพิ่มของตัวเอง (Other)</h3>
+        <div class="space-y-2.5">
+          <input
+            id="customItemInput"
+            type="text"
+            placeholder="พิมพ์ชื่อของที่อยากเตรียมเพิ่ม เช่น กล้อง, แว่นตา, ขนม..."
+            onkeydown="if(event.key==='Enter') addCustomPackingItem()"
+            class="w-full px-4 py-3 rounded-2xl bg-[#F1F5F9] border border-slate-300 focus:border-[#0F172A] focus:bg-white text-sm sm:text-base font-medium text-[#0F172A] outline-none"
+          />
+          <div class="flex flex-wrap gap-2">
+            <select
+              id="customItemCat"
+              class="flex-1 min-w-[180px] px-3.5 py-2.5 rounded-xl bg-[#F1F5F9] border border-slate-300 text-sm font-bold text-[#0F172A] outline-none"
+            >
+              <option value="✨ อื่นๆ (Other)">✨ อื่นๆ (Other)</option>
+              <option value="📄 เอกสารและการเงิน">📄 เอกสารและการเงิน</option>
+              <option value="🧥 เสื้อผ้าหน้าหนาว (3–10°C)">🧥 เสื้อผ้าหน้าหนาว (3–10°C)</option>
+              <option value="🔌 อุปกรณ์และของใช้">🔌 อุปกรณ์และของใช้</option>
+              <option value="💊 ยาและสุขภาพ">💊 ยาและสุขภาพ</option>
+            </select>
+            <button
+              type="button"
+              onclick="addCustomPackingItem()"
+              class="px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-sm font-bold shadow-sm active:scale-95 transition"
+            >
+              + เพิ่มรายการ
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categorized Checklist Container -->
+      <div id="packingListContainer" class="space-y-4">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: BOOKINGS & TICKETS ==================== -->
+    <div id="tab-bookings" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <h2 class="text-xl font-extrabold text-[#0F172A]">📋 รวมรหัสจองตั๋ว & ที่พักทั้งหมด</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          แตะเพื่อคัดลอกรหัสจอง ชื่อภาษาอังกฤษ ชื่อภาษาจีน เปิด Taxi Card หรือเปิด Amap ได้ทันที
+        </p>
+      </div>
+      <div id="bookingsTabContent" class="space-y-5">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FULL-SCREEN TAXI CARD MODAL ==================== -->
+  <div id="taxiModal" class="fixed inset-0 z-[70] hidden bg-[#0F172A] flex flex-col">
+    <!-- Top Bar -->
+    <div class="bg-[#0F172A] text-white px-4 py-3.5 flex items-center justify-between gap-3 border-b border-white/15 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🚕</span>
+        <div>
+          <div class="text-base sm:text-lg font-extrabold leading-tight">Taxi Card (ยื่นให้คนขับดู)</div>
+          <div class="text-xs text-sky-300">Show to Driver / Station Staff</div>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="closeTaxiCard()"
+        class="px-4 py-2 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm sm:text-base shadow-md active:scale-95 transition shrink-0"
+      >
+        ✕ ปิด
+      </button>
+    </div>
+
+    <!-- Pure White High-Contrast Card Body -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-white flex flex-col justify-between gap-5">
+      <div id="taxiCardBody" class="max-w-2xl mx-auto w-full space-y-5">
+        <!-- Injected by JS -->
+      </div>
+
+      <div id="taxiCardActions" class="max-w-2xl mx-auto w-full pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WEATHER DETAILS & 7-DAY FORECAST MODAL ==================== -->
+  <div id="weatherModal" class="fixed inset-0 z-[60] hidden">
+    <div id="weatherBackdrop" onclick="closeWeatherModal()" class="sheet-backdrop fixed inset-0 bg-slate-900/65 backdrop-blur-[2px] opacity-0"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none p-0 sm:p-4">
+      <div id="weatherPanel" class="sheet-panel pointer-events-auto w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto translate-y-full sm:translate-y-8">
+        <div class="sticky top-0 z-10 bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between gap-2 rounded-t-3xl">
+          <div>
+            <h3 class="text-lg font-extrabold leading-snug">🌤️ พยากรณ์อากาศ & อุณหภูมิ</h3>
+            <p class="text-xs text-sky-200">ข้อมูลสดจาก Open-Meteo เริ่มตั้งแต่วันนี้ (7 วัน)</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeWeatherModal()"
+            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center active:scale-95 transition shrink-0"
+            aria-label="ปิด"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="weatherModalContent" class="p-4 sm:p-5 space-y-4 bg-[#F1F5F9]">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCHEDULE ITEM DETAIL BOTTOM SHEET ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden">
+    <div id="detailBackdrop" onclick="closeDetailModal()" class="sheet-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-[2px] opacity-0"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none p-0 sm:p-4">
+      <div id="detailPanel" class="sheet-panel pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto translate-y-full sm:translate-y-8">
+        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 pt-3 pb-2.5 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="w-10 h-1.5 bg-slate-300 rounded-full mx-auto sm:hidden absolute left-1/2 -translate-x-1/2 top-2"></div>
+          <span id="detailBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-[#0F172A] border border-blue-200 mt-2 sm:mt-0">
+            รายละเอียด
+          </span>
+          <button
+            type="button"
+            onclick="closeDetailModal()"
+            class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center mt-2 sm:mt-0 active:scale-95 transition shrink-0"
+            aria-label="ปิดหน้าต่าง"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="detailContent" class="p-5 space-y-4">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden max-w-[92vw] bg-[#0F172A] text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold border border-white/20 text-center leading-snug"
+  >
+    ✅ คัดลอกแล้ว
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * 1. WEATHER CITIES, EXTERNAL LINKS & CUSTOM SVG ANIMATIONS
+     */
+    const WEATHER_CITIES = {
+      kunming: {
+        key: 'kunming',
+        nameTh: 'คุนหมิง',
+        nameEn: 'Kunming',
+        lat: 25.0389,
+        lon: 102.7183,
+        accuUrl: 'https://www.accuweather.com/en/cn/kunming/106774/weather-forecast/106774',
+        weatherComUrl: 'https://weather.com/weather/tenday/l/Kunming+Yunnan+China',
+        windyUrl: 'https://www.windy.com/25.039/102.718?25.039,102.718,10'
+      },
+      guiyang: {
+        key: 'guiyang',
+        nameTh: 'กุ้ยหยาง',
+        nameEn: 'Guiyang',
+        lat: 26.6470,
+        lon: 106.6302,
+        accuUrl: 'https://www.accuweather.com/en/cn/guiyang/58495/weather-forecast/58495',
+        weatherComUrl: 'https://weather.com/weather/tenday/l/Guiyang+Guizhou+China',
+        windyUrl: 'https://www.windy.com/26.647/106.630?26.647,106.630,10'
+      },
+      wujiangzhai: {
+        key: 'wujiangzhai',
+        nameTh: 'อู่เจียงจ่าย',
+        nameEn: 'Wujiangzhai (Zunyi)',
+        lat: 27.5150,
+        lon: 106.8200,
+        accuUrl: 'https://www.accuweather.com/en/cn/zunyi/58499/weather-forecast/58499',
+        weatherComUrl: 'https://weather.com/weather/tenday/l/Zunyi+Guizhou+China',
+        windyUrl: 'https://www.windy.com/27.515/106.820?27.515,106.820,10'
+      }
+    };
+
+    const weatherCache = {};
+    let activeWeatherCity = 'kunming';
+    let modalWeatherCity = 'kunming';
+    let previewWeatherMode = 'live'; // 'live' | 'sunny' | 'rain' | 'thunder' | 'cold' | 'snow'
+
+    function classifyWeatherType(wmoCode, tempC) {
+      if ([95, 96, 99].includes(wmoCode)) return { type: 'thunder', labelTh: 'ฟ้าคะนอง' };
+      if ([71, 73, 75, 77, 85, 86].includes(wmoCode)) return { type: 'snow', labelTh: 'หิมะตก' };
+      if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(wmoCode)) return { type: 'rain', labelTh: 'ฝนตก' };
+      if (typeof tempC === 'number' && tempC <= 8) return { type: 'cold', labelTh: 'หนาวลมแรง' };
+      if ([0, 1].includes(wmoCode)) return { type: 'sunny', labelTh: 'แดดออก' };
+      return { type: 'cloudy', labelTh: 'มีเมฆ/หมอก' };
+    }
+
+    function getWeatherAnimSvg(type) {
+      switch (type) {
+        case 'sunny':
+          return `
+            <svg viewBox="0 0 36 36" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+              <g class="anim-sun-rays" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="3" x2="18" y2="7"/><line x1="18" y1="29" x2="18" y2="33"/>
+                <line x1="3" y1="18" x2="7" y2="18"/><line x1="29" y1="18" x2="33" y2="18"/>
+                <line x1="7.4" y1="7.4" x2="10.2" y2="10.2"/><line x1="25.8" y1="25.8" x2="28.6" y2="28.6"/>
+                <line x1="28.6" y1="7.4" x2="25.8" y2="10.2"/><line x1="10.2" y1="25.8" x2="7.4" y2="28.6"/>
+              </g>
+              <circle class="anim-sun-core" cx="18" cy="18" r="7.5" fill="#FDE047" stroke="#F59E0B" stroke-width="1.5"/>
+            </svg>`;
+        case 'rain':
+          return `
+            <svg viewBox="0 0 36 36" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+              <path class="anim-cloud" d="M10 21h16a5 5 0 0 0 .8-9.9A7 7 0 0 0 13 9.8 5.2 5.2 0 0 0 10 21Z" fill="#CBD5E1"/>
+              <g stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round">
+                <line class="anim-rain-1" x1="12" y1="23" x2="10.5" y2="28"/>
+                <line class="anim-rain-2" x1="18" y1="23" x2="16.5" y2="28"/>
+                <line class="anim-rain-3" x1="24" y1="23" x2="22.5" y2="28"/>
+              </g>
+            </svg>`;
+        case 'thunder':
+          return `
+            <svg viewBox="0 0 36 36" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+              <path class="anim-cloud" d="M9.5 20.5h17a5 5 0 0 0 .8-9.9A7 7 0 0 0 13 9.3a5.2 5.2 0 0 0-3.5 11.2Z" fill="#64748B"/>
+              <polygon class="anim-bolt" points="19,17 13.5,25 18,25 15.5,33 23.5,23 18.8,23" fill="#FACC15" stroke="#FEF08A" stroke-width="0.6"/>
+            </svg>`;
+        case 'snow':
+          return `
+            <svg viewBox="0 0 36 36" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+              <path class="anim-cloud" d="M10 20h16a4.8 4.8 0 0 0 .7-9.5A6.8 6.8 0 0 0 13.2 9.2 5 5 0 0 0 10 20Z" fill="#E2E8F0"/>
+              <g fill="#FFFFFF">
+                <circle class="anim-snow-1" cx="12" cy="24" r="2"/>
+                <circle class="anim-snow-2" cx="18" cy="24" r="2.2"/>
+                <circle class="anim-snow-3" cx="24" cy="24" r="2"/>
+              </g>
+            </svg>`;
+        case 'cold':
+          return `
+            <svg viewBox="0 0 36 36" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round">
+                <path class="anim-wind" d="M4 13h17a3 3 0 1 0-3-3"/>
+                <path class="anim-wind" d="M6 20h21a3 3 0 1 1-3 3"/>
+                <path class="anim-wind" d="M8 27h11"/>
+              </g>
+              <g class="anim-frost" stroke="#E0F2FE" stroke-width="1.6" stroke-linecap="round">
+                <line x1="28" y1="6" x2="28" y2="12"/><line x1="25" y1="9" x2="31" y2="9"/>
+              </g>
+            </svg>`;
+        default: // cloudy
+          return `
+            <svg viewBox="0 0 36 36" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="12" r="5" fill="#FDE047" opacity="0.85"/>
+              <path class="anim-cloud" d="M9 24h17.5a5 5 0 0 0 .8-9.9A7 7 0 0 0 13 12.8 5.3 5.3 0 0 0 9 24Z" fill="#E2E8F0"/>
+            </svg>`;
+      }
+    }
+
+    async function fetchCityWeather(cityKey) {
+      if (weatherCache[cityKey]) return weatherCache[cityKey];
+      const c = WEATHER_CITIES[cityKey];
+      if (!c) return null;
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=7`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Weather fetch failed');
+        const data = await res.json();
+        weatherCache[cityKey] = data;
+        return data;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function updateHeaderWeather(cityKey) {
+      activeWeatherCity = cityKey;
+      const city = WEATHER_CITIES[cityKey] || WEATHER_CITIES.kunming;
+      document.getElementById('weatherCityText').textContent = city.nameTh;
+
+      const data = await fetchCityWeather(cityKey);
+      renderHeaderWeatherWidget(city, data);
+    }
+
+    function renderHeaderWeatherWidget(city, data) {
+      const animBox = document.getElementById('weatherAnimBox');
+      const tempEl = document.getElementById('weatherTempText');
+      const condEl = document.getElementById('weatherCondText');
+
+      if (previewWeatherMode !== 'live') {
+        const mapLabel = {
+          sunny: { label: 'แดดออก', temp: '18°C' },
+          rain: { label: 'ฝนตก', temp: '11°C' },
+          thunder: { label: 'ฟ้าคะนอง', temp: '12°C' },
+          cold: { label: 'หนาวลมแรง', temp: '4°C' },
+          snow: { label: 'หิมะตก', temp: '0°C' }
+        };
+        const p = mapLabel[previewWeatherMode] || mapLabel.sunny;
+        animBox.innerHTML = getWeatherAnimSvg(previewWeatherMode);
+        tempEl.textContent = p.temp;
+        condEl.textContent = `${p.label} (ทดลอง)`;
+        return;
+      }
+
+      if (!data || !data.current) {
+        animBox.innerHTML = getWeatherAnimSvg('cold');
+        tempEl.textContent = '--°C';
+        condEl.textContent = 'แตะเพื่อดูอากาศ';
+        return;
+      }
+
+      const temp = Math.round(data.current.temperature_2m);
+      const wmo = data.current.weather_code;
+      const info = classifyWeatherType(wmo, temp);
+
+      animBox.innerHTML = getWeatherAnimSvg(info.type);
+      tempEl.textContent = `${temp}°C`;
+      condEl.textContent = info.labelTh;
+    }
+
+    function setWeatherPreview(mode) {
+      previewWeatherMode = mode;
+      const city = WEATHER_CITIES[activeWeatherCity] || WEATHER_CITIES.kunming;
+      renderHeaderWeatherWidget(city, weatherCache[activeWeatherCity]);
+      renderWeatherModalBody();
+      const msg = mode === 'live' ? '✅ กลับสู่สภาพอากาศจริงแล้ว' : `✨ ทดลองอนิเมชั่น: ${mode}`;
+      showToast(msg);
+    }
+
+    async function openWeatherModal() {
+      modalWeatherCity = activeWeatherCity;
+      openModal('weatherModal', 'weatherBackdrop', 'weatherPanel');
+      renderWeatherModalBody();
+      // Prefetch all 3 cities in parallel
+      await Promise.all([
+        fetchCityWeather('kunming'),
+        fetchCityWeather('guiyang'),
+        fetchCityWeather('wujiangzhai')
+      ]);
+      renderWeatherModalBody();
+    }
+
+    function closeWeatherModal() {
+      closeModal('weatherModal', 'weatherBackdrop', 'weatherPanel');
+    }
+
+    function selectModalWeatherCity(cityKey) {
+      modalWeatherCity = cityKey;
+      renderWeatherModalBody();
+    }
+
+    function formatThaiShortDate(isoDate, idx) {
+      if (idx === 0) return 'วันนี้';
+      const d = new Date(isoDate + 'T00:00:00');
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      return `${d.getDate()} ${months[d.getMonth()]}`;
+    }
+
+    function renderWeatherModalBody() {
+      const container = document.getElementById('weatherModalContent');
+      const city = WEATHER_CITIES[modalWeatherCity];
+      const data = weatherCache[modalWeatherCity];
+
+      const cityTabs = Object.values(WEATHER_CITIES).map(c => {
+        const active = c.key === modalWeatherCity;
+        return `
+          <button
+            type="button"
+            onclick="selectModalWeatherCity('${c.key}')"
+            class="flex-1 py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              active ? 'bg-[#0F172A] text-white shadow' : 'bg-white text-slate-700 border border-slate-200'
+            }"
+          >
+            ${c.nameTh}
+          </button>
+        `;
+      }).join('');
+
+      let forecastHtml = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500">⏳ กำลังโหลดพยากรณ์อากาศจาก Open-Meteo...</div>`;
+
+      if (data && data.current && data.daily) {
+        const curTemp = Math.round(data.current.temperature_2m);
+        const feelsLike = Math.round(data.current.apparent_temperature);
+        const wind = Math.round(data.current.wind_speed_10m);
+        const curInfo = classifyWeatherType(data.current.weather_code, curTemp);
+        const minToday = Math.round(data.daily.temperature_2m_min[0]);
+        const maxToday = Math.round(data.daily.temperature_2m_max[0]);
+
+        const rows = data.daily.time.map((t, i) => {
+          const tmax = Math.round(data.daily.temperature_2m_max[i]);
+          const tmin = Math.round(data.daily.temperature_2m_min[i]);
+          const dayInfo = classifyWeatherType(data.daily.weather_code[i], tmin);
+          return `
+            <div class="flex items-center justify-between gap-2 py-2.5 border-b border-slate-100 last:border-0">
+              <div class="w-16 text-sm font-bold text-[#0F172A]">${formatThaiShortDate(t, i)}</div>
+              <div class="flex items-center gap-2 flex-1">
+                <div class="w-8 h-8 shrink-0 flex items-center justify-center bg-[#0F172A] rounded-xl p-1">
+                  ${getWeatherAnimSvg(dayInfo.type)}
+                </div>
+                <span class="text-xs sm:text-sm font-semibold text-slate-700">${dayInfo.labelTh}</span>
+              </div>
+              <div class="text-sm font-extrabold text-[#0F172A]">
+                <span class="text-sky-600">${tmin}°</span> / <span class="text-amber-600">${tmax}°C</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        forecastHtml = `
+          <div class="bg-[#0F172A] text-white rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
+                ${getWeatherAnimSvg(curInfo.type)}
+              </div>
+              <div>
+                <div class="text-sm font-bold text-sky-300">${city.nameTh} (${city.nameEn})</div>
+                <div class="text-3xl font-black leading-tight">${curTemp}°C</div>
+                <div class="text-xs text-slate-300">${curInfo.labelTh} • รู้สึกเหมือน ${feelsLike}°C</div>
+              </div>
+            </div>
+            <div class="text-right text-xs space-y-1 text-slate-200">
+              <div class="font-bold">ต่ำสุด ${minToday}° / สูงสุด ${maxToday}°</div>
+              <div>💨 ลม ${wind} กม./ชม.</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 mb-2">📅 พยากรณ์อากาศ 7 วัน (เริ่มตั้งแต่วันนี้)</div>
+            ${rows}
+          </div>
+        `;
+      }
+
+      const previewButtons = [
+        { key: 'live', label: '📡 อากาศจริง' },
+        { key: 'sunny', label: '☀️ แดดออก' },
+        { key: 'rain', label: '🌧️ ฝนตก' },
+        { key: 'thunder', label: '⛈️ ฟ้าคะนอง' },
+        { key: 'cold', label: '🥶 หนาวลมแรง' },
+        { key: 'snow', label: '❄️ หิมะตก' }
+      ].map(b => `
+        <button
+          type="button"
+          onclick="setWeatherPreview('${b.key}')"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+            previewWeatherMode === b.key
+              ? 'bg-[#0F172A] text-white border-[#0F172A]'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+          }"
+        >
+          ${b.label}
+        </button>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="flex gap-2">${cityTabs}</div>
+        ${forecastHtml}
+
+        <!-- Direct Links to Accurate Weather Websites -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
+          <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">🌐 ลิงก์เว็บพยากรณ์อากาศแม่นยำ (${city.nameTh})</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <a href="${city.accuUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs sm:text-sm font-bold text-center">
+              ☀️ AccuWeather
+            </a>
+            <a href="${city.weatherComUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs sm:text-sm font-bold text-center">
+              🌦️ Weather.com
+            </a>
+            <a href="${city.windyUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-bold text-center">
+              💨 Windy.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle Animation Preview Strip -->
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2">
+          <div class="text-xs font-bold text-slate-600">🎬 ทดลองดูอนิเมชั่นสภาพอากาศมุมขวาบน:</div>
+          <div class="flex flex-wrap gap-1.5">${previewButtons}</div>
+        </div>
+      `;
+    }
+
+    /**
+     * 2. RICH INLINE SVG SCENIC ILLUSTRATIONS
+     */
+    function getScenicSvg(artKey) {
+      const svgs = {
+        bkkAirport: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyBkk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="60%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyBkk)"/>
+            <circle cx="490" cy="70" r="34" fill="#FDE047" opacity="0.92"/>
+            <path d="M0 230 Q150 215 300 230 T600 225 L600 300 L0 300 Z" fill="#1E293B"/>
+            <path d="M60 230 Q180 170 320 190 Q450 205 550 230 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3"/>
+            <rect x="90" y="200" width="420" height="32" rx="4" fill="#334155"/>
+            <g fill="#7DD3FC" opacity="0.9"><rect x="110" y="208" width="42" height="16" rx="2"/><rect x="168" y="208" width="42" height="16" rx="2"/><rect x="226" y="208" width="42" height="16" rx="2"/><rect x="284" y="208" width="42" height="16" rx="2"/><rect x="342" y="208" width="42" height="16" rx="2"/><rect x="400" y="208" width="42" height="16" rx="2"/></g>
+            <rect x="485" y="120" width="18" height="85" fill="#CBD5E1"/>
+            <polygon points="472,120 516,120 508,102 480,102" fill="#0F172A"/>
+            <g transform="translate(205,95) rotate(-14)"><ellipse cx="75" cy="18" rx="68" ry="12" fill="#FFFFFF"/><polygon points="55,14 25,-20 45,-20 85,14" fill="#E2E8F0"/><polygon points="55,22 30,50 48,50 82,22" fill="#CBD5E1"/><polygon points="15,15 0,-8 14,-8 32,15" fill="#EF4444"/></g>
+          </svg>`,
+        kmgAirport: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyKmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#BAE6FD"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyKmg)"/>
+            <path d="M0 220 L110 160 L230 205 L370 150 L510 200 L600 170 L600 300 L0 300 Z" fill="#64748B" opacity="0.45"/>
+            <rect x="0" y="235" width="600" height="65" fill="#334155"/>
+            <path d="M50 235 C140 150, 460 150, 550 235 Z" fill="#F59E0B"/>
+            <path d="M80 235 C160 170, 440 170, 520 235 Z" fill="#FDE68A" opacity="0.7"/>
+            <rect x="100" y="205" width="400" height="32" fill="#1E293B"/>
+            <g fill="#38BDF8" opacity="0.85"><rect x="120" y="213" width="55" height="16" rx="3"/><rect x="190" y="213" width="55" height="16" rx="3"/><rect x="260" y="213" width="80" height="16" rx="3"/><rect x="355" y="213" width="55" height="16" rx="3"/><rect x="425" y="213" width="55" height="16" rx="3"/></g>
+            <g transform="translate(360,65) rotate(8)"><ellipse cx="55" cy="14" rx="50" ry="9" fill="#FFFFFF"/><polygon points="40,12 18,-14 34,-14 62,12" fill="#E2E8F0"/><polygon points="10,12 0,-6 11,-6 24,12" fill="#2563EB"/></g>
+          </svg>`,
+        fumanjiaHotel: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyLoft" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#312E81"/><stop offset="100%" stop-color="#818CF8"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyLoft)"/>
+            <circle cx="95" cy="65" r="26" fill="#FEF08A" opacity="0.9"/>
+            <rect x="120" y="85" width="150" height="215" rx="8" fill="#1E293B"/>
+            <rect x="295" y="55" width="185" height="245" rx="8" fill="#0F172A"/>
+            <g fill="#FDE68A"><rect x="140" y="110" width="45" height="24" rx="3"/><rect x="205" y="110" width="45" height="24" rx="3"/><rect x="140" y="152" width="45" height="24" rx="3"/><rect x="205" y="152" width="45" height="24" rx="3"/><rect x="140" y="194" width="45" height="24" rx="3"/><rect x="205" y="194" width="45" height="24" rx="3"/><rect x="320" y="85" width="55" height="30" rx="3"/><rect x="395" y="85" width="55" height="30" rx="3"/><rect x="320" y="132" width="55" height="30" rx="3"/><rect x="395" y="132" width="55" height="30" rx="3"/><rect x="320" y="180" width="55" height="30" rx="3"/><rect x="395" y="180" width="55" height="30" rx="3"/></g>
+            <rect x="355" y="238" width="65" height="62" rx="4" fill="#38BDF8" opacity="0.65"/>
+            <rect x="0" y="270" width="600" height="30" fill="#1E293B"/>
+          </svg>`,
+        crhTrain: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyTrain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#DBEAFE"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyTrain)"/>
+            <path d="M0 205 Q90 110 180 190 Q290 100 410 185 Q510 115 600 180 L600 300 L0 300 Z" fill="#10B981" opacity="0.65"/>
+            <rect x="0" y="212" width="600" height="18" fill="#CBD5E1"/>
+            <rect x="80" y="230" width="26" height="70" fill="#94A3B8"/><rect x="260" y="230" width="26" height="70" fill="#94A3B8"/><rect x="440" y="230" width="26" height="70" fill="#94A3B8"/>
+            <path d="M40 210 L445 210 C510 210, 545 196, 558 180 C540 164, 495 158, 445 158 L40 158 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+            <path d="M40 186 L542 186" stroke="#2563EB" stroke-width="6"/>
+            <g fill="#1E293B"><rect x="75" y="166" width="48" height="14" rx="4"/><rect x="140" y="166" width="48" height="14" rx="4"/><rect x="205" y="166" width="48" height="14" rx="4"/><rect x="270" y="166" width="48" height="14" rx="4"/><rect x="335" y="166" width="48" height="14" rx="4"/><rect x="400" y="166" width="48" height="14" rx="4"/><path d="M465 166 L515 170 L505 180 L465 180 Z"/></g>
+          </svg>`,
+        yihuaHostel: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyHostel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F766E"/><stop offset="100%" stop-color="#99F6E4"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyHostel)"/>
+            <rect x="0" y="240" width="600" height="60" fill="#1E293B"/>
+            <rect x="130" y="105" width="340" height="140" rx="10" fill="#FFFBEB"/>
+            <polygon points="105,110 300,48 495,110" fill="#0F172A"/>
+            <rect x="165" y="135" width="60" height="42" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+            <rect x="375" y="135" width="60" height="42" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+            <rect x="262" y="155" width="76" height="90" rx="8" fill="#78350F"/>
+            <circle cx="245" cy="135" r="11" fill="#EF4444"/><circle cx="355" cy="135" r="11" fill="#EF4444"/>
+          </svg>`,
+        minshengRd: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyFood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C2D12"/><stop offset="100%" stop-color="#FB923C"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyFood)"/>
+            <rect x="40" y="90" width="140" height="210" fill="#1E293B"/><rect x="420" y="85" width="140" height="215" fill="#1E293B"/>
+            <rect x="185" y="45" width="230" height="58" rx="10" fill="#EF4444" stroke="#FDE047" stroke-width="4"/>
+            <text x="300" y="83" text-anchor="middle" fill="#FEF08A" font-size="26" font-weight="bold">民生路好吃街</text>
+            <circle cx="110" cy="130" r="16" fill="#FDE047"/><circle cx="490" cy="130" r="16" fill="#FDE047"/>
+            <ellipse cx="300" cy="220" rx="62" ry="46" fill="#F59E0B"/>
+            <circle cx="282" cy="208" r="6" fill="#1E293B"/><circle cx="318" cy="208" r="6" fill="#1E293B"/>
+            <path d="M288 228 Q300 240 312 228" stroke="#1E293B" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>`,
+        taipingRd: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyCanal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyCanal)"/>
+            <polygon points="210,165 390,165 460,300 140,300" fill="#38BDF8" opacity="0.75"/>
+            <rect x="20" y="80" width="175" height="220" fill="#334155"/><rect x="405" y="75" width="175" height="225" fill="#334155"/>
+            <rect x="45" y="125" width="120" height="50" rx="8" fill="#FDE68A"/><rect x="430" y="120" width="120" height="50" rx="8" fill="#F472B6"/>
+            <path d="M185 165 Q300 85 415 165" fill="none" stroke="#38BDF8" stroke-width="8"/>
+            <path d="M205 165 Q300 105 395 165" fill="none" stroke="#F472B6" stroke-width="5"/>
+          </svg>`,
+        jiaxiu: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyJiaxiu" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E1B4B"/><stop offset="65%" stop-color="#4338CA"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyJiaxiu)"/>
+            <rect x="0" y="220" width="600" height="80" fill="#0F172A"/>
+            <path d="M0 230 Q120 175 240 230 Q360 175 480 230 Q540 200 600 230 L600 250 L0 250 Z" fill="#CBD5E1"/>
+            <rect x="240" y="142" width="120" height="72" fill="#7F1D1D"/>
+            <polygon points="210,152 300,112 390,152" fill="#F59E0B"/>
+            <polygon points="225,122 300,86 375,122" fill="#FBBF24"/>
+            <polygon points="245,94 300,58 355,94" fill="#FDE047"/>
+            <ellipse cx="300" cy="268" rx="75" ry="12" fill="#FDE047" opacity="0.45"/>
+          </svg>`,
+        qingyun: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#111827"/><stop offset="100%" stop-color="#4C1D95"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyNight)"/>
+            <rect x="55" y="45" width="120" height="46" rx="8" fill="#EC4899"/>
+            <rect x="210" y="34" width="180" height="58" rx="10" fill="#06B6D4"/>
+            <text x="300" y="72" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="bold">青云市集</text>
+            <rect x="425" y="50" width="120" height="46" rx="8" fill="#F59E0B"/>
+            <path d="M40 150 L300 108 L560 150" stroke="#A855F7" stroke-width="8" fill="none"/>
+            <rect x="60" y="160" width="480" height="140" rx="8" fill="#1F2937"/>
+            <g fill="#FDE047"><circle cx="120" cy="190" r="10"/><circle cx="210" cy="190" r="10"/><circle cx="300" cy="190" r="10"/><circle cx="390" cy="190" r="10"/><circle cx="480" cy="190" r="10"/></g>
+            <rect x="110" y="218" width="110" height="58" rx="6" fill="#38BDF8" opacity="0.85"/>
+            <rect x="245" y="218" width="110" height="58" rx="6" fill="#F472B6" opacity="0.85"/>
+            <rect x="380" y="218" width="110" height="58" rx="6" fill="#34D399" opacity="0.85"/>
+          </svg>`,
+        wujiangzhai: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyWjz" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="55%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#0D9488"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyWjz)"/>
+            <g stroke="#FDE047" stroke-width="3" stroke-linecap="round"><line x1="160" y1="60" x2="160" y2="32"/><line x1="160" y1="60" x2="184" y2="44"/><line x1="160" y1="60" x2="184" y2="76"/><line x1="160" y1="60" x2="136" y2="44"/><line x1="160" y1="60" x2="136" y2="76"/></g>
+            <g stroke="#F472B6" stroke-width="3" stroke-linecap="round"><line x1="440" y1="70" x2="440" y2="42"/><line x1="440" y1="70" x2="464" y2="54"/><line x1="440" y1="70" x2="464" y2="86"/><line x1="440" y1="70" x2="416" y2="54"/><line x1="440" y1="70" x2="416" y2="86"/></g>
+            <rect x="0" y="220" width="600" height="80" fill="#0F766E"/>
+            <rect x="45" y="145" width="130" height="80" fill="#78350F"/><polygon points="30,150 110,112 190,150" fill="#1E293B"/>
+            <rect x="215" y="130" width="170" height="95" fill="#92400E"/><polygon points="195,135 300,92 405,135" fill="#1E293B"/>
+            <rect x="425" y="150" width="130" height="75" fill="#78350F"/><polygon points="410,155 490,118 570,155" fill="#1E293B"/>
+            <g fill="#FDE047"><rect x="70" y="165" width="28" height="26" rx="3"/><rect x="120" y="165" width="28" height="26" rx="3"/><rect x="245" y="154" width="32" height="30" rx="3"/><rect x="320" y="154" width="32" height="30" rx="3"/><rect x="450" y="168" width="28" height="26" rx="3"/><rect x="500" y="168" width="28" height="26" rx="3"/></g>
+            <path d="M245 258 Q300 274 355 258 L340 270 L260 270 Z" fill="#FDE68A"/>
+          </svg>`,
+        angeHotel: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyAnge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E40AF"/><stop offset="100%" stop-color="#93C5FD"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyAnge)"/>
+            <rect x="150" y="65" width="300" height="235" rx="12" fill="#FFFFFF"/>
+            <rect x="150" y="65" width="300" height="40" rx="12" fill="#0F172A"/>
+            <text x="300" y="92" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="bold">KUNMING ANGE HOTEL</text>
+            <g fill="#38BDF8"><rect x="180" y="125" width="60" height="34" rx="4"/><rect x="270" y="125" width="60" height="34" rx="4"/><rect x="360" y="125" width="60" height="34" rx="4"/><rect x="180" y="176" width="60" height="34" rx="4"/><rect x="270" y="176" width="60" height="34" rx="4"/><rect x="360" y="176" width="60" height="34" rx="4"/></g>
+            <rect x="260" y="232" width="80" height="68" rx="6" fill="#0F172A"/>
+          </svg>`,
+        kunmingChill: `
+          <svg viewBox="0 0 600 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="skyLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#E0F2FE"/></linearGradient></defs>
+            <rect width="600" height="300" fill="url(#skyLake)"/>
+            <circle cx="480" cy="65" r="30" fill="#FDE047"/>
+            <rect x="0" y="198" width="600" height="102" fill="#10B981" opacity="0.75"/>
+            <path d="M180 202 Q300 154 420 202" fill="none" stroke="#F8FAFC" stroke-width="10"/>
+            <polygon points="245,154 300,115 355,154" fill="#DC2626"/>
+            <rect x="265" y="154" width="70" height="44" fill="#FEF3C7"/>
+            <circle cx="110" cy="160" r="46" fill="#059669"/><circle cx="495" cy="164" r="42" fill="#059669"/>
+          </svg>`
+      };
+      return svgs[artKey] || svgs.kunmingChill;
+    }
+
+    /**
+     * 3. EXACT 13 LOCATIONS (WITH FULL CHINESE & ENGLISH ADDRESSES FOR TAXI CARD)
+     */
+    const ALL_PLACES = [
+      {
+        id: "bkk",
+        city: "กรุงเทพฯ",
+        nameTh: "สนามบินสุวรรณภูมิ",
+        nameEn: "Suvarnabhumi Airport",
+        nameCn: "素万那普机场",
+        addrEn: "999 Moo 1, Nong Prue, Bang Phli, Samut Prakan 10540, Thailand",
+        addrCn: "泰国北榄府挽披县素万那普国际机场",
+        category: "✈️ สนามบิน",
+        art: "bkkAirport",
+        ref: "1622933310710340",
+        tip: "เช็กอินเที่ยวบิน MU9642 (China Eastern) เวลา 06:00 น. เครื่องออก 08:30 น.",
+        mapUrl: "https://maps.app.goo.gl/DUbCEDmWAaWnUDDk6",
+        mapType: "Google Maps"
+      },
+      {
+        id: "kmg_air",
+        city: "คุนหมิง",
+        nameTh: "สนามบินคุนหมิงฉางสุ่ย",
+        nameEn: "Kunming Changshui International Airport",
+        nameCn: "昆明长水国际机场",
+        addrEn: "Changshui Village, Guandu District, Kunming, Yunnan, China",
+        addrCn: "云南省昆明市官渡区长水街道昆明长水国际机场",
+        category: "✈️ สนามบิน",
+        art: "kmgAirport",
+        ref: "1622933310710340",
+        tip: "ลงเครื่อง 11:55 น. (29 ธ.ค.) และขากลับมาเช็กอิน 06:15 น. (4 ม.ค.)",
+        mapUrl: "https://surl.amap.com/17Sg5zA1tc2E",
+        mapType: "Amap"
+      },
+      {
+        id: "fumanjia",
+        city: "คุนหมิง",
+        nameTh: "โรงแรม Fumanjia LOFT",
+        nameEn: "Fumanjia LOFT | Taofang Hotel (Kunming South Railway Station)",
+        nameCn: "富满家LOFT酒店(昆明高铁南站店)",
+        addrEn: "Near Kunming South Railway Station, Chenggong District, Kunming, Yunnan",
+        addrCn: "云南省昆明市呈贡区昆明高铁南站附近 富满家LOFT酒店",
+        category: "🏨 ที่พักคืนที่ 1",
+        art: "fumanjiaHotel",
+        ref: "1622932788244284",
+        tip: "นั่ง Didi จากสนามบิน ~40 นาที อยู่ใกล้สถานีรถไฟคุนหมิงหนาน เดินทางเช้าวันรุ่งขึ้นสะดวกมาก",
+        mapUrl: "https://surl.amap.com/3dibTQl8oa8n",
+        mapType: "Amap"
+      },
+      {
+        id: "kmg_south",
+        city: "คุนหมิง",
+        nameTh: "สถานีรถไฟคุนหมิงหนาน",
+        nameEn: "Kunming South Railway Station",
+        nameCn: "昆明南站",
+        addrEn: "Wujiaying Subdistrict, Chenggong District, Kunming, Yunnan",
+        addrCn: "云南省昆明市呈贡区吴家营街道 昆明南站",
+        category: "🚄 สถานีรถไฟ",
+        art: "crhTrain",
+        ref: "1622933415398999",
+        tip: "ควรไปถึงสถานีเวลา 07:30 น. เผื่อเวลาสแกนกระเป๋าและตรวจพาสปอร์ต",
+        mapUrl: "https://surl.amap.com/1gKHDAm756Z",
+        mapType: "Amap"
+      },
+      {
+        id: "gy_north",
+        city: "กุ้ยหยาง",
+        nameTh: "สถานีรถไฟกุ้ยหยางเป่ย",
+        nameEn: "Guiyangbei Railway Station",
+        nameCn: "贵阳北站",
+        addrEn: "Yangguan Avenue, Guanshanhu District, Guiyang, Guizhou",
+        addrCn: "贵州省贵阳市观山湖区阳关大道 贵阳北站",
+        category: "🚄 สถานีรถไฟ",
+        art: "crhTrain",
+        ref: "1622933415425025",
+        tip: "สถานีหลักของเมืองกุ้ยหยาง ใช้นั่งต่อไปอู่เจียงจ่ายและกลับคุนหมิง",
+        mapUrl: "https://surl.amap.com/HqhLLUX3W5",
+        mapType: "Amap"
+      },
+      {
+        id: "yihua",
+        city: "กุ้ยหยาง",
+        nameTh: "โรงแรม Yihua Yisu Hostel",
+        nameEn: "Yihua Yisu Hostel (Guiyang Jiaxiu Pavilion)",
+        nameCn: "艺画一宿民宿",
+        addrEn: "Xinglong East Lane, Nanming District, Guiyang (Near Jiaxiu Pavilion)",
+        addrCn: "贵州省贵阳市南明区兴隆东巷 (甲秀楼附近) 艺画一宿民宿",
+        category: "🏨 ที่พักกุ้ยหยาง",
+        art: "yihuaHostel",
+        ref: "1622932788614221",
+        tip: "เช็กอิน 12:00 น. • 5 คนแนะนำเรียก Didi 2 คัน หรือรถ 6 ที่นั่ง • เดินไปหอเจี่ยซิ่วแค่ 500 ม.",
+        mapUrl: "https://surl.amap.com/3egjpIkS13bLQ",
+        mapType: "Amap"
+      },
+      {
+        id: "minsheng",
+        city: "กุ้ยหยาง",
+        nameTh: "ถนนหมินเชิงลู่",
+        nameEn: "Minsheng Road Food Street",
+        nameCn: "民生路好吃街",
+        addrEn: "Minsheng Road, Yunyan District, Guiyang, Guizhou",
+        addrCn: "贵州省贵阳市云岩区民生路 民生路好吃街",
+        category: "🍜 ของกิน",
+        art: "minshengRd",
+        ref: "",
+        tip: "ถนนของกินท้องถิ่นกุ้ยหยาง เดินทางราบไม่เหนื่อย นั่ง Didi จากโรงแรมแค่ 7 นาที",
+        mapUrl: "https://surl.amap.com/cDZnwEGjelg",
+        mapType: "Amap"
+      },
+      {
+        id: "taiping",
+        city: "กุ้ยหยาง",
+        nameTh: "ถนนไท่ผิงลู่",
+        nameEn: "Taiping Road Night Market",
+        nameCn: "太平路市集",
+        addrEn: "Taiping Road, Yunyan District, Guiyang, Guizhou",
+        addrCn: "贵州省贵阳市云岩区太平路 太平路市集",
+        category: "🏮 คาเฟ่ & ริมคลอง",
+        art: "taipingRd",
+        ref: "",
+        tip: "คาเฟ่ริมคลอง มุมถ่ายรูปสวย เดินต่อจากถนนหมินเชิงลู่เพียง 500 เมตร (~5 นาที)",
+        mapUrl: "https://surl.amap.com/1jwhvOeOwer8",
+        mapType: "Amap"
+      },
+      {
+        id: "jiaxiu",
+        city: "กุ้ยหยาง",
+        nameTh: "หอเจี่ยซิ่ว",
+        nameEn: "Jiaxiu Pavilion (Jiaxiu Building)",
+        nameCn: "甲秀楼",
+        addrEn: "No. 8 Cuiwei Lane, Nanming District, Guiyang, Guizhou",
+        addrCn: "贵州省贵阳市南明区翠微巷8号 甲秀楼",
+        category: "🏮 แลนด์มาร์ก",
+        art: "jiaxiu",
+        ref: "",
+        tip: "แลนด์มาร์กคู่เมืองกุ้ยหยาง ชมไฟเย็นริมน้ำสวยมาก เดินจากโรงแรม Yihua แค่ 5 นาที",
+        mapUrl: "https://surl.amap.com/s5w0AmV5vb",
+        mapType: "Amap"
+      },
+      {
+        id: "qingyun",
+        city: "กุ้ยหยาง",
+        nameTh: "ถนนคนเดินชิงอวิ๋น",
+        nameEn: "Qingyun Market",
+        nameCn: "青云市集",
+        addrEn: "No. 83 Qingyun Road, Nanming District, Guiyang, Guizhou",
+        addrCn: "贵州省贵阳市南明区青云路83号 青云市集",
+        category: "🍜 ของกิน & ช้อป",
+        art: "qingyun",
+        ref: "",
+        tip: "ตลาดกลางคืนยอดฮิต มีโซนหลังคาไม่หนาว ของกิน คาเฟ่ ร้านของฝากครบ เดินจากหอเจี่ยซิ่ว 12 นาที",
+        mapUrl: "https://surl.amap.com/Ml3AtTkn82c",
+        mapType: "Amap"
+      },
+      {
+        id: "wjz_station",
+        city: "อู่เจียงจ่าย",
+        nameTh: "สถานีรถไฟอู่เจียงจ่าย",
+        nameEn: "Wujiangzhai Station",
+        nameCn: "乌江寨站",
+        addrEn: "Shangji Town, Bozhou District, Zunyi, Guizhou",
+        addrCn: "贵州省遵义市播州区尚嵇镇 乌江寨站",
+        category: "🚄 สถานีรถไฟ",
+        art: "crhTrain",
+        ref: "1622933415425025",
+        tip: "นั่งรถไฟจากกุ้ยหยางเป่ยแค่ 37 นาที แล้วต่อรถรับ-ส่งหรือ Didi เข้าหมู่บ้าน",
+        mapUrl: "https://surl.amap.com/3dM6XBCm1m5oo",
+        mapType: "Amap"
+      },
+      {
+        id: "yanbang",
+        city: "อู่เจียงจ่าย",
+        nameTh: "ที่พัก Wujiangzhai Yanbang Inn",
+        nameEn: "Zunyi Wujiang Zhai Yanbang Inn",
+        nameCn: "遵义乌江寨盐帮客栈",
+        addrEn: "Wujiangzhai International Tourism Resort, Bozhou District, Zunyi, Guizhou",
+        addrCn: "贵州省遵义市播州区尚嵇镇乌江寨国际旅游度假区 盐帮客栈",
+        category: "🏮 หมู่บ้าน & ที่พัก",
+        art: "wujiangzhai",
+        ref: "1622932788244284",
+        tip: "รวมค่าเข้าหมู่บ้านแล้ว ชมโชว์ตู๋จู๋เพียว โชว์โดรน & พลุคืนสิ้นปี และล่องเรือพายยามเช้า (60 หยวน)",
+        mapUrl: "https://surl.amap.com/3dcGcKNgCdOi",
+        mapType: "Amap"
+      },
+      {
+        id: "ange",
+        city: "คุนหมิง",
+        nameTh: "โรงแรม Kunming Ange Hotel",
+        nameEn: "Kunming Ange Hotel (Railway Station Guannan Avenue)",
+        nameCn: "昆明安格酒店(火车站官南大道店)",
+        addrEn: "Guannan Avenue, Guandu District, Kunming, Yunnan (Near Kunming Railway Station)",
+        addrCn: "云南省昆明市官渡区官南大道 (火车站附近) 昆明安格酒店",
+        category: "🏨 ที่พักคืนที่ 5–6",
+        art: "angeHotel",
+        ref: "1622932788820669",
+        tip: "พัก 2 คืน (2–4 ม.ค.) นั่ง Didi ไปสนามบินคุนหมิงฉางสุ่ยประมาณ 35 นาที",
+        mapUrl: "https://surl.amap.com/3eedcO2OL6Zm",
+        mapType: "Amap"
+      }
+    ];
+
+    /**
+     * 4. EXACT 7-DAY SCHEDULE
+     */
+    const DAYS_DATA = [
+      {
+        dayNum: 1, shortDate: "29 ธ.ค.", city: "คุนหมิง", weatherCity: "kunming",
+        route: "กรุงเทพฯ ✈️ คุนหมิง", hotel: "Fumanjia LOFT",
+        placeIds: ["bkk", "kmg_air", "fumanjia"],
+        schedule: [
+          { time: "06:00", emoji: "✈️", title: "เช็กอินสนามบินสุวรรณภูมิ (MU9642)", transport: "🚗 รถส่วนตัว", placeId: "bkk", ref: "1622933310710340", tip: "เช็กอินสายการบิน China Eastern Airlines เตรียมพาสปอร์ตและพาวเวอร์แบงก์ (CCC)" },
+          { time: "08:30", emoji: "🛫", title: "บินไปคุนหมิง (2 ชม. 25 นาที)", transport: "✈️ MU9642", art: "bkkAirport", ref: "1622933310710340", tip: "เวลาที่ประเทศจีนเร็วกว่าประเทศไทย 1 ชั่วโมง" },
+          { time: "11:55", emoji: "🛬", title: "ถึงสนามบินคุนหมิงฉางสุ่ย", transport: "✈️ สนามบิน", placeId: "kmg_air", tip: "ผ่าน ตม. รับกระเป๋า แล้วเรียกรถ Didi เข้าที่พัก" },
+          { time: "13:00", emoji: "🏨", title: "เดินทางไปเช็กอินโรงแรม Fumanjia LOFT", transport: "🚗 Didi ~40 นาที", placeId: "fumanjia", ref: "1622932788244284", tip: "เก็บกระเป๋า พักผ่อนให้หายเหนื่อยจากการเดินทาง" },
+          { time: "14:00", emoji: "🍜", title: "ทานมื้อเที่ยง & พักผ่อนตามอัธยาศัย", transport: "🚶 เดิน", art: "kunmingChill", tip: "หาของกินอร่อยๆ ใกล้ที่พักและพักผ่อนสบายๆ" },
+          { time: "18:00", emoji: "🌙", title: "มื้อเย็น & เดินเล่นชิลๆ ใกล้ที่พัก", transport: "🚶 เดิน", art: "fumanjiaHotel", tip: "เดินย่อยเบาๆ แถวที่พัก" },
+          { time: "20:45", emoji: "🛏️", title: "กลับเข้าที่พักนอน", transport: "🏨 Fumanjia LOFT", placeId: "fumanjia", tip: "นอนพักผ่อนให้เต็มที่ พรุ่งนี้ตื่นเช้าขึ้นรถไฟความเร็วสูง" }
+        ]
+      },
+      {
+        dayNum: 2, shortDate: "30 ธ.ค.", city: "กุ้ยหยาง", weatherCity: "guiyang",
+        route: "คุนหมิงหนาน 🚄 กุ้ยหยางเป่ย", hotel: "Yihua Yisu Hostel",
+        placeIds: ["kmg_south", "gy_north", "yihua", "minsheng", "taiping", "jiaxiu", "qingyun"],
+        schedule: [
+          { time: "07:30", emoji: "🚗", title: "ไปสถานีรถไฟคุนหมิงหนาน", transport: "🚗 Didi ~10 นาที", placeId: "kmg_south", tip: "เผื่อเวลาสแกนกระเป๋าและตรวจพาสปอร์ตเข้าสถานี" },
+          { time: "08:34", emoji: "🚄", title: "นั่งรถไฟ CRH ไปกุ้ยหยางเป่ย (2 ชม. 59 นาที)", transport: "🚄 CRH", placeId: "kmg_south", ref: "1622933415398999", tip: "ใช้พาสปอร์ตสแกนเข้าชานชาลาได้เลย" },
+          { time: "11:33", emoji: "🚉", title: "ถึงสถานีกุ้ยหยางเป่ย", transport: "🚄 CRH", placeId: "gy_north", tip: "เดินออกมารอเรียกรถ Didi ไปที่พัก" },
+          { time: "11:45", emoji: "🏨", title: "เช็กอิน Yihua Yisu Hostel (เช็คอิน 12:00)", transport: "🚗 Didi ~25 นาที", placeId: "yihua", ref: "1622932788614221", tip: "5 คนแนะนำเรียก Didi 2 คัน หรือรถใหญ่ 6 ที่นั่ง" },
+          { time: "14:00", emoji: "🍜", title: "เดินชิลถนนหมินเชิงลู่ (ของกินอร่อย)", transport: "🚗 Didi ~7 นาที", placeId: "minsheng", tip: "ถนนของกินท้องถิ่นกุ้ยหยาง เดินทางราบไม่เหนื่อย" },
+          { time: "15:45", emoji: "☕", title: "เดินต่อถนนไท่ผิงลู่ (คาเฟ่ริมคลอง)", transport: "🚶 เดิน ~5 นาที", placeId: "taiping", tip: "คาเฟ่ริมคลอง มุมถ่ายรูปสวย ห่างจากหมินเชิงลู่แค่ 500 ม." },
+          { time: "17:30", emoji: "🏮", title: "ถ่ายรูปหอเจี่ยซิ่วเปิดไฟริมน้ำ", transport: "🚶 เดิน 5 นาทีจากโรงแรม", placeId: "jiaxiu", tip: "แลนด์มาร์กคู่เมืองกุ้ยหยาง ชมไฟเย็นสะท้อนน้ำสวยมาก" },
+          { time: "18:30", emoji: "🌃", title: "มื้อเย็น & เดินชิลถนนคนเดินชิงอวิ๋น", transport: "🚶 เดิน ~12 นาที", placeId: "qingyun", tip: "แหล่งช้อปปิ้ง ของกิน คาเฟ่ มีโซนหลังคาไม่หนาว" },
+          { time: "20:30", emoji: "🛏️", title: "กลับเข้าที่พักนอน", transport: "🚗 Didi 5 นาที", placeId: "yihua", tip: "กลับไม่ดึก พักผ่อนสบายๆ ที่ Yihua Yisu Hostel" }
+        ]
+      },
+      {
+        dayNum: 3, shortDate: "31 ธ.ค.", city: "อู่เจียงจ่าย", weatherCity: "wujiangzhai",
+        route: "กุ้ยหยางเป่ย 🚄 อู่เจียงจ่าย", hotel: "Wujiangzhai Yanbang Inn",
+        placeIds: ["gy_north", "wjz_station", "yanbang"],
+        schedule: [
+          { time: "07:45", emoji: "🚗", title: "ไปสถานีกุ้ยหยางเป่ย", transport: "🚗 Didi ~25 นาที", placeId: "gy_north", tip: "เช็กเอาต์และเผื่อเวลาตรวจกระเป๋าเข้าสถานี" },
+          { time: "09:02", emoji: "🚄", title: "นั่งรถไฟ CRH ไปอู่เจียงจ่าย (37 นาที)", transport: "🚄 CRH", placeId: "gy_north", ref: "1622933415425025", tip: "นั่งแป๊บเดียวถึง สะดวกมาก" },
+          { time: "09:39", emoji: "🚉", title: "ถึงสถานีอู่เจียงจ่าย", transport: "🚄 CRH", placeId: "wjz_station", tip: "ต่อรถรับ-ส่งหรือ Didi เข้าหมู่บ้านอู่เจียงจ่าย" },
+          { time: "09:50", emoji: "🏨", title: "เข้าหมู่บ้าน & เช็กอิน Yanbang Inn", transport: "🚗 รถรับ-ส่ง / Didi", placeId: "yanbang", ref: "1622932788244284", tip: "รวมค่าเข้าหมู่บ้านแล้ว เก็บของและพักผ่อน" },
+          { time: "12:00", emoji: "🍜", title: "มื้อเที่ยง Linjiang Food Street", transport: "🚶 เดิน", placeId: "yanbang", tip: "ทานอาหารท้องถิ่นริมน้ำในหมู่บ้าน" },
+          { time: "13:30", emoji: "🏮", title: "เดินเล่นชมบ้านไม้ริมน้ำ & พักผ่อน", transport: "🚶 เดิน", placeId: "yanbang", tip: "ถ่ายรูปบ้านไม้ริมน้ำสีมรกตและสะพานโบราณ" },
+          { time: "15:30", emoji: "🎋", title: "ชมโชว์ตู๋จู๋เพียว (ยืนบนไม้ไผ่ท่อนเดียว)", transport: "🚶 เดิน", placeId: "yanbang", tip: "การแสดงพื้นบ้านอันซีน ยืนทรงตัวร่ายรำบนไม้ไผ่กลางน้ำ" },
+          { time: "19:30", emoji: "🎆", title: "ชมไฟกลางคืน โชว์โดรน & พลุคืนสิ้นปี", transport: "🚶 เดิน", placeId: "yanbang", tip: "ไฮไลท์สุดอลังการฉลองคืนสิ้นปีในหมู่บ้านโบราณ" },
+          { time: "21:00", emoji: "🛏️", title: "กลับที่พักนอน", transport: "🏨 Yanbang Inn", placeId: "yanbang", tip: "พักผ่อนสบายๆ ในหมู่บ้านอู่เจียงจ่าย" }
+        ]
+      },
+      {
+        dayNum: 4, shortDate: "1 ม.ค.", city: "กุ้ยหยาง", weatherCity: "guiyang",
+        route: "อู่เจียงจ่าย 🚄 กุ้ยหยางเป่ย", hotel: "Yihua Yisu Hostel",
+        placeIds: ["yanbang", "wjz_station", "gy_north", "yihua", "qingyun"],
+        schedule: [
+          { time: "08:30", emoji: "🛶", title: "ล่องเรือพายไม้ชมหมอกยามเช้า (60 หยวน)", transport: "🛶 เรือพาย", placeId: "yanbang", tip: "ล่องเรือผ่านม่านหมอก บรรยากาศเงียบสงบสวยมาก" },
+          { time: "10:30", emoji: "☕", title: "พักผ่อน/คาเฟ่ & เช็กเอาต์", transport: "🚶 เดิน", placeId: "yanbang", tip: "จิบกาแฟชมวิวหมู่บ้านก่อนเตรียมตัวเดินทางกลับ" },
+          { time: "13:15", emoji: "🚗", title: "ไปสถานีอู่เจียงจ่าย", transport: "🚗 รถรับ-ส่ง / Didi", placeId: "wjz_station", tip: "เผื่อเวลาเข้าสถานีรถไฟ" },
+          { time: "14:35", emoji: "🚄", title: "รถไฟ CRH กลับกุ้ยหยางเป่ย (43 นาที)", transport: "🚄 CRH", placeId: "wjz_station", ref: "1622933415425710", tip: "เดินทางกลับเข้าตัวเมืองกุ้ยหยาง (ถึง 15:18 น.)" },
+          { time: "15:35", emoji: "🏨", title: "เช็กอิน Yihua Yisu Hostel", transport: "🚗 Didi ~20 นาที", placeId: "yihua", ref: "1622932788614221", tip: "เก็บกระเป๋า พักผ่อนล้างหน้าล้างตา" },
+          { time: "16:30", emoji: "🛍️", title: "พักผ่อนตามอัธยาศัย (แนะนำห้าง Guiyang MixC / ย่าน Penshuichi)", transport: "🚗 Didi ~10 นาที", art: "taipingRd", tip: "เดินห้างอุ่นๆ ช้อปปิ้งหรือนั่งคาเฟ่สบายๆ" },
+          { time: "18:30", emoji: "🌃", title: "มื้อเย็น & แวะถ่ายรูปตึกขาว White Palace หรือเดินชิงอวิ๋น", transport: "🚗 Didi", placeId: "qingyun", tip: "เลือกเดินชิลหาของกินที่ถนนคนเดินชิงอวิ๋น หรือแวะถ่ายรูปตึกขาว" },
+          { time: "20:30", emoji: "🛏️", title: "กลับที่พักนอน", transport: "🚗 Didi", placeId: "yihua", tip: "พักผ่อนสบายๆ ที่ Yihua Yisu Hostel" }
+        ]
+      },
+      {
+        dayNum: 5, shortDate: "2 ม.ค.", city: "คุนหมิง", weatherCity: "kunming",
+        route: "กุ้ยหยางเป่ย 🚄 คุนหมิงหนาน", hotel: "Kunming Ange Hotel",
+        placeIds: ["yihua", "gy_north", "kmg_south", "ange"],
+        schedule: [
+          { time: "09:00", emoji: "🧳", title: "มื้อเช้า & เช็กเอาต์ฝากกระเป๋าที่ Yihua Yisu Hostel", transport: "🚶 เดิน", placeId: "yihua", tip: "ฝากกระเป๋าไว้ที่โรงแรมแล้วออกไปเดินเที่ยวตัวเปล่า" },
+          { time: "10:30", emoji: "☕", title: "พักผ่อนตามอัธยาศัย (เลือกเที่ยวเมืองโบราณชิงเหยียน / เย่หลางกู่ หรือเดินคาเฟ่ในเมือง)", transport: "🚶 เดิน / 🚗 Didi", art: "taipingRd", tip: "เลือกเที่ยวแบบสบายๆ ไม่ต้องรีบ" },
+          { time: "16:00", emoji: "🚗", title: "รับกระเป๋าไปสถานีกุ้ยหยางเป่ย", transport: "🚗 Didi ~25 นาที", placeId: "gy_north", tip: "เผื่อเวลารถติดช่วงเย็น" },
+          { time: "17:58", emoji: "🚄", title: "รถไฟ CRH กลับคุนหมิงหนาน (2 ชม. 51 นาที)", transport: "🚄 CRH", placeId: "gy_north", ref: "1622933415429631", tip: "หาของกินรองท้องก่อนขึ้นรถไฟ" },
+          { time: "20:49", emoji: "🚉", title: "ถึงสถานีคุนหมิงหนาน", transport: "🚄 CRH", placeId: "kmg_south", tip: "เรียกรถ Didi เข้าโรงแรม" },
+          { time: "21:05", emoji: "🏨", title: "เช็กอิน Kunming Ange Hotel", transport: "🚗 Didi ~30 นาที", placeId: "ange", ref: "1622932788820669", tip: "พักผ่อนเต็มที่ พรุ่งนี้วันชิลๆ ในคุนหมิง" }
+        ]
+      },
+      {
+        dayNum: 6, shortDate: "3 ม.ค.", city: "คุนหมิง", weatherCity: "kunming",
+        route: "คุนหมิง (วันชิลๆ)", hotel: "Kunming Ange Hotel",
+        placeIds: ["ange"],
+        schedule: [
+          { time: "09:30", emoji: "🥐", title: "ตื่นสบายๆ มื้อเช้าใกล้ที่พัก", transport: "🚶 เดิน", placeId: "ange", tip: "วันพักผ่อน ไม่ต้องรีบตื่นเช้า" },
+          { time: "11:00", emoji: "🌿", title: "พักผ่อนตามอัธยาศัย (เดินเล่นในเมืองคุนหมิง / ซื้อของฝาก)", transport: "🚗 Didi / 🚇 รถไฟฟ้า", art: "kunmingChill", tip: "แนะนำ: สวนทะเลสาบมรกต (Green Lake), ถนนเก่าคุนหมิง, คาเฟ่ & ซื้อของฝาก" },
+          { time: "18:00", emoji: "🍜", title: "มื้อเย็น & แพ็กกระเป๋าเตรียมบินกลับ", transport: "🚶 เดิน", placeId: "ange", tip: "เช็กพาสปอร์ต ของฝาก และพาวเวอร์แบงก์ (CCC)" },
+          { time: "21:00", emoji: "🛏️", title: "เข้าที่พัก Kunming Ange Hotel นอนเร็ว", transport: "🏨 Kunming Ange Hotel", placeId: "ange", tip: "พรุ่งนี้ตื่นเช้า 05:00 น. ไปสนามบิน" }
+        ]
+      },
+      {
+        dayNum: 7, shortDate: "4 ม.ค.", city: "กลับไทย", weatherCity: "kunming",
+        route: "คุนหมิง ✈️ กรุงเทพฯ", hotel: "กลับบ้าน 🏠",
+        placeIds: ["ange", "kmg_air", "bkk"],
+        schedule: [
+          { time: "05:30", emoji: "🚗", title: "เช็กเอาต์จาก Kunming Ange Hotel ไปสนามบิน", transport: "🚗 Didi ~35 นาที", placeId: "ange", tip: "เผื่อเวลาถึงสนามบินอย่างน้อย 2 ชั่วโมง" },
+          { time: "06:15", emoji: "✈️", title: "เช็กอินสนามบินคุนหมิงฉางสุ่ย (MU9635)", transport: "✈️ สนามบิน", placeId: "kmg_air", ref: "1622933310710340", tip: "โหลดกระเป๋าและผ่าน ตม. ขาออก" },
+          { time: "08:15", emoji: "🛫", title: "บินกลับกรุงเทพฯ (1 ชม. 35 นาที)", transport: "✈️ MU9635", art: "kmgAirport", ref: "1622933310710340", tip: "สายการบิน China Eastern Airlines" },
+          { time: "09:50", emoji: "🏠", title: "ถึงสนามบินสุวรรณภูมิโดยสวัสดิภาพ", transport: "✈️ กรุงเทพฯ", placeId: "bkk", tip: "จบทริปคุนหมิง – กุ้ยโจว 7 วัน 6 คืน อย่างมีความสุข!" }
+        ]
+      }
+    ];
+
+    /**
+     * 5. BOOKINGS DATA
+     */
+    const BOOKINGS_DATA = {
+      flights: [
+        { title: "ขาไป: BKK ✈️ คุนหมิง (MU9642)", detail: "29 ธ.ค. 2026 • 08:30 – 11:55 (China Eastern)", ref: "1622933310710340", placeId: "bkk" },
+        { title: "ขากลับ: คุนหมิง ✈️ BKK (MU9635)", detail: "4 ม.ค. 2027 • 08:15 – 09:50 (China Eastern)", ref: "1622933310710340", placeId: "kmg_air" }
+      ],
+      trains: [
+        { title: "คุนหมิงหนาน 🚄 กุ้ยหยางเป่ย", detail: "30 ธ.ค. • 08:34 – 11:33 (2 ชม. 59 น.)", ref: "1622933415398999", placeId: "kmg_south" },
+        { title: "กุ้ยหยางเป่ย 🚄 อู่เจียงจ่าย", detail: "31 ธ.ค. • 09:02 – 09:39 (37 น.)", ref: "1622933415425025", placeId: "gy_north" },
+        { title: "อู่เจียงจ่าย 🚄 กุ้ยหยางเป่ย", detail: "1 ม.ค. • 14:35 – 15:18 (43 น.)", ref: "1622933415425710", placeId: "wjz_station" },
+        { title: "กุ้ยหยางเป่ย 🚄 คุนหมิงหนาน", detail: "2 ม.ค. • 17:58 – 20:49 (2 ชม. 51 น.)", ref: "1622933415429631", placeId: "gy_north" }
+      ],
+      hotels: [
+        { title: "คืนที่ 1: โรงแรม Fumanjia LOFT (คุนหมิง)", detail: "29 – 30 ธ.ค. (1 คืน)", ref: "1622932788244284", placeId: "fumanjia" },
+        { title: "คืนที่ 2: โรงแรม Yihua Yisu Hostel (กุ้ยหยาง)", detail: "30 – 31 ธ.ค. (1 คืน • เช็คอิน 12:00)", ref: "1622932788614221", placeId: "yihua" },
+        { title: "คืนที่ 3: ที่พัก Wujiangzhai Yanbang Inn (อู่เจียงจ่าย)", detail: "31 ธ.ค. – 1 ม.ค. (1 คืน • รวมค่าเข้าหมู่บ้าน)", ref: "1622932788244284", placeId: "yanbang" },
+        { title: "คืนที่ 4: โรงแรม Yihua Yisu Hostel (กุ้ยหยาง)", detail: "1 – 2 ม.ค. (1 คืน)", ref: "1622932788614221", placeId: "yihua" },
+        { title: "คืนที่ 5–6: โรงแรม Kunming Ange Hotel (คุนหมิง)", detail: "2 – 4 ม.ค. (2 คืน)", ref: "1622932788820669", placeId: "ange" }
+      ]
+    };
+
+    /**
+     * 6. DEFAULT PACKING CHECKLIST ITEMS
+     */
+    const DEFAULT_PACKING_ITEMS = [
+      { id: "p1", cat: "📄 เอกสารและการเงิน", text: "พาสปอร์ต (อายุเหลือ > 6 เดือน)", checked: false, custom: false },
+      { id: "p2", cat: "📄 เอกสารและการเงิน", text: "แอป Alipay & WeChat Pay (ผูกบัตร/ยืนยันตัวตนแล้ว)", checked: false, custom: false },
+      { id: "p3", cat: "📄 เอกสารและการเงิน", text: "บัตร Travel Card / เงินหยวนสดสำรอง", checked: false, custom: false },
+      { id: "p4", cat: "📄 เอกสารและการเงิน", text: "ใบจองโรงแรม & รถไฟ (สำรองในมือถือ)", checked: false, custom: false },
+      { id: "p5", cat: "📄 เอกสารและการเงิน", text: "eSIM จีน / VPN + ประกันการเดินทาง", checked: false, custom: false },
+      { id: "p6", cat: "🧥 เสื้อผ้าหน้าหนาว (3–10°C)", text: "เสื้อโค้ท / ขนเป็ดกันลม", checked: false, custom: false },
+      { id: "p7", cat: "🧥 เสื้อผ้าหน้าหนาว (3–10°C)", text: "เสื้อลองจอน / ฮีทเทค", checked: false, custom: false },
+      { id: "p8", cat: "🧥 เสื้อผ้าหน้าหนาว (3–10°C)", text: "ผ้าพันคอ ถุงมือ หมวกไหมพรม", checked: false, custom: false },
+      { id: "p9", cat: "🧥 เสื้อผ้าหน้าหนาว (3–10°C)", text: "ถุงเท้าหนา & รองเท้าผ้าใบเดินสบาย", checked: false, custom: false },
+      { id: "p10", cat: "🧥 เสื้อผ้าหน้าหนาว (3–10°C)", text: "แผ่นแปะกันหนาว (Heat Pack)", checked: false, custom: false },
+      { id: "p11", cat: "🔌 อุปกรณ์และของใช้", text: "พาวเวอร์แบงก์ (ต้องมีสัญลักษณ์ 3C / CCC ชัดเจน!)", checked: false, custom: false },
+      { id: "p12", cat: "🔌 อุปกรณ์และของใช้", text: "สายชาร์จ & หัวแปลงปลั๊ก", checked: false, custom: false },
+      { id: "p13", cat: "🔌 อุปกรณ์และของใช้", text: "กระเป๋าเป้ใบเล็ก (สำหรับแบ่งของนอนอูเจียงจ่าย)", checked: false, custom: false },
+      { id: "p14", cat: "🔌 อุปกรณ์และของใช้", text: "ร่มพับ / เสื้อกันฝนบาง", checked: false, custom: false },
+      { id: "p15", cat: "💊 ยาและสุขภาพ", text: "ยาประจำตัว / ยาแก้แพ้ / ยาแก้ท้องเสีย", checked: false, custom: false },
+      { id: "p16", cat: "💊 ยาและสุขภาพ", text: "ยานวด / แผ่นแปะคลายกล้ามเนื้อ", checked: false, custom: false },
+      { id: "p17", cat: "💊 ยาและสุขภาพ", text: "ลิปมัน & ครีมทาผิวกันแห้ง", checked: false, custom: false },
+      { id: "p18", cat: "💊 ยาและสุขภาพ", text: "ทิชชูเปียก / กระดาษทิชชูพกพา", checked: false, custom: false }
+    ];
+
+    /**
+     * 7. APP STATE & HELPERS
+     */
+    let currentTab = 'itinerary';
+    let currentDayIndex = 0;
+    let carouselMode = 'day';
+    let activeCarouselPlaces = [];
+    let isLargeText = false;
+    let packingItems = [];
+    let exchangeRate = 4.80;
+
+    function getPlace(id) {
+      return ALL_PLACES.find(p => p.id === id) || null;
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * 8. INITIALIZATION
+     */
+    function initApp() {
+      loadCurrencyRate();
+      loadPackingItems();
+      renderDaySelector();
+      selectDay(0);
+      renderBookingsTab();
+      renderQuickRefTable();
+      renderPackingList();
+      setupCarouselDragAndScroll();
+    }
+
+    /**
+     * 9. MAIN TAB SWITCHING
+     */
+    function switchMainTab(tabName) {
+      currentTab = tabName;
+      const tabs = ['itinerary', 'currency', 'packing', 'bookings'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'py-2.5 px-2.5 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-[0.98] flex items-center justify-center gap-1.5 bg-white text-[#0F172A] shadow-md';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'py-2.5 px-2.5 rounded-2xl text-xs sm:text-sm font-bold transition active:scale-[0.98] flex items-center justify-center gap-1.5 bg-[#1E293B] text-sky-100 border border-white/15 hover:bg-slate-700';
+        }
+      });
+
+      // Show Day Selector only on Itinerary tab
+      document.getElementById('daySelectorWrapper').classList.toggle('hidden', tabName !== 'itinerary');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFontSize() {
+      isLargeText = !isLargeText;
+      document.documentElement.classList.toggle('large-text', isLargeText);
+      document.getElementById('fontToggleIcon').textContent = isLargeText ? 'ก-' : 'ก+';
+      document.getElementById('fontToggleLabel').textContent = isLargeText ? 'ตัวปกติ' : 'ตัวใหญ่';
+      showToast(isLargeText ? '✅ ปรับเป็นตัวอักษรขนาดใหญ่แล้ว' : '✅ ปรับเป็นตัวอักษรขนาดปกติแล้ว');
+    }
+
+    /**
+     * 10. DAY SELECTOR & ITINERARY
+     */
+    function renderDaySelector() {
+      const container = document.getElementById('daySelector');
+      container.innerHTML = DAYS_DATA.map((d, idx) => {
+        const active = idx === currentDayIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectDay(${idx})"
+            class="shrink-0 px-3.5 py-2 rounded-2xl text-left transition active:scale-95 border ${
+              active
+                ? 'bg-white text-[#0F172A] border-white shadow-md'
+                : 'bg-white/10 text-sky-100 border-white/15 hover:bg-white/20'
+            }"
+          >
+            <div class="text-xs font-semibold opacity-85 leading-snug">Day ${d.dayNum} • ${d.shortDate}</div>
+            <div class="text-sm font-extrabold leading-snug">${d.city}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(index) {
+      currentDayIndex = index;
+      renderDaySelector();
+
+      const day = DAYS_DATA[index];
+      document.getElementById('daySummaryBar').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-[#0F172A] text-white text-xs font-bold">
+            Day ${day.dayNum} • ${day.shortDate}
+          </span>
+          <span class="font-extrabold text-[#0F172A] text-base leading-snug">${day.route}</span>
+        </div>
+        <div class="text-sm font-bold text-blue-700 leading-snug">
+          🏨 ที่พักคืนนี้: ${day.hotel}
+        </div>
+      `;
+
+      updateHeaderWeather(day.weatherCity);
+      renderCarousel();
+      renderTimeline();
+    }
+
+    /**
+     * 11. SWIPEABLE PHOTO CAROUSEL
+     */
+    function setCarouselMode(mode) {
+      carouselMode = mode;
+      const dayBtn = document.getElementById('modeDayBtn');
+      const allBtn = document.getElementById('modeAllBtn');
+      if (mode === 'day') {
+        dayBtn.className = 'px-3 py-1.5 rounded-lg transition bg-[#0F172A] text-white';
+        allBtn.className = 'px-3 py-1.5 rounded-lg transition text-slate-600 hover:text-[#0F172A]';
+      } else {
+        allBtn.className = 'px-3 py-1.5 rounded-lg transition bg-[#0F172A] text-white';
+        dayBtn.className = 'px-3 py-1.5 rounded-lg transition text-slate-600 hover:text-[#0F172A]';
+      }
+      renderCarousel();
+    }
+
+    function renderCarousel() {
+      const day = DAYS_DATA[currentDayIndex];
+      activeCarouselPlaces = carouselMode === 'all'
+        ? ALL_PLACES
+        : day.placeIds.map(id => getPlace(id)).filter(Boolean);
+
+      const track = document.getElementById('carouselTrack');
+      track.scrollLeft = 0;
+
+      track.innerHTML = activeCarouselPlaces.map((place, i) => {
+        const navLabel = place.mapType === 'Google Maps' ? '🗺️ Google Maps' : '🗺️ เปิด Amap';
+        return `
+          <article class="carousel-slide bg-white rounded-3xl shadow-md border border-slate-200 flex flex-col">
+            <div class="relative h-40 sm:h-44 w-full bg-slate-200 rounded-t-3xl overflow-hidden">
+              ${getScenicSvg(place.art)}
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0F172A]/90 text-white text-xs font-bold shadow">
+                ${place.category} • ${place.city}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/55 text-white text-xs font-semibold">
+                ${i + 1} / ${activeCarouselPlaces.length}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <h3 class="text-lg font-extrabold text-[#0F172A] leading-snug">${place.nameTh}</h3>
+                <div class="bg-[#F1F5F9] border border-slate-200 rounded-2xl p-2.5 space-y-1">
+                  <div class="text-xs sm:text-sm text-slate-700 font-semibold leading-snug break-words">
+                    <span class="font-extrabold text-blue-700">EN:</span> ${place.nameEn}
+                  </div>
+                  <div class="text-sm sm:text-base text-[#0F172A] font-extrabold leading-snug break-words">
+                    <span class="text-xs font-extrabold text-indigo-700">中文:</span> ${place.nameCn}
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Clear Action Buttons -->
+              <div class="grid grid-cols-2 gap-2">
+                <a
+                  href="${place.mapUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="py-2.5 px-3 rounded-xl bg-[#0F9D58] hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition text-center"
+                >
+                  ${navLabel}
+                </a>
+                <button
+                  type="button"
+                  onclick="openTaxiCard('${place.id}')"
+                  class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0F172A] font-extrabold text-xs sm:text-sm shadow-sm active:scale-95 transition text-center"
+                >
+                  🚕 Taxi Card
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('${escapeAttr(place.nameEn)}')"
+                  class="py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0F172A] font-bold text-xs sm:text-sm border border-blue-200 active:scale-95 transition text-center"
+                >
+                  📋 Copy EN
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('${escapeAttr(place.nameCn)}')"
+                  class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold text-xs sm:text-sm border border-indigo-200 active:scale-95 transition text-center"
+                >
+                  🀄 Copy 中文
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderCarouselDots(0);
+    }
+
+    function renderCarouselDots(activeIndex) {
+      document.getElementById('carouselDots').innerHTML = activeCarouselPlaces.map((_, idx) => `
+        <button
+          type="button"
+          onclick="jumpToSlide(${idx})"
+          aria-label="ไปที่รูปที่ ${idx + 1}"
+          class="h-2.5 rounded-full transition-all ${idx === activeIndex ? 'w-7 bg-[#0F172A]' : 'w-2.5 bg-slate-300'}"
+        ></button>
+      `).join('');
+    }
+
+    function scrollCarousel(direction) {
+      const track = document.getElementById('carouselTrack');
+      const slide = track.querySelector('.carousel-slide');
+      if (!slide) return;
+      track.scrollBy({ left: direction * (slide.offsetWidth + 14), behavior: 'smooth' });
+    }
+
+    function jumpToSlide(idx) {
+      const slides = document.getElementById('carouselTrack').querySelectorAll('.carousel-slide');
+      if (slides[idx]) slides[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function setupCarouselDragAndScroll() {
+      const track = document.getElementById('carouselTrack');
+      let scrollTimer;
+      track.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const slide = track.querySelector('.carousel-slide');
+          if (!slide) return;
+          const idx = Math.round(track.scrollLeft / (slide.offsetWidth + 14));
+          renderCarouselDots(Math.max(0, Math.min(idx, activeCarouselPlaces.length - 1)));
+        }, 60);
+      });
+
+      let isDown = false, startX = 0, scrollLeft = 0;
+      track.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button, a')) return;
+        isDown = true;
+        startX = e.pageX - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
+      });
+      track.addEventListener('mouseleave', () => { isDown = false; });
+      track.addEventListener('mouseup', () => { isDown = false; });
+      track.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        track.scrollLeft = scrollLeft - (e.pageX - track.offsetLeft - startX) * 1.4;
+      });
+    }
+
+    /**
+     * 12. TIMELINE CARDS (ZERO TRUNCATION + TAXI CARD + AMAP + COPY EN/CN)
+     */
+    function renderTimeline() {
+      const day = DAYS_DATA[currentDayIndex];
+      document.getElementById('timelineList').innerHTML = day.schedule.map((item, idx) => {
+        const place = item.placeId ? getPlace(item.placeId) : null;
+        const mapLabel = place && place.mapType === 'Google Maps' ? '🗺️ Google Maps' : '🗺️ Amap';
+
+        return `
+          <div
+            onclick="openScheduleDetail(${idx})"
+            class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 hover:border-blue-400 active:scale-[0.99] transition cursor-pointer space-y-3"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-[#0F172A] text-white text-sm font-extrabold">${item.time} น.</span>
+                <span class="px-2.5 py-1 rounded-xl bg-[#F1F5F9] text-slate-700 text-xs font-bold border border-slate-200">${item.transport}</span>
+              </div>
+              ${item.ref ? `<span class="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">🎫 มีรหัสจอง</span>` : ''}
+            </div>
+
+            <div class="space-y-1.5">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug">${item.emoji} ${item.title}</h3>
+              ${place ? `
+                <div class="bg-[#F8FAFC] border border-slate-200 rounded-2xl px-3 py-2 space-y-0.5">
+                  <div class="text-xs sm:text-sm text-slate-600 font-semibold leading-snug break-words"><span class="font-extrabold text-blue-700">EN:</span> ${place.nameEn}</div>
+                  <div class="text-sm sm:text-base text-[#0F172A] font-extrabold leading-snug break-words"><span class="text-xs font-extrabold text-indigo-700">中文:</span> ${place.nameCn}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-0.5" onclick="event.stopPropagation()">
+              ${place ? `
+                <button type="button" onclick="openTaxiCard('${place.id}')" class="flex-1 min-w-[105px] py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0F172A] text-xs sm:text-sm font-extrabold shadow-sm active:scale-95 transition text-center">🚕 Taxi Card</button>
+                <a href="${place.mapUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[92px] py-2.5 px-3 rounded-xl bg-[#0F9D58] hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition text-center">${mapLabel}</a>
+                <button type="button" onclick="copyText('${escapeAttr(place.nameEn)}')" class="flex-1 min-w-[76px] py-2.5 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0F172A] text-xs sm:text-sm font-bold border border-blue-200 active:scale-95 transition text-center">📋 EN</button>
+                <button type="button" onclick="copyText('${escapeAttr(place.nameCn)}')" class="flex-1 min-w-[82px] py-2.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs sm:text-sm font-bold border border-indigo-200 active:scale-95 transition text-center">🀄 中文</button>
+              ` : ''}
+              <button type="button" onclick="openScheduleDetail(${idx})" class="flex-1 min-w-[100px] py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] text-xs sm:text-sm font-bold border border-slate-200 active:scale-95 transition text-center">ℹ️ รายละเอียด</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 13. FULL-SCREEN TAXI CARD MODAL (ENGLISH + CHINESE)
+     */
+    function openTaxiCard(placeId) {
+      const place = getPlace(placeId);
+      if (!place) return;
+      const navLabel = place.mapType === 'Google Maps' ? '🗺️ เปิด Google Maps' : '🗺️ เปิด Amap นำทาง';
+
+      document.getElementById('taxiCardBody').innerHTML = `
+        <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-4 text-center space-y-1">
+          <div class="text-2xl sm:text-3xl font-black text-[#0F172A]">请带我去这里</div>
+          <div class="text-sm sm:text-base font-bold text-amber-900">กรุณาพาไปที่นี่ • Please take me here</div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs sm:text-sm font-bold">${place.category} • ${place.city}</span>
+          <span class="text-sm sm:text-base font-bold text-slate-700">${place.nameTh}</span>
+        </div>
+
+        <!-- Giant Chinese Place Name -->
+        <div class="bg-[#F1F5F9] border-2 border-[#0F172A] rounded-3xl p-5 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-indigo-700">🇨🇳 ชื่อสถานที่ภาษาจีน (中文名称)</div>
+          <div class="text-3xl sm:text-4xl font-black text-[#0F172A] leading-snug break-words">
+            ${place.nameCn}
+          </div>
+          <div class="pt-2 border-t border-slate-300">
+            <div class="text-xs font-bold text-slate-500">ที่อยู่ภาษาจีน (中文地址)</div>
+            <div class="text-lg sm:text-xl font-bold text-slate-800 leading-snug break-words mt-0.5">
+              ${place.addrCn}
+            </div>
+          </div>
+        </div>
+
+        <!-- Large English Place Name & Address -->
+        <div class="bg-white border-2 border-slate-300 rounded-3xl p-5 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-blue-700">🇬🇧 English Place Name</div>
+          <div class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug break-words">
+            ${place.nameEn}
+          </div>
+          <div class="pt-2 border-t border-slate-200">
+            <div class="text-xs font-bold text-slate-500">English Address</div>
+            <div class="text-base sm:text-lg font-semibold text-slate-700 leading-snug break-words mt-0.5">
+              ${place.addrEn}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('taxiCardActions').innerHTML = `
+        <button
+          type="button"
+          onclick="copyText('${escapeAttr(place.nameCn + ' ' + place.addrCn)}')"
+          class="py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm sm:text-base shadow active:scale-95 transition text-center"
+        >
+          🀄 Copy 中文
+        </button>
+        <button
+          type="button"
+          onclick="copyText('${escapeAttr(place.nameEn + ', ' + place.addrEn)}')"
+          class="py-3.5 px-4 rounded-2xl bg-blue-100 hover:bg-blue-200 text-[#0F172A] font-extrabold text-sm sm:text-base border border-blue-300 active:scale-95 transition text-center"
+        >
+          📋 Copy EN
+        </button>
+        <a
+          href="${place.mapUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-3.5 px-4 rounded-2xl bg-[#0F9D58] hover:bg-emerald-600 text-white font-extrabold text-sm sm:text-base shadow active:scale-95 transition text-center"
+        >
+          ${navLabel}
+        </a>
+      `;
+
+      document.getElementById('taxiModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTaxiCard() {
+      document.getElementById('taxiModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * 14. SCHEDULE ITEM DETAIL BOTTOM SHEET
+     */
+    function openScheduleDetail(itemIdx) {
+      const day = DAYS_DATA[currentDayIndex];
+      const item = day.schedule[itemIdx];
+      if (!item) return;
+      const place = item.placeId ? getPlace(item.placeId) : null;
+      const navBtnText = place && place.mapType === 'Google Maps' ? '🗺️ เปิดแอป Google Maps นำทาง' : '🗺️ เปิดแอป Gaode (Amap) นำทาง';
+
+      document.getElementById('detailBadge').textContent = `Day ${day.dayNum} (${day.shortDate}) • ${item.time} น.`;
+      document.getElementById('detailContent').innerHTML = `
+        <div class="rounded-2xl overflow-hidden h-40 bg-slate-200 border border-slate-200">
+          ${getScenicSvg(place ? place.art : (item.art || 'kunmingChill'))}
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-xl font-extrabold text-[#0F172A] leading-snug">${item.emoji} ${item.title}</h3>
+          <p class="text-sm font-bold text-blue-700">${item.transport}</p>
+        </div>
+
+        ${item.ref ? `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="text-xs font-bold text-amber-800">🎫 รหัสการจอง (Booking Ref)</div>
+              <div class="text-base font-extrabold text-slate-900 tracking-wide break-all">${item.ref}</div>
+            </div>
+            <button type="button" onclick="copyText('${escapeAttr(item.ref)}')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition">📋 คัดลอกรหัส</button>
+          </div>
+        ` : ''}
+
+        ${place ? `
+          <div class="bg-[#F1F5F9] border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-blue-700">English Name & Address</div>
+              <div class="text-base font-extrabold text-[#0F172A] break-words">${place.nameEn}</div>
+              <div class="text-xs sm:text-sm text-slate-600 break-words">${place.addrEn}</div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 space-y-1">
+              <div class="text-xs font-bold text-indigo-700">ภาษาจีน (中文)</div>
+              <div class="text-xl font-black text-[#0F172A] break-words">${place.nameCn}</div>
+              <div class="text-xs sm:text-sm text-slate-700 break-words">${place.addrCn}</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="copyText('${escapeAttr(place.nameEn)}')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-blue-50 text-[#0F172A] text-xs sm:text-sm font-bold border border-blue-200 active:scale-95 transition">📋 Copy EN</button>
+              <button type="button" onclick="copyText('${escapeAttr(place.nameCn)}')" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold active:scale-95 transition">🀄 Copy 中文</button>
+            </div>
+          </div>
+        ` : ''}
+
+        ${item.tip ? `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-[#0F172A]">💡 คำแนะนำเพิ่มเติม</div>
+            <div class="text-sm text-slate-700 leading-relaxed">${item.tip}</div>
+          </div>
+        ` : ''}
+
+        ${place ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="closeDetailModal(); openTaxiCard('${place.id}')" class="w-full py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-[#0F172A] font-extrabold text-base shadow active:scale-[0.98] transition text-center">🚕 เปิด Taxi Card</button>
+            <a href="${place.mapUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-2xl bg-[#0F9D58] hover:bg-emerald-600 text-white font-extrabold text-base shadow active:scale-[0.98] transition text-center">${navBtnText}</a>
+          </div>
+        ` : ''}
+      `;
+      openModal('detailModal', 'detailBackdrop', 'detailPanel');
+    }
+
+    function closeDetailModal() {
+      closeModal('detailModal', 'detailBackdrop', 'detailPanel');
+    }
+
+    /**
+     * 15. CURRENCY CONVERTER (¥ ↔ ฿)
+     */
+    function loadCurrencyRate() {
+      try {
+        const saved = parseFloat(localStorage.getItem('kg_trip_rate'));
+        if (!isNaN(saved) && saved > 0) exchangeRate = saved;
+      } catch (e) {}
+      document.getElementById('exchangeRateInput').value = exchangeRate.toFixed(2);
+      document.getElementById('convSubNote').textContent = `เรท 1 ¥ = ${exchangeRate.toFixed(2)} ฿`;
+    }
+
+    function onRateChange() {
+      const val = parseFloat(document.getElementById('exchangeRateInput').value);
+      if (!isNaN(val) && val > 0) {
+        exchangeRate = val;
+        try { localStorage.setItem('kg_trip_rate', String(exchangeRate)); } catch (e) {}
+        document.getElementById('convSubNote').textContent = `เรท 1 ¥ = ${exchangeRate.toFixed(2)} ฿`;
+        convertFromCNY();
+        renderQuickRefTable();
+      }
+    }
+
+    function convertFromCNY() {
+      const cnyVal = parseFloat(document.getElementById('cnyInput').value);
+      const thbInput = document.getElementById('thbInput');
+      const resultBig = document.getElementById('convResultBig');
+      const resultLabel = document.getElementById('convResultLabel');
+
+      resultLabel.textContent = 'คิดเป็นเงินไทย (THB)';
+      if (isNaN(cnyVal) || cnyVal === 0) {
+        thbInput.value = '';
+        resultBig.textContent = '฿ 0.00';
+        return;
+      }
+      const thb = cnyVal * exchangeRate;
+      thbInput.value = thb.toFixed(2);
+      resultBig.textContent = `฿ ${thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function convertFromTHB() {
+      const thbVal = parseFloat(document.getElementById('thbInput').value);
+      const cnyInput = document.getElementById('cnyInput');
+      const resultBig = document.getElementById('convResultBig');
+      const resultLabel = document.getElementById('convResultLabel');
+
+      resultLabel.textContent = 'คิดเป็นเงินหยวนจีน (CNY)';
+      if (isNaN(thbVal) || thbVal === 0) {
+        cnyInput.value = '';
+        resultBig.textContent = '¥ 0.00';
+        return;
+      }
+      const cny = thbVal / exchangeRate;
+      cnyInput.value = cny.toFixed(2);
+      resultBig.textContent = `¥ ${cny.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function quickSetCNY(amount) {
+      document.getElementById('cnyInput').value = amount;
+      convertFromCNY();
+    }
+
+    function clearCurrency() {
+      document.getElementById('cnyInput').value = '';
+      document.getElementById('thbInput').value = '';
+      document.getElementById('convResultLabel').textContent = 'คิดเป็นเงินไทย (THB)';
+      document.getElementById('convResultBig').textContent = '฿ 0.00';
+    }
+
+    function renderQuickRefTable() {
+      const amounts = [5, 10, 20, 30, 50, 100, 200, 500, 1000];
+      document.getElementById('quickRefTable').innerHTML = amounts.map(a => {
+        const thb = (a * exchangeRate).toLocaleString('th-TH', { maximumFractionDigits: 0 });
+        return `
+          <button
+            type="button"
+            onclick="quickSetCNY(${a})"
+            class="bg-[#F1F5F9] hover:bg-blue-50 border border-slate-200 rounded-2xl p-3 text-left active:scale-95 transition"
+          >
+            <div class="text-xs font-bold text-slate-500">🇨🇳 ¥${a.toLocaleString()}</div>
+            <div class="text-base sm:text-lg font-extrabold text-[#0F172A]">฿${thb}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 16. PACKING CHECKLIST (PERSISTENT LOCALSTORAGE + CUSTOM ITEMS)
+     */
+    function loadPackingItems() {
+      try {
+        const raw = localStorage.getItem('kg_trip_packing_v1');
+        if (raw) {
+          packingItems = JSON.parse(raw);
+          return;
+        }
+      } catch (e) {}
+      packingItems = DEFAULT_PACKING_ITEMS.map(item => ({ ...item }));
+    }
+
+    function savePackingItems() {
+      try { localStorage.setItem('kg_trip_packing_v1', JSON.stringify(packingItems)); } catch (e) {}
+    }
+
+    function togglePackingItem(id) {
+      const item = packingItems.find(x => x.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      savePackingItems();
+      renderPackingList();
+    }
+
+    function addCustomPackingItem() {
+      const input = document.getElementById('customItemInput');
+      const cat = document.getElementById('customItemCat').value;
+      const text = input.value.trim();
+      if (!text) {
+        showToast('⚠️ กรุณาพิมพ์ชื่อรายการก่อนกดเพิ่ม');
+        return;
+      }
+      packingItems.push({
+        id: 'c_' + Date.now(),
+        cat: cat,
+        text: text,
+        checked: false,
+        custom: true
+      });
+      input.value = '';
+      savePackingItems();
+      renderPackingList();
+      showToast(`✅ เพิ่ม "${text}" แล้ว`);
+    }
+
+    function deleteCustomPackingItem(id) {
+      packingItems = packingItems.filter(x => x.id !== id);
+      savePackingItems();
+      renderPackingList();
+      showToast('🗑️ ลบรายการแล้ว');
+    }
+
+    function askResetPacking() {
+      document.getElementById('resetWrap').innerHTML = `
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="confirmResetPacking()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">ยืนยันล้าง</button>
+          <button type="button" onclick="cancelResetPacking()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">ยกเลิก</button>
+        </div>
+      `;
+    }
+
+    function cancelResetPacking() {
+      document.getElementById('resetWrap').innerHTML = `
+        <button type="button" onclick="askResetPacking()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs sm:text-sm font-bold border border-slate-200 active:scale-95 transition">🔄 ล้างการติ๊ก</button>
+      `;
+    }
+
+    function confirmResetPacking() {
+      packingItems.forEach(x => { x.checked = false; });
+      savePackingItems();
+      cancelResetPacking();
+      renderPackingList();
+      showToast('🔄 ล้างการติ๊กทั้งหมดแล้ว');
+    }
+
+    function renderPackingList() {
+      const total = packingItems.length;
+      const done = packingItems.filter(x => x.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('packingProgressText').textContent = `${done} / ${total} รายการ`;
+      document.getElementById('packingPercentText').textContent = `${pct}%`;
+      document.getElementById('packingProgressBar').style.width = `${pct}%`;
+
+      const catOrder = [
+        '📄 เอกสารและการเงิน',
+        '🧥 เสื้อผ้าหน้าหนาว (3–10°C)',
+        '🔌 อุปกรณ์และของใช้',
+        '💊 ยาและสุขภาพ',
+        '✨ อื่นๆ (Other)'
+      ];
+
+      const container = document.getElementById('packingListContainer');
+      container.innerHTML = catOrder.map(cat => {
+        const items = packingItems.filter(x => x.cat === cat);
+        if (items.length === 0) return '';
+        const catDone = items.filter(x => x.checked).length;
+        return `
+          <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
+              <h3 class="text-base font-extrabold text-[#0F172A]">${cat}</h3>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${catDone}/${items.length}</span>
+            </div>
+            <div class="space-y-2">
+              ${items.map(item => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border transition ${
+                  item.checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-[#F8FAFC] border-slate-200'
+                }">
+                  <button
+                    type="button"
+                    onclick="togglePackingItem('${item.id}')"
+                    class="flex items-center gap-3 flex-1 text-left"
+                  >
+                    <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border-2 font-extrabold text-sm ${
+                      item.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-white border-slate-300 text-transparent'
+                    }">✓</span>
+                    <span class="text-sm sm:text-base font-semibold leading-snug break-words ${
+                      item.checked ? 'line-through text-slate-400' : 'text-[#0F172A]'
+                    }">${escapeHtml(item.text)}</span>
+                  </button>
+                  ${item.custom ? `
+                    <button
+                      type="button"
+                      onclick="deleteCustomPackingItem('${item.id}')"
+                      aria-label="ลบรายการ"
+                      class="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 active:scale-95 transition"
+                    >🗑️</button>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 17. BOOKINGS & TICKETS TAB
+     */
+    function renderBookingsTab() {
+      const renderSection = (heading, items) => `
+        <div class="space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#0F172A] px-1">${heading}</h3>
+          ${items.map(b => {
+            const place = b.placeId ? getPlace(b.placeId) : null;
+            const navLabel = place && place.mapType === 'Google Maps' ? '🗺️ Google Maps' : '🗺️ Amap';
+            return `
+              <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
+                <div class="space-y-1">
+                  <div class="font-extrabold text-base text-[#0F172A] leading-snug">${b.title}</div>
+                  <div class="text-xs sm:text-sm text-slate-600 leading-snug">${b.detail}</div>
+                  <div class="inline-block px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-extrabold text-amber-900 break-all">
+                    รหัสจอง: ${b.ref}
+                  </div>
+                </div>
+
+                ${place ? `
+                  <div class="bg-[#F8FAFC] rounded-2xl p-3 border border-slate-200 space-y-0.5">
+                    <div class="text-xs sm:text-sm text-slate-600 font-semibold break-words"><span class="font-extrabold text-blue-700">EN:</span> ${place.nameEn}</div>
+                    <div class="text-sm sm:text-base font-extrabold text-[#0F172A] break-words"><span class="text-xs font-extrabold text-indigo-700">中文:</span> ${place.nameCn}</div>
+                  </div>
+                ` : ''}
+
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="copyText('${escapeAttr(b.ref)}')" class="flex-1 min-w-[108px] py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs sm:text-sm font-bold active:scale-95 transition text-center">🎫 คัดลอกรหัส</button>
+                  ${place ? `
+                    <button type="button" onclick="openTaxiCard('${place.id}')" class="flex-1 min-w-[105px] py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0F172A] text-xs sm:text-sm font-extrabold active:scale-95 transition text-center">🚕 Taxi Card</button>
+                    <button type="button" onclick="copyText('${escapeAttr(place.nameEn)}')" class="flex-1 min-w-[76px] py-2.5 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0F172A] text-xs sm:text-sm font-bold border border-blue-200 active:scale-95 transition text-center">📋 EN</button>
+                    <button type="button" onclick="copyText('${escapeAttr(place.nameCn)}')" class="flex-1 min-w-[82px] py-2.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs sm:text-sm font-bold border border-indigo-200 active:scale-95 transition text-center">🀄 中文</button>
+                    <a href="${place.mapUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[92px] py-2.5 px-3 rounded-xl bg-[#0F9D58] hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold active:scale-95 transition text-center">${navLabel}</a>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('bookingsTabContent').innerHTML =
+        renderSection('✈️ ตั๋วเครื่องบิน (China Eastern)', BOOKINGS_DATA.flights) +
+        renderSection('🚄 ตั๋วรถไฟความเร็วสูง (CRH • 4 เที่ยว)', BOOKINGS_DATA.trains) +
+        renderSection('🏨 ที่พักทั้ง 6 คืน', BOOKINGS_DATA.hotels);
+    }
+
+    /**
+     * 18. MODAL & CLIPBOARD HELPERS
+     */
+    function openModal(modalId, backdropId, panelId) {
+      const modal = document.getElementById(modalId);
+      const backdrop = document.getElementById(backdropId);
+      const panel = document.getElementById(panelId);
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-y-full', 'sm:translate-y-8');
+      });
+    }
+
+    function closeModal(modalId, backdropId, panelId) {
+      const modal = document.getElementById(modalId);
+      const backdrop = document.getElementById(backdropId);
+      const panel = document.getElementById(panelId);
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-y-full', 'sm:translate-y-8');
+      document.body.style.overflow = '';
+      setTimeout(() => modal.classList.add('hidden'), 240);
+    }
+
+    function copyText(text) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.top = '0';
+        tempInput.style.left = '0';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`✅ คัดลอกแล้ว: ${text}`);
+      } catch (err) {
+        showToast('⚠️ ไม่สามารถคัดลอกได้ กรุณาลองใหม่อีกครั้ง');
+      }
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden', 'toast-active');
+      void toast.offsetWidth;
+      toast.classList.add('toast-active');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
