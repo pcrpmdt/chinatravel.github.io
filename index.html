@@ -1267,39 +1267,41 @@
       }
     };
     const LOCATION_ORDER = ['bkk','kmg','fumanjia','kmnan','ange','gybei','yihua','minsheng','taiping','jiaxiu','qingyun','mixc','whitepalace','qianlingshan','wjzstation','yanbang'];
+
+    function openNavigation(locId) {
+      const loc = LOCATIONS[locId];
+      if (!loc || !loc.mapUrl) {
+        showToast('⚠️ ยังไม่มีลิงก์แผนที่สำหรับจุดนี้');
+        return;
+      }
+      try {
+        const win = window.open(loc.mapUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = loc.mapUrl;
+        }
+      } catch (e) {
+        window.location.href = loc.mapUrl;
+      }
+    }
+
     function getMapBtnHTML(locId, compact, customLabel) {
       const loc = LOCATIONS[locId];
-      if (!loc) return '';
+      if (!loc || !loc.mapUrl) return '';
+      const pad = compact ? 'px-3 py-1.5 text-xs' : 'px-3 py-2 text-xs';
       if (loc.isThailand) {
-        return '<button type="button" onclick="event.stopPropagation(); openNavigation(\'' + locId + '\')" class="' +
-          (compact ? 'px-3 py-1.5 text-xs' : 'px-3 py-2 text-xs') +
-          ' rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold active:scale-95 transition">🗺️ ' +
-          esc(customLabel || (compact ? 'Maps' : 'Google Maps')) + '</button>';
+        return '<a href="' + esc(loc.mapUrl) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center justify-center ' +
+          pad + ' rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold active:scale-95 transition no-underline">🗺️ ' +
+          esc(customLabel || (compact ? 'Maps' : 'Google Maps')) + '</a>';
       }
-      return '<button type="button" onclick="event.stopPropagation(); openNavigation(\'' + locId + '\')" class="' +
-        (compact ? 'px-3 py-1.5 text-xs' : 'px-3 py-2 text-xs') +
-        ' rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold active:scale-95 transition">🗺️ ' +
-        esc(customLabel || 'Amap') + '</button>';
+      return '<a href="' + esc(loc.mapUrl) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center justify-center ' +
+        pad + ' rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold active:scale-95 transition no-underline">🗺️ ' +
+        esc(customLabel || 'Amap') + '</a>';
     }
 
     function copyLocName(locId) {
       const loc = LOCATIONS[locId];
       if (!loc) return;
       copyText(loc.zh, loc.zh);
-    }
-
-    function getMapBtnHTML(locId, compact) {
-      const loc = LOCATIONS[locId];
-      if (!loc) return '';
-      if (loc.isThailand) {
-        return '<button type="button" onclick="event.stopPropagation(); openNavigation(\'' + locId + '\')" class="' +
-          (compact ? 'px-3 py-1.5 text-xs' : 'px-3 py-2 text-xs') +
-          ' rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold active:scale-95 transition">🗺️ ' +
-          (compact ? 'Maps' : 'Google Maps') + '</button>';
-      }
-      return '<button type="button" onclick="event.stopPropagation(); openNavigation(\'' + locId + '\')" class="' +
-        (compact ? 'px-3 py-1.5 text-xs' : 'px-3 py-2 text-xs') +
-        ' rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold active:scale-95 transition">🗺️ Amap</button>';
     }
 
     /* =========================================================================
