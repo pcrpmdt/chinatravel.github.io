@@ -12,6 +12,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ChinaTrip26-27" />
   <meta name="application-name" content="ChinaTrip26-27" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
@@ -2854,20 +2857,60 @@
     /* =========================================================================
        13. SAFE GITHUB PAGES AUTO-UPDATE & INITIALIZATION
        ========================================================================= */
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36) + '_' + str.length;
+    }
+
+    let isCheckingUpdate = false;
     async function checkGitHubAutoUpdate() {
+      if (isCheckingUpdate) return;
       try {
-        if (!location.hostname.includes('github.io')) return;
-        const res = await fetch(location.href.split('#')[0] + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!/^https?:$/i.test(location.protocol) || !location.hostname || location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        isCheckingUpdate = true;
+        const cleanUrl = location.origin + location.pathname;
+        const res = await fetch(cleanUrl + '?nocache=' + Date.now(), {
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
+        });
         if (!res.ok) return;
         const text = await res.text();
-        const prevLen = localStorage.getItem('ct26_html_len');
-        if (prevLen && prevLen !== String(text.length)) {
-          localStorage.setItem('ct26_html_len', String(text.length));
-          location.reload();
-        } else {
-          localStorage.setItem('ct26_html_len', String(text.length));
+        if (!text || text.length < 500) return;
+
+        const newHash = hashString(text);
+        const prevHash = localStorage.getItem('ct26_html_hash');
+
+        if (!prevHash) {
+          localStorage.setItem('ct26_html_hash', newHash);
+          return;
         }
-      } catch (e) {}
+
+        if (prevHash !== newHash) {
+          if (sessionStorage.getItem('ct26_reloaded_hash') === newHash) {
+            localStorage.setItem('ct26_html_hash', newHash);
+            return;
+          }
+          localStorage.setItem('ct26_html_hash', newHash);
+          sessionStorage.setItem('ct26_reloaded_hash', newHash);
+          if (typeof caches !== 'undefined' && caches.keys) {
+            try {
+              const keys = await caches.keys();
+              await Promise.all(keys.map(k => caches.delete(k)));
+            } catch (e) {}
+          }
+          showToast('🔄 พบอัปเดตใหม่ กำลังโหลดเวอร์ชันล่าสุด...');
+          setTimeout(() => {
+            window.location.replace(cleanUrl + '?v=' + Date.now());
+          }, 450);
+        }
+      } catch (e) {
+      } finally {
+        isCheckingUpdate = false;
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -2884,17 +2927,27 @@
       updateHeaderWeatherPill();
       updateIntroLiveDisplay();
 
-      // Fetch Live Exchange Rate & Weather
+      // Fetch Live Exchange Rate, Weather & Check for Home Screen App Updates Immediately
       fetchLiveExchangeRate(false);
       fetchAllWeather(false);
+      checkGitHubAutoUpdate();
 
-      // Periodic 5-minute exchange rate auto-refresh & visibility refresh
+      // Periodic 5-minute exchange rate auto-refresh & Home Screen resume update checks
       setInterval(() => fetchLiveExchangeRate(false), 300000);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           fetchLiveExchangeRate(false);
           checkGitHubAutoUpdate();
         }
+      });
+      window.addEventListener('pageshow', (ev) => {
+        if (ev.persisted) {
+          fetchLiveExchangeRate(false);
+          checkGitHubAutoUpdate();
+        }
+      });
+      window.addEventListener('focus', () => {
+        checkGitHubAutoUpdate();
       });
     });
   </script>
