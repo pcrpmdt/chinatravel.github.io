@@ -114,10 +114,10 @@
     @keyframes introPandaBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
     @keyframes introPandaWave { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-24deg); } 65% { transform: rotate(10deg); } }
     @keyframes introFirework {
-      0%, 100% { transform: scale(0.25); opacity: 0; }
-      18% { transform: scale(1.05); opacity: 0.92; }
-      50% { transform: scale(1.25); opacity: 0.35; }
-      70% { transform: scale(1.35); opacity: 0; }
+      0%, 100% { transform: scale(0.3); opacity: 0; }
+      18% { transform: scale(1.22); opacity: 0.96; }
+      50% { transform: scale(1.42); opacity: 0.42; }
+      70% { transform: scale(1.52); opacity: 0; }
     }
     @keyframes introDroneHover {
       0%, 100% { transform: translateY(0px) scale(1); opacity: 0.88; }
@@ -147,11 +147,11 @@
     .intro-boat-bob { animation: introBoatBob 2.8s ease-in-out infinite; }
     .intro-panda-eyes { transform-origin: 70px 39.5px; animation: introPandaBlink 4.2s ease-in-out infinite; }
     .intro-panda-arm { transform-origin: 83px 54px; animation: introPandaWave 1.8s ease-in-out infinite; }
-    .intro-firework-1 { transform-origin: 74px 48px; animation: introFirework 5.2s ease-out infinite; }
-    .intro-firework-2 { transform-origin: 248px 42px; animation: introFirework 6.0s ease-out 1.6s infinite; }
-    .intro-firework-3 { transform-origin: 318px 64px; animation: introFirework 5.8s ease-out 3.2s infinite; }
-    .intro-firework-4 { transform-origin: 126px 86px; animation: introFirework 6.4s ease-out 2.5s infinite; }
-    .intro-firework-5 { transform-origin: 284px 90px; animation: introFirework 5.5s ease-out 4.1s infinite; }
+    .intro-firework-1 { transform-origin: 62px 54px; animation: introFirework 5.2s ease-out infinite; }
+    .intro-firework-2 { transform-origin: 318px 58px; animation: introFirework 6.0s ease-out 1.6s infinite; }
+    .intro-firework-3 { transform-origin: 344px 118px; animation: introFirework 5.8s ease-out 3.2s infinite; }
+    .intro-firework-4 { transform-origin: 76px 124px; animation: introFirework 6.4s ease-out 2.5s infinite; }
+    .intro-firework-5 { transform-origin: 266px 122px; animation: introFirework 5.5s ease-out 4.1s infinite; }
     .intro-drone-group { animation: introDroneHover 4.4s ease-in-out infinite; }
     .intro-drone-dot-1 { animation: introDronePulse 1.8s ease-in-out infinite; }
     .intro-drone-dot-2 { animation: introDronePulse 2.2s ease-in-out 0.6s infinite; }
@@ -168,94 +168,100 @@
   <!-- ==================== 1. ANIMATED INTRODUCTION SCREEN ==================== -->
   <div id="intro-screen" class="flex flex-col items-center justify-center overflow-hidden">
     <div class="absolute inset-0 z-[1] pointer-events-none overflow-hidden" aria-hidden="true">
-      <!-- Glowing Crescent Moon (Top Right, Safely Below Status Bar) -->
+      <!-- Glowing Crescent Moon (Top Right, Safely Below Status Bar & Fade) -->
       <svg viewBox="0 0 64 64" class="absolute w-12 h-12 drop-shadow-[0_0_14px_rgba(254,240,138,0.85)]"
-           style="top: calc(env(safe-area-inset-top, 0px) + 18px); right: 24px;">
+           style="top: calc(env(safe-area-inset-top, 0px) + 46px); right: 20px;">
         <path d="M40 12 A20 20 0 1 0 52 44 A16 16 0 1 1 40 12 Z" fill="#fef08a"/>
       </svg>
 
-      <!-- Upper Sky: Stars, Shooting Star, 5 New Year Fireworks & 2027 Drone Light Show -->
-      <svg viewBox="0 0 400 140" class="absolute inset-x-0 top-[4%] w-full h-[18%]" preserveAspectRatio="xMidYMin meet">
+      <!-- Upper Sky: Stars, Shooting Star, Enlarged 5 New Year Fireworks & Bigger 2027 Drone Light Show -->
+      <svg viewBox="0 0 400 175" class="absolute inset-x-0 w-full h-[24%] min-h-[165px] max-h-[215px]"
+           style="top: calc(env(safe-area-inset-top, 0px) + 52px);" preserveAspectRatio="xMidYMin meet">
         <defs>
           <linearGradient id="shootGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
             <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
           </linearGradient>
           <filter id="droneGlow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="1.4" result="blur"/>
+            <feGaussianBlur stdDeviation="1.8" result="blur"/>
             <feMerge>
               <feMergeNode in="blur"/>
               <feMergeNode in="SourceGraphic"/>
             </feMerge>
           </filter>
         </defs>
-        <circle class="intro-star-1" cx="44" cy="26" r="1.7" fill="#fef08a"/>
-        <circle class="intro-star-2" cx="96" cy="18" r="1.3" fill="#e0f2fe"/>
-        <circle class="intro-star-3" cx="164" cy="36" r="1.8" fill="#fde047"/>
-        <circle class="intro-star-1" cx="228" cy="20" r="1.5" fill="#ffffff"/>
-        <circle class="intro-star-2" cx="294" cy="40" r="1.6" fill="#fef08a"/>
-        <circle class="intro-star-3" cx="68" cy="64" r="1.2" fill="#bae6fd"/>
-        <circle class="intro-star-1" cx="262" cy="68" r="1.3" fill="#ffffff"/>
+        <circle class="intro-star-1" cx="40" cy="24" r="1.8" fill="#fef08a"/>
+        <circle class="intro-star-2" cx="102" cy="16" r="1.4" fill="#e0f2fe"/>
+        <circle class="intro-star-3" cx="164" cy="26" r="1.8" fill="#fde047"/>
+        <circle class="intro-star-1" cx="238" cy="18" r="1.6" fill="#ffffff"/>
+        <circle class="intro-star-2" cx="304" cy="30" r="1.6" fill="#fef08a"/>
+        <circle class="intro-star-3" cx="56" cy="84" r="1.3" fill="#bae6fd"/>
+        <circle class="intro-star-1" cx="288" cy="86" r="1.4" fill="#ffffff"/>
 
         <g class="intro-shooting-star">
-          <line x1="276" y1="24" x2="318" y2="10" stroke="url(#shootGrad)" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="276" cy="24" r="1.8" fill="#ffffff"/>
+          <line x1="276" y1="26" x2="322" y2="10" stroke="url(#shootGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="276" cy="26" r="2" fill="#ffffff"/>
         </g>
 
-        <!-- Synchronized Wujiangzhai New Year Drone Light Show ("2027" + Festive Diamonds) -->
+        <!-- Synchronized Wujiangzhai New Year Drone Light Show (Enlarged "2027" + Dancing LED Drones) -->
         <g class="intro-drone-group" filter="url(#droneGlow)">
           <!-- Left Diamond Drone Formation -->
-          <circle class="intro-drone-dot-1" cx="124" cy="36" r="1.5" fill="#38bdf8"/>
-          <circle class="intro-drone-dot-2" cx="118" cy="42" r="1.4" fill="#fb7185"/>
-          <circle class="intro-drone-dot-2" cx="130" cy="42" r="1.4" fill="#fb7185"/>
-          <circle class="intro-drone-dot-1" cx="124" cy="48" r="1.5" fill="#fde047"/>
-          <!-- Glowing LED "2027" Drone Formation -->
-          <text x="186" y="47" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="16" font-weight="900" letter-spacing="3.5" opacity="0.95">2027</text>
+          <circle class="intro-drone-dot-1" cx="122" cy="52" r="2" fill="#38bdf8"/>
+          <circle class="intro-drone-dot-2" cx="114" cy="60" r="1.8" fill="#fb7185"/>
+          <circle class="intro-drone-dot-2" cx="130" cy="60" r="1.8" fill="#fb7185"/>
+          <circle class="intro-drone-dot-1" cx="122" cy="68" r="2" fill="#fde047"/>
+          <!-- Right Diamond Drone Formation -->
+          <circle class="intro-drone-dot-2" cx="278" cy="52" r="2" fill="#fde047"/>
+          <circle class="intro-drone-dot-1" cx="270" cy="60" r="1.8" fill="#38bdf8"/>
+          <circle class="intro-drone-dot-1" cx="286" cy="60" r="1.8" fill="#38bdf8"/>
+          <circle class="intro-drone-dot-2" cx="278" cy="68" r="2" fill="#fb7185"/>
+          <!-- Bold Glowing LED "2027" Drone Formation -->
+          <text x="200" y="68" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="24" font-weight="900" letter-spacing="5" opacity="0.98">2027</text>
           <!-- Shimmering Drone Dots Halo Around 2027 -->
-          <circle class="intro-drone-dot-1" cx="154" cy="30" r="1.4" fill="#38bdf8"/>
-          <circle class="intro-drone-dot-2" cx="174" cy="27" r="1.4" fill="#fde047"/>
-          <circle class="intro-drone-dot-1" cx="196" cy="27" r="1.4" fill="#fb7185"/>
-          <circle class="intro-drone-dot-2" cx="216" cy="30" r="1.4" fill="#38bdf8"/>
-          <circle class="intro-drone-dot-2" cx="164" cy="54" r="1.3" fill="#38bdf8"/>
-          <circle class="intro-drone-dot-1" cx="186" cy="56" r="1.4" fill="#fde047"/>
-          <circle class="intro-drone-dot-2" cx="208" cy="54" r="1.3" fill="#fb7185"/>
+          <circle class="intro-drone-dot-1" cx="152" cy="40" r="1.9" fill="#38bdf8"/>
+          <circle class="intro-drone-dot-2" cx="182" cy="36" r="1.9" fill="#fde047"/>
+          <circle class="intro-drone-dot-1" cx="218" cy="36" r="1.9" fill="#fb7185"/>
+          <circle class="intro-drone-dot-2" cx="248" cy="40" r="1.9" fill="#38bdf8"/>
+          <circle class="intro-drone-dot-2" cx="166" cy="80" r="1.8" fill="#38bdf8"/>
+          <circle class="intro-drone-dot-1" cx="200" cy="83" r="2" fill="#fde047"/>
+          <circle class="intro-drone-dot-2" cx="234" cy="80" r="1.8" fill="#fb7185"/>
         </g>
 
-        <!-- 5 Multi-Color New Year Firework Bursts -->
-        <g class="intro-firework-1" stroke="#fde047" stroke-width="1.3" stroke-linecap="round">
-          <line x1="74" y1="30" x2="74" y2="39"/><line x1="74" y1="57" x2="74" y2="66"/>
-          <line x1="56" y1="48" x2="65" y2="48"/><line x1="83" y1="48" x2="92" y2="48"/>
-          <line x1="62" y1="36" x2="68" y2="42"/><line x1="80" y1="54" x2="86" y2="60"/>
-          <line x1="86" y1="36" x2="80" y2="42"/><line x1="68" y1="54" x2="62" y2="60"/>
-          <circle cx="74" cy="48" r="2.2" fill="#fef9c3" stroke="none"/>
+        <!-- 5 Enlarged Multi-Color New Year Firework Bursts Framing the Sky -->
+        <g class="intro-firework-1" stroke="#fde047" stroke-width="1.6" stroke-linecap="round">
+          <line x1="62" y1="30" x2="62" y2="42"/><line x1="62" y1="66" x2="62" y2="78"/>
+          <line x1="38" y1="54" x2="50" y2="54"/><line x1="74" y1="54" x2="86" y2="54"/>
+          <line x1="45" y1="37" x2="54" y2="46"/><line x1="70" y1="62" x2="79" y2="71"/>
+          <line x1="79" y1="37" x2="70" y2="46"/><line x1="54" y1="62" x2="45" y2="71"/>
+          <circle cx="62" cy="54" r="3" fill="#fef9c3" stroke="none"/>
         </g>
-        <g class="intro-firework-2" stroke="#fb7185" stroke-width="1.3" stroke-linecap="round">
-          <line x1="248" y1="26" x2="248" y2="34"/><line x1="248" y1="50" x2="248" y2="58"/>
-          <line x1="232" y1="42" x2="240" y2="42"/><line x1="256" y1="42" x2="264" y2="42"/>
-          <line x1="237" y1="31" x2="243" y2="37"/><line x1="253" y1="47" x2="259" y2="53"/>
-          <line x1="259" y1="31" x2="253" y2="37"/><line x1="243" y1="47" x2="237" y2="53"/>
-          <circle cx="248" cy="42" r="2" fill="#fde047" stroke="none"/>
+        <g class="intro-firework-2" stroke="#fb7185" stroke-width="1.6" stroke-linecap="round">
+          <line x1="318" y1="36" x2="318" y2="47"/><line x1="318" y1="69" x2="318" y2="80"/>
+          <line x1="296" y1="58" x2="307" y2="58"/><line x1="329" y1="58" x2="340" y2="58"/>
+          <line x1="303" y1="43" x2="311" y2="51"/><line x1="325" y1="65" x2="333" y2="73"/>
+          <line x1="333" y1="43" x2="325" y2="51"/><line x1="311" y1="65" x2="303" y2="73"/>
+          <circle cx="318" cy="58" r="2.8" fill="#fde047" stroke="none"/>
         </g>
-        <g class="intro-firework-3" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round">
-          <line x1="318" y1="50" x2="318" y2="57"/><line x1="318" y1="71" x2="318" y2="78"/>
-          <line x1="304" y1="64" x2="311" y2="64"/><line x1="325" y1="64" x2="332" y2="64"/>
-          <line x1="308" y1="54" x2="313" y2="59"/><line x1="323" y1="69" x2="328" y2="74"/>
-          <line x1="328" y1="54" x2="323" y2="59"/><line x1="313" y1="69" x2="308" y2="74"/>
-          <circle cx="318" cy="64" r="1.8" fill="#e0f2fe" stroke="none"/>
+        <g class="intro-firework-3" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round">
+          <line x1="344" y1="98" x2="344" y2="108"/><line x1="344" y1="128" x2="344" y2="138"/>
+          <line x1="324" y1="118" x2="334" y2="118"/><line x1="354" y1="118" x2="364" y2="118"/>
+          <line x1="330" y1="104" x2="337" y2="111"/><line x1="351" y1="125" x2="358" y2="132"/>
+          <line x1="358" y1="104" x2="351" y2="111"/><line x1="337" y1="125" x2="330" y2="132"/>
+          <circle cx="344" cy="118" r="2.5" fill="#e0f2fe" stroke="none"/>
         </g>
-        <g class="intro-firework-4" stroke="#e879f9" stroke-width="1.2" stroke-linecap="round">
-          <line x1="126" y1="74" x2="126" y2="80"/><line x1="126" y1="92" x2="126" y2="98"/>
-          <line x1="114" y1="86" x2="120" y2="86"/><line x1="132" y1="86" x2="138" y2="86"/>
-          <line x1="118" y1="78" x2="122" y2="82"/><line x1="130" y1="90" x2="134" y2="94"/>
-          <line x1="134" y1="78" x2="130" y2="82"/><line x1="122" y1="90" x2="118" y2="94"/>
-          <circle cx="126" cy="86" r="1.7" fill="#fdf4ff" stroke="none"/>
+        <g class="intro-firework-4" stroke="#e879f9" stroke-width="1.5" stroke-linecap="round">
+          <line x1="76" y1="106" x2="76" y2="115"/><line x1="76" y1="133" x2="76" y2="142"/>
+          <line x1="58" y1="124" x2="67" y2="124"/><line x1="85" y1="124" x2="94" y2="124"/>
+          <line x1="63" y1="111" x2="70" y2="118"/><line x1="82" y1="130" x2="89" y2="137"/>
+          <line x1="89" y1="111" x2="82" y2="118"/><line x1="70" y1="130" x2="63" y2="137"/>
+          <circle cx="76" cy="124" r="2.4" fill="#fdf4ff" stroke="none"/>
         </g>
-        <g class="intro-firework-5" stroke="#fbbf24" stroke-width="1.2" stroke-linecap="round">
-          <line x1="284" y1="78" x2="284" y2="84"/><line x1="284" y1="96" x2="284" y2="102"/>
-          <line x1="272" y1="90" x2="278" y2="90"/><line x1="290" y1="90" x2="296" y2="90"/>
-          <line x1="276" y1="82" x2="280" y2="86"/><line x1="288" y1="94" x2="292" y2="98"/>
-          <line x1="292" y1="82" x2="288" y2="86"/><line x1="280" y1="94" x2="276" y2="98"/>
-          <circle cx="284" cy="90" r="1.7" fill="#fef08a" stroke="none"/>
+        <g class="intro-firework-5" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round">
+          <line x1="266" y1="104" x2="266" y2="113"/><line x1="266" y1="131" x2="266" y2="140"/>
+          <line x1="248" y1="122" x2="257" y2="122"/><line x1="275" y1="122" x2="284" y2="122"/>
+          <line x1="253" y1="109" x2="260" y2="116"/><line x1="272" y1="128" x2="279" y2="135"/>
+          <line x1="279" y1="109" x2="272" y2="116"/><line x1="260" y1="128" x2="253" y2="135"/>
+          <circle cx="266" cy="122" r="2.4" fill="#fef08a" stroke="none"/>
         </g>
       </svg>
 
@@ -422,9 +428,9 @@
 
     <!-- Glassmorphic Welcome Card (Compact So Fireworks, 2027 Drones, Moon & Panda Stay Clear) -->
     <div id="intro-welcome-wrap" class="relative z-20 w-[88%] max-w-[335px] h-full flex flex-col justify-center transition-opacity duration-300"
-         style="padding-top: calc(env(safe-area-inset-top, 0px) + 106px); padding-bottom: 178px;">
+         style="padding-top: calc(env(safe-area-inset-top, 0px) + 165px); padding-bottom: 178px;">
       <div class="flex flex-col p-3.5 rounded-3xl text-white shadow-2xl border border-white/15 gap-2.5 overflow-hidden"
-           style="max-height: calc(100dvh - 290px); background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+           style="max-height: calc(100dvh - 345px); background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
         <button id="getStartedBtn" type="button" onclick="showIntroLiveSummary()"
                 class="w-full py-2.5 px-4 rounded-2xl shrink-0 bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-500 hover:brightness-110 active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-lg border border-white/25 transition">
           Get Started!
@@ -435,7 +441,7 @@
     <!-- Borderless Text-Only Live Exchange Rate & 3-City Weather Summary (Shown After Clicking Get Started!) -->
     <div id="intro-live-summary" onclick="enterApp()"
          class="hidden opacity-0 relative z-20 w-[92%] max-w-[380px] h-full flex-col items-center justify-center text-center text-white cursor-pointer transition-opacity duration-300 select-none"
-         style="padding-top: calc(env(safe-area-inset-top, 0px) + 106px); padding-bottom: 180px;">
+         style="padding-top: calc(env(safe-area-inset-top, 0px) + 195px); padding-bottom: 185px;">
       <div class="space-y-5 px-2" style="text-shadow: 0 2px 12px rgba(2, 6, 23, 0.95), 0 0 24px rgba(2, 6, 23, 0.85);">
         <div class="space-y-1">
           <div class="text-xs font-extrabold tracking-widest uppercase text-amber-300">💱 อัตราแลกเปลี่ยนล่าสุด</div>
