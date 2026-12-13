@@ -542,10 +542,23 @@
           </div>
           <div class="flex items-center gap-1.5 bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-1.5">
             <span class="text-xs font-bold text-sky-900">1 ¥ =</span>
-            <input id="rateInput" type="number" step="0.05" value="4.85" oninput="onRateChange()"
+            <input id="rateInput" type="number" step="0.01" value="5.10" oninput="onRateChange(true)"
                    class="w-16 text-center font-extrabold text-sm text-[#0f172a] bg-white border border-sky-300 rounded-lg py-0.5 focus:outline-none focus:ring-2 focus:ring-sky-400" />
             <span class="text-xs font-bold text-sky-900">฿</span>
           </div>
+        </div>
+
+        <!-- Compact Live Exchange Rate Status Bar -->
+        <div class="flex items-center justify-between gap-2 flex-wrap bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-[11px]">
+          <div class="flex items-center gap-1.5 flex-wrap text-slate-600 font-semibold">
+            <span id="rateLiveBadge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">🟢 อัปเดตอัตโนมัติ</span>
+            <span id="rateSourceText">กำลังดึงเรทล่าสุด...</span>
+            <span id="rateTimeText" class="text-slate-400"></span>
+          </div>
+          <button type="button" onclick="fetchLiveExchangeRate(true)"
+                  class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold active:scale-95 transition shrink-0">
+            🔄 รีเฟรชเรท
+          </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -677,6 +690,12 @@
         <div class="space-y-2">
           <div class="text-xs font-extrabold text-slate-600">📅 พยากรณ์ล่วงหน้า 7 วัน</div>
           <div id="weatherForecastList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- 3 Weather Forecast Reference Websites (Dynamic by Selected City) -->
+        <div class="space-y-2 pt-1">
+          <div class="text-xs font-extrabold text-slate-600">🌐 แหล่งอ้างอิงพยากรณ์อากาศ 3 เว็บไซต์ (เช็กเทียบได้)</div>
+          <div id="weatherRefLinks" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
         </div>
 
         <div class="space-y-2 pt-1">
@@ -850,7 +869,7 @@
         th: 'สนามบินสุวรรณภูมิ', en: 'Suvarnabhumi Airport (BKK)', zh: '素万那普国际机场',
         addr: '999 หมู่ 1 ต.หนองปรือ อ.บางพลี จ.สมุทรปราการ 10540',
         lat: 13.6900, lng: 100.7501,
-        fallbackUrl: 'https://maps.app.goo.gl/DUbCEDmWAaWnUDDk6',
+        mapUrl: 'https://maps.app.goo.gl/DUbCEDmWAaWnUDDk6',
         isGoogle: true, scene: 'airport'
       },
       kmg: {
@@ -858,13 +877,15 @@
         th: 'สนามบินคุนหมิงฉางสุ่ย', en: 'Kunming Changshui International Airport (KMG)', zh: '昆明长水国际机场',
         addr: '云南省昆明市官渡区大板桥街道长水社区',
         lat: 25.1019, lng: 102.9292,
+        mapUrl: 'https://surl.amap.com/17Sg5zA1tc2E',
         scene: 'airport'
       },
       fumanjia: {
         id: 'fumanjia', city: 'คุนหมิง', cat: '🏨 ที่พักคืนที่ 1',
-        th: 'โรงแรม Fumanjia LOFT', en: 'Fumanjia LOFT | Taofang Hotel (Kunming South Station)', zh: '富满家LOFT酒店(昆明高铁南站店)',
+        th: 'โรงแรม Fumanjia LOFT', en: 'Fumanjia LOFT | Taofang Hotel (Kunming High Speed Rail South Station Branch)', zh: '富满家LOFT酒店(昆明高铁南站店)',
         addr: '昆明市呈贡区洛龙街道祥园街金艺昆明之光A5地块1栋520室',
         lat: 24.8805, lng: 102.8520,
+        mapUrl: 'https://surl.amap.com/3dibTQl8oa8n',
         scene: 'hotel'
       },
       kunmingSouth: {
@@ -872,6 +893,7 @@
         th: 'สถานีรถไฟคุนหมิงหนาน', en: 'Kunming South Railway Station', zh: '昆明南站',
         addr: '云南省昆明市呈贡区吴家营街道',
         lat: 24.8691, lng: 102.8588,
+        mapUrl: 'https://surl.amap.com/1gKHDAm756Z',
         scene: 'train'
       },
       ange: {
@@ -879,6 +901,7 @@
         th: 'โรงแรม Kunming Ange City Walk Inn', en: 'Kunming Ange Hotel (Guannan Avenue Shop)', zh: '昆明安格酒店(火车站官南大道店)',
         addr: '云南省昆明市官渡区官南大道1071号(青朋村113号)',
         lat: 25.0085, lng: 102.7235,
+        mapUrl: 'https://surl.amap.com/3eedcO2OL6Zm',
         scene: 'hotel'
       },
       guiyangbei: {
@@ -886,6 +909,7 @@
         th: 'สถานีรถไฟกุ้ยหยางเป่ย', en: 'Guiyangbei Railway Station', zh: '贵阳北站',
         addr: '贵州省贵阳市观山湖区大关村',
         lat: 26.6188, lng: 106.6736,
+        mapUrl: 'https://surl.amap.com/HqhLLUX3W5',
         scene: 'train'
       },
       yihua: {
@@ -893,6 +917,7 @@
         th: 'ที่พัก Yihua Yisu Hostel', en: 'Yihua Yisu Hostel', zh: '怡华驿宿客栈',
         addr: '贵州省贵阳市南明区兴隆东巷与新华路交叉口东北60米',
         lat: 26.5712, lng: 106.7165,
+        mapUrl: 'https://surl.amap.com/3egjpIkS13bLQ',
         scene: 'hotel'
       },
       minsheng: {
@@ -900,6 +925,7 @@
         th: 'ถนนของกินหมินเชิงลู่', en: 'Minsheng Road Food Street', zh: '民生路好吃街',
         addr: '贵州省贵阳市云岩区民生路10号',
         lat: 26.5818, lng: 106.7155,
+        mapUrl: 'https://surl.amap.com/cDZnwEGjelg',
         scene: 'street'
       },
       taiping: {
@@ -907,6 +933,7 @@
         th: 'ถนนคนเดินไท่ผิงลู่', en: 'Taiping Road Night Market', zh: '太平路市集',
         addr: '贵州省贵阳市云岩区大同街11号(喷水池地铁站G口步行130米)',
         lat: 26.5841, lng: 106.7112,
+        mapUrl: 'https://surl.amap.com/1jwhvOeOwer8',
         scene: 'street'
       },
       jiaxiu: {
@@ -914,6 +941,7 @@
         th: 'หอเจี่ยซิ่ว (Jiaxiu Pavilion)', en: 'Jiaxiu Building / Pavilion', zh: '甲秀楼',
         addr: '贵州省贵阳市南明区翠微巷8号',
         lat: 26.5701, lng: 106.7189,
+        mapUrl: 'https://surl.amap.com/s5w0AmV5vb',
         scene: 'pavilion'
       },
       qingyun: {
@@ -921,6 +949,7 @@
         th: 'ถนนคนเดินชิงอวิ๋น', en: 'Qingyun Market (Qingyun Shiji)', zh: '青云市集',
         addr: '贵州省贵阳市南明区青云路83号',
         lat: 26.5648, lng: 106.7124,
+        mapUrl: 'https://surl.amap.com/Ml3AtTkn82c',
         scene: 'street'
       },
       wujiangStation: {
@@ -928,6 +957,7 @@
         th: 'สถานีรถไฟอู่เจียงจ่าย', en: 'Wujiangzhai Railway Station', zh: '乌江寨站',
         addr: '贵州省遵义市播州区尚嵇镇乌江寨站',
         lat: 27.5150, lng: 106.8540,
+        mapUrl: 'https://surl.amap.com/3dM6XBCm1m5oo',
         scene: 'train'
       },
       yanbang: {
@@ -935,6 +965,7 @@
         th: 'หมู่บ้านอู่เจียงจ่าย & โรงแรม Yanbang Inn', en: 'Wujiangzhai Village & Yanbang Inn', zh: '乌江寨 / 遵义乌江寨盐帮客栈',
         addr: '贵州省遵义市播州区尚嵇镇乌江寨国际旅游度假区临江食街31号',
         lat: 27.5285, lng: 106.8358,
+        mapUrl: 'https://surl.amap.com/3dcGcKNgCdOi',
         scene: 'village',
         bullets: WUJIANG_DETAILS.bullets,
         timetableTitle: WUJIANG_DETAILS.timetableTitle,
@@ -1301,15 +1332,30 @@
     const WEATHER_CITIES = {
       kunming: {
         name: 'คุนหมิง', en: 'Kunming', lat: 25.0389, lng: 102.7183,
-        fallback: { temp: 16, code: 1, desc: 'แดดออกเย็นสบาย', max: [16,15,14,15,16,17,15], min: [5,4,4,5,6,5,4], codes: [1,2,1,1,2,0,1] }
+        fallback: { temp: 16, code: 1, desc: 'แดดออกเย็นสบาย', max: [16,15,14,15,16,17,15], min: [5,4,4,5,6,5,4], codes: [1,2,1,1,2,0,1] },
+        refs: [
+          { name: 'AccuWeather', sub: 'พยากรณ์ละเอียด', icon: '☀️', url: 'https://www.accuweather.com/en/cn/kunming/106774/weather-forecast/106774' },
+          { name: 'Timeanddate', sub: 'พยากรณ์ 14 วัน', icon: '📅', url: 'https://www.timeanddate.com/weather/china/kunming/ext' },
+          { name: 'Windy.com', sub: 'เรดาร์ลม & ฝนสด', icon: '🌬️', url: 'https://www.windy.com/25.038/102.718?25.038,102.718,10' }
+        ]
       },
       guiyang: {
         name: 'กุ้ยหยาง', en: 'Guiyang', lat: 26.6470, lng: 106.6302,
-        fallback: { temp: 9, code: 3, desc: 'มีเมฆมาก หนาวชื้น', max: [9,8,7,9,10,8,9], min: [3,2,2,3,4,3,2], codes: [3,61,3,2,3,61,3] }
+        fallback: { temp: 9, code: 3, desc: 'มีเมฆมาก หนาวชื้น', max: [9,8,7,9,10,8,9], min: [3,2,2,3,4,3,2], codes: [3,61,3,2,3,61,3] },
+        refs: [
+          { name: 'AccuWeather', sub: 'พยากรณ์ละเอียด', icon: '☀️', url: 'https://www.accuweather.com/en/cn/guiyang/102854/weather-forecast/102854' },
+          { name: 'Timeanddate', sub: 'พยากรณ์ 14 วัน', icon: '📅', url: 'https://www.timeanddate.com/weather/china/guiyang/ext' },
+          { name: 'Windy.com', sub: 'เรดาร์ลม & ฝนสด', icon: '🌬️', url: 'https://www.windy.com/26.647/106.630?26.647,106.630,10' }
+        ]
       },
       wujiangzhai: {
         name: 'อู่เจียงจ่าย', en: 'Wujiangzhai', lat: 27.5285, lng: 106.8358,
-        fallback: { temp: 7, code: 45, desc: 'หมอกริมน้ำ หนาวจัด', max: [8,7,6,8,9,7,8], min: [1,1,0,2,2,1,1], codes: [45,3,61,2,45,3,2] }
+        fallback: { temp: 7, code: 45, desc: 'หมอกริมน้ำ หนาวจัด', max: [8,7,6,8,9,7,8], min: [1,1,0,2,2,1,1], codes: [45,3,61,2,45,3,2] },
+        refs: [
+          { name: 'AccuWeather', sub: 'โซนจุนอี้/อู่เจียงจ่าย', icon: '☀️', url: 'https://www.accuweather.com/en/cn/zunyi/102856/weather-forecast/102856' },
+          { name: 'Timeanddate', sub: 'พยากรณ์ 14 วัน', icon: '📅', url: 'https://www.timeanddate.com/weather/china/zunyi/ext' },
+          { name: 'Windy.com', sub: 'เรดาร์ลม & ฝนสด', icon: '🌬️', url: 'https://www.windy.com/27.530/106.820?27.530,106.820,10' }
+        ]
       }
     };
 
@@ -1385,7 +1431,7 @@
         activeQaCategory = 'all';
 
         const rateEl = document.getElementById('rateInput');
-        if (rateEl) rateEl.value = '4.85';
+        if (rateEl) rateEl.value = currentLiveRate.toFixed(2);
         const cnyEl = document.getElementById('cnyInput');
         if (cnyEl) cnyEl.value = '';
         const thbEl = document.getElementById('thbInput');
@@ -1459,6 +1505,7 @@
       });
       const dayBar = document.getElementById('daySelectorBar');
       if (dayBar) dayBar.classList.toggle('hidden', tabId !== 'plan');
+      if (tabId === 'currency') fetchLiveExchangeRate(false);
     }
 
     function renderDaySelector() {
@@ -1639,18 +1686,14 @@
 
     function openNavigation(locId) {
       const loc = LOCATIONS[locId];
-      if (!loc) return;
-      if (loc.isGoogle) {
-        window.open(loc.fallbackUrl || `https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`, '_blank');
-        return;
-      }
-      const ua = navigator.userAgent || '';
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-      const encodedName = encodeURIComponent(loc.zh || loc.en);
-      if (isIOS) {
-        window.location.href = `iosamap://viewMap?sourceApplication=ChinaTrip26-27&poiname=${encodedName}&lat=${loc.lat}&lon=${loc.lng}&dev=0`;
-      } else {
-        window.location.href = `androidamap://viewMap?sourceApplication=ChinaTrip26-27&poiname=${encodedName}&lat=${loc.lat}&lon=${loc.lng}&dev=0`;
+      if (!loc || !loc.mapUrl) return;
+      try {
+        const win = window.open(loc.mapUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = loc.mapUrl;
+        }
+      } catch (e) {
+        window.location.href = loc.mapUrl;
       }
     }
 
@@ -1667,30 +1710,32 @@
        ========================================================================= */
     function renderTimeline() {
       const d = DAYS[activeDayIdx];
-      const box = document.getElementById('timelineList');
-      if (!box || !d) return;
+      const list = document.getElementById('timelineList');
+      if (!list || !d) return;
 
-      box.innerHTML = d.items.map((item, idx) => {
+      list.innerHTML = d.items.map((item, idx) => {
         const loc = LOCATIONS[item.locId];
         return `
           <div onclick="openTimelineDetail(${activeDayIdx}, ${idx})"
                class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/90 hover:border-sky-300 active:scale-[0.99] transition cursor-pointer space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-900 text-xs font-extrabold">${escapeHtml(item.time)}</span>
-                <span class="text-xs font-bold text-slate-500">${escapeHtml(item.transport)}</span>
+            <div class="flex items-start gap-3">
+              <div class="shrink-0 px-2.5 py-1 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-extrabold text-xs text-center min-w-[60px]">
+                ${escapeHtml(item.time)}
               </div>
-              <span class="text-xs font-bold text-sky-600 shrink-0">รายละเอียด →</span>
+              <div class="min-w-0 flex-1 space-y-1">
+                <h3 class="text-sm font-extrabold text-[#0f172a] leading-snug">${escapeHtml(item.title)}</h3>
+                <div class="text-xs font-semibold text-slate-500">${escapeHtml(item.transport)}</div>
+              </div>
             </div>
-            <h3 class="text-sm sm:text-base font-extrabold text-[#0f172a] leading-snug">${escapeHtml(item.title)}</h3>
-            ${item.ref ? `<div class="text-xs font-bold text-indigo-700 bg-indigo-50 inline-block px-2 py-0.5 rounded-lg">🎫 Ref: ${escapeHtml(item.ref)}</div>` : ''}
-            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.tip)}</p>
-            ${loc ? `
-              <div class="flex items-center gap-2 pt-1" onclick="event.stopPropagation()">
-                <button type="button" onclick="openNavigation('${loc.id}')" class="px-3 py-1.5 rounded-xl ${loc.isGoogle ? 'bg-emerald-600' : 'bg-sky-600'} text-white text-xs font-extrabold active:scale-95">${loc.isGoogle ? '🗺️ Google Maps' : '🗺️ Amap'}</button>
-                <button type="button" onclick="openTaxiCard('${loc.id}')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-[#0f172a] text-xs font-extrabold active:scale-95">🚕 Taxi Card</button>
+            ${item.tip ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-2.5 py-2 leading-relaxed">💡 ${escapeHtml(item.tip)}</div>` : ''}
+            <div class="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
+              ${item.ref ? `<span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 text-[11px] font-bold font-mono">Ref: ${escapeHtml(item.ref)}</span>` : '<span></span>'}
+              <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                ${loc ? `<button type="button" onclick="openNavigation('${loc.id}')" class="px-2.5 py-1 rounded-lg ${loc.isGoogle ? 'bg-emerald-600' : 'bg-sky-600'} text-white text-[11px] font-extrabold active:scale-95">${loc.isGoogle ? '🗺️ Maps' : '🗺️ Amap'}</button>` : ''}
+                ${loc ? `<button type="button" onclick="openTaxiCard('${loc.id}')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#0f172a] text-[11px] font-extrabold active:scale-95">🚕 Taxi</button>` : ''}
+                <button type="button" onclick="openTimelineDetail(${activeDayIdx}, ${idx})" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold active:scale-95">รายละเอียด</button>
               </div>
-            ` : ''}
+            </div>
           </div>
         `;
       }).join('');
@@ -1870,12 +1915,84 @@
     }
 
     /* =========================================================================
-       11. CURRENCY CONVERTER (2 CLEAN BOXES, DEFAULT 4.85)
+       11. CURRENCY CONVERTER (2 CLEAN BOXES + AUTO-UPDATING LIVE RATE)
        ========================================================================= */
+    const DEFAULT_OFFLINE_RATE = 5.10;
+    let currentLiveRate = DEFAULT_OFFLINE_RATE;
+    let rateIntervalId = null;
+
     function getRate() {
       const el = document.getElementById('rateInput');
-      const v = el ? parseFloat(el.value) : 4.85;
-      return isNaN(v) || v <= 0 ? 4.85 : v;
+      const v = el ? parseFloat(el.value) : currentLiveRate;
+      return isNaN(v) || v <= 0 ? currentLiveRate : v;
+    }
+
+    function updateRateStatusUI(sourceName, isLive, isManual) {
+      const badge = document.getElementById('rateLiveBadge');
+      const srcEl = document.getElementById('rateSourceText');
+      const timeEl = document.getElementById('rateTimeText');
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      if (badge) {
+        if (isManual) {
+          badge.className = 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold';
+          badge.textContent = '✏️ แก้ไขเรทเอง';
+        } else if (isLive) {
+          badge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold';
+          badge.textContent = '🟢 อัปเดตอัตโนมัติ';
+        } else {
+          badge.className = 'px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-extrabold';
+          badge.textContent = '⚪ โหมดออฟไลน์';
+        }
+      }
+      if (srcEl) srcEl.textContent = sourceName;
+      if (timeEl) timeEl.textContent = isManual ? '' : `• ${timeStr}`;
+    }
+
+    async function fetchLiveExchangeRate(manual) {
+      const sources = [
+        {
+          name: 'ExchangeRate-API',
+          url: 'https://open.er-api.com/v6/latest/CNY',
+          parse: (d) => d && d.rates && typeof d.rates.THB === 'number' ? d.rates.THB : null
+        },
+        {
+          name: 'Frankfurter (Central Banks)',
+          url: 'https://api.frankfurter.dev/v1/latest?from=CNY&to=THB',
+          parse: (d) => d && d.rates && typeof d.rates.THB === 'number' ? d.rates.THB : null
+        },
+        {
+          name: 'Currency-API',
+          url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json',
+          parse: (d) => d && d.cny && typeof d.cny.thb === 'number' ? d.cny.thb : null
+        }
+      ];
+
+      for (const s of sources) {
+        try {
+          const res = await fetch(s.url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const rate = s.parse(data);
+          if (rate && rate > 1 && rate < 20) {
+            currentLiveRate = rate;
+            const rateEl = document.getElementById('rateInput');
+            if (rateEl) rateEl.value = rate.toFixed(2);
+            onRateChange(false);
+            updateRateStatusUI(s.name, true, false);
+            if (manual) showToast(`💱 อัปเดตเรทล่าสุดแล้ว: 1¥ = ${rate.toFixed(2)}฿`);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const rateEl = document.getElementById('rateInput');
+      if (rateEl && (!rateEl.value || isNaN(parseFloat(rateEl.value)))) {
+        rateEl.value = DEFAULT_OFFLINE_RATE.toFixed(2);
+      }
+      onRateChange(false);
+      updateRateStatusUI('ค่าเริ่มต้นออฟไลน์', false, false);
+      if (manual) showToast('⚠️ ออฟไลน์ — ใช้เรทสำรอง 5.10฿');
     }
 
     function convertFromCNY() {
@@ -1894,10 +2011,16 @@
       cnyEl.value = isNaN(val) ? '' : (val / getRate()).toFixed(1);
     }
 
-    function onRateChange() {
+    function onRateChange(isManual) {
       const cnyEl = document.getElementById('cnyInput');
-      if (cnyEl && cnyEl.value !== '') convertFromCNY();
+      const thbEl = document.getElementById('thbInput');
+      if (cnyEl && cnyEl.value !== '') {
+        convertFromCNY();
+      } else if (thbEl && thbEl.value !== '') {
+        convertFromTHB();
+      }
       renderCurrencyRefTable();
+      if (isManual) updateRateStatusUI('กำหนดเรทเอง', false, true);
     }
 
     function quickCNY(amt) {
@@ -2159,12 +2282,25 @@
           `;
         }).join('');
       }
+
+      const refBox = document.getElementById('weatherRefLinks');
+      if (refBox && c.refs) {
+        refBox.innerHTML = c.refs.map(r => `
+          <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer"
+             class="flex sm:flex-col items-center sm:items-start justify-between gap-1.5 p-2.5 rounded-xl bg-sky-50/70 hover:bg-sky-100 border border-sky-200/90 active:scale-95 transition">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base leading-none">${r.icon}</span>
+              <span class="text-xs font-extrabold text-[#0f172a]">${escapeHtml(r.name)}</span>
+            </div>
+            <span class="text-[10px] font-bold text-sky-700">${escapeHtml(r.sub)} ↗</span>
+          </a>
+        `).join('');
+      }
     }
 
     function previewWeatherAnim(type, desc) {
-      const iconEl = document.getElementById('weatherPillIcon');
-      if (iconEl) iconEl.innerHTML = getWeatherSvg(type);
-      renderWeatherModal({ type, desc: 'ทดสอบอนิเมชั่น: ' + desc });
+      renderWeatherModal({ type, desc });
+      showToast(`✨ ทดสอบอนิเมชั่น: ${desc}`);
     }
 
     /* =========================================================================
@@ -2178,22 +2314,27 @@
     }
 
     function switchAssistantMode(mode) {
-      activeAssistantMode = mode;
-      const bTab = document.getElementById('asstTabBrowse');
-      const cTab = document.getElementById('asstTabChat');
-      const bPane = document.getElementById('asstBrowsePane');
-      const cPane = document.getElementById('asstChatPane');
-      if (bTab && cTab) {
-        bTab.className = 'flex-1 py-1.5 rounded-xl text-xs font-extrabold transition ' + (mode === 'browse' ? 'bg-[#0f172a] text-white shadow' : 'text-slate-600');
-        cTab.className = 'flex-1 py-1.5 rounded-xl text-xs font-extrabold transition ' + (mode === 'chat' ? 'bg-[#0f172a] text-white shadow' : 'text-slate-600');
+      activeAssistantMode = mode === 'chat' ? 'chat' : 'browse';
+      const browsePane = document.getElementById('asstBrowsePane');
+      const chatPane = document.getElementById('asstChatPane');
+      const browseBtn = document.getElementById('asstTabBrowse');
+      const chatBtn = document.getElementById('asstTabChat');
+
+      if (browsePane) {
+        browsePane.classList.toggle('hidden', activeAssistantMode !== 'browse');
+        browsePane.classList.toggle('flex', activeAssistantMode === 'browse');
       }
-      if (bPane) {
-        bPane.classList.toggle('hidden', mode !== 'browse');
-        bPane.classList.toggle('flex', mode === 'browse');
+      if (chatPane) {
+        chatPane.classList.toggle('hidden', activeAssistantMode !== 'chat');
+        chatPane.classList.toggle('flex', activeAssistantMode === 'chat');
       }
-      if (cPane) {
-        cPane.classList.toggle('hidden', mode !== 'chat');
-        cPane.classList.toggle('flex', mode === 'chat');
+      if (browseBtn) {
+        browseBtn.className = 'flex-1 py-1.5 rounded-xl text-xs font-extrabold transition ' +
+          (activeAssistantMode === 'browse' ? 'bg-[#0f172a] text-white shadow' : 'text-slate-600 hover:bg-slate-200');
+      }
+      if (chatBtn) {
+        chatBtn.className = 'flex-1 py-1.5 rounded-xl text-xs font-extrabold transition ' +
+          (activeAssistantMode === 'chat' ? 'bg-[#0f172a] text-white shadow' : 'text-slate-600 hover:bg-slate-200');
       }
     }
 
@@ -2351,7 +2492,16 @@
       renderBookings();
       resetAppState();
       fetchAllWeather(false);
+      fetchLiveExchangeRate(false);
+      if (rateIntervalId) clearInterval(rateIntervalId);
+      rateIntervalId = setInterval(() => fetchLiveExchangeRate(false), 300000);
       checkForAppUpdate();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        fetchLiveExchangeRate(false);
+      }
     });
 
     window.addEventListener('pagehide', resetAppState);
