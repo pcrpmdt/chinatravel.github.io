@@ -190,6 +190,82 @@
     .intro-lotus-3 { animation: introLotusDrift 5.8s ease-in-out 2.8s infinite; }
     .intro-scroll::-webkit-scrollbar { width: 4px; }
     .intro-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.28); border-radius: 999px; }
+
+    /* Destination Carousel Loop Animations */
+    @keyframes destTakeoff {
+      0% { transform: translate(-28px, 16px) rotate(-4deg); opacity: 0; }
+      15% { opacity: 1; }
+      45% { transform: translate(35px, 14px) rotate(-14deg); opacity: 1; }
+      85% { transform: translate(135px, -24px) rotate(-22deg); opacity: 1; }
+      100% { transform: translate(165px, -36px) rotate(-24deg); opacity: 0; }
+    }
+    @keyframes destLanding {
+      0% { transform: translate(-30px, -26px) rotate(18deg); opacity: 0; }
+      15% { opacity: 1; }
+      65% { transform: translate(68px, 13px) rotate(8deg); opacity: 1; }
+      88% { transform: translate(132px, 15px) rotate(0deg); opacity: 1; }
+      100% { transform: translate(165px, 15px) rotate(0deg); opacity: 0; }
+    }
+    @keyframes destTrainArrive {
+      0% { transform: translateX(-160px); opacity: 0; }
+      15% { opacity: 1; }
+      55% { transform: translateX(18px); opacity: 1; }
+      78% { transform: translateX(22px); opacity: 1; }
+      100% { transform: translateX(185px); opacity: 0; }
+    }
+    @keyframes destZzzFloat {
+      0% { transform: translate(0, 6px) scale(0.75); opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { transform: translate(10px, -14px) scale(1.1); opacity: 0; }
+    }
+    @keyframes destSteamRise {
+      0% { transform: translateY(6px) scaleY(0.8); opacity: 0; }
+      40% { opacity: 0.9; }
+      100% { transform: translateY(-12px) scaleY(1.15); opacity: 0; }
+    }
+    @keyframes destLanternSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes destShimmer {
+      0%, 100% { opacity: 0.35; transform: scaleX(0.92); }
+      50% { opacity: 0.95; transform: scaleX(1.06); }
+    }
+    @keyframes destCloudDrift {
+      0% { transform: translateX(-18px); }
+      100% { transform: translateX(18px); }
+    }
+    @keyframes destSheen {
+      0% { transform: translateX(-140px) skewX(-20deg); opacity: 0; }
+      35% { opacity: 0.45; }
+      70% { transform: translateX(260px) skewX(-20deg); opacity: 0; }
+      100% { transform: translateX(260px) skewX(-20deg); opacity: 0; }
+    }
+    @keyframes destBoatFloat {
+      0%, 100% { transform: translateX(-10px) translateY(0px); }
+      50% { transform: translateX(14px) translateY(-2.5px); }
+    }
+    @keyframes destBirdFly {
+      0% { transform: translate(-24px, 4px); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translate(90px, -10px); opacity: 0; }
+    }
+    .dest-anim-takeoff { animation: destTakeoff 4.2s ease-in-out infinite; }
+    .dest-anim-landing { animation: destLanding 4.4s ease-out infinite; }
+    .dest-anim-train { animation: destTrainArrive 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .dest-anim-zzz-1 { animation: destZzzFloat 2.8s ease-out infinite; }
+    .dest-anim-zzz-2 { animation: destZzzFloat 2.8s ease-out 1.2s infinite; }
+    .dest-anim-steam-1 { animation: destSteamRise 2.2s ease-out infinite; }
+    .dest-anim-steam-2 { animation: destSteamRise 2.2s ease-out 0.7s infinite; }
+    .dest-anim-steam-3 { animation: destSteamRise 2.2s ease-out 1.4s infinite; }
+    .dest-anim-lantern { transform-origin: top center; animation: destLanternSway 2.8s ease-in-out infinite; }
+    .dest-anim-lantern-delay { transform-origin: top center; animation: destLanternSway 3.1s ease-in-out 0.9s infinite; }
+    .dest-anim-shimmer { transform-origin: center; animation: destShimmer 2.6s ease-in-out infinite; }
+    .dest-anim-cloud { animation: destCloudDrift 6s ease-in-out infinite alternate; }
+    .dest-anim-sheen { animation: destSheen 3.8s ease-in-out infinite; }
+    .dest-anim-boat { animation: destBoatFloat 4.8s ease-in-out infinite; }
+    .dest-anim-bird { animation: destBirdFly 5.5s linear infinite; }
   </style>
 </head>
 <body class="pb-24 overflow-hidden">
@@ -1269,14 +1345,222 @@
         tip: 'ที่พักในหมู่บ้าน (รวมค่าเข้าหมู่บ้านแล้ว) แจ้งเคาน์เตอร์ West Gate ให้ช่วยส่งกระเป๋าไปที่พักได้'
       }
     };
-    const LOCATION_ORDER = ['bkk','kmg','fumanjia','kmnan','ange','gybei','yihua','minsheng','taiping','jiaxiu','qingyun','mixc','whitepalace','qianlingshan','wjzstation','yanbang'];
+
+    // Chronological order of all 16 destinations sorted strictly by trip Day, Date & Time
+    const LOCATION_ORDER = [
+      'bkk',          // #1  Day 1 • 29 ธ.ค. 06:00
+      'kmg',          // #2  Day 1 • 29 ธ.ค. 11:55
+      'fumanjia',     // #3  Day 1 • 29 ธ.ค. 13:00
+      'kmnan',        // #4  Day 2 • 30 ธ.ค. 07:30
+      'gybei',        // #5  Day 2 • 30 ธ.ค. 11:33
+      'yihua',        // #6  Day 2 • 30 ธ.ค. 11:45
+      'minsheng',     // #7  Day 2 • 30 ธ.ค. 14:00
+      'taiping',      // #8  Day 2 • 30 ธ.ค. 15:45
+      'jiaxiu',       // #9  Day 2 • 30 ธ.ค. 17:30
+      'qingyun',      // #10 Day 2 • 30 ธ.ค. 18:30
+      'wjzstation',   // #11 Day 3 • 31 ธ.ค. 09:39
+      'yanbang',      // #12 Day 3 • 31 ธ.ค. 09:50
+      'mixc',         // #13 Day 4 • 1 ม.ค. 16:30
+      'whitepalace',  // #14 Day 4 • 1 ม.ค. 17:30
+      'qianlingshan', // #15 Day 5 • 2 ม.ค. 10:30
+      'ange'          // #16 Day 5 • 2 ม.ค. 21:05
+    ];
+
+    const LOC_SCHEDULE_META = {
+      bkk:          { orderLabel: 'Day 1 • 29 ธ.ค. 06:00', anim: 'plane_takeoff', tag: '✈️ Take-off' },
+      kmg:          { orderLabel: 'Day 1 • 29 ธ.ค. 11:55', anim: 'plane_landing', tag: '🛬 Landing' },
+      fumanjia:     { orderLabel: 'Day 1 • 29 ธ.ค. 13:00', anim: 'hotel_night',   tag: '🏨 Hotel Night' },
+      kmnan:        { orderLabel: 'Day 2 • 30 ธ.ค. 07:30', anim: 'train_arrive',  tag: '🚄 CRH Train' },
+      gybei:        { orderLabel: 'Day 2 • 30 ธ.ค. 11:33', anim: 'train_arrive',  tag: '🚄 CRH Arrive' },
+      yihua:        { orderLabel: 'Day 2 • 30 ธ.ค. 11:45', anim: 'hotel_night',   tag: '🏨 Hotel Night' },
+      minsheng:     { orderLabel: 'Day 2 • 30 ธ.ค. 14:00', anim: 'food_street',   tag: '🍜 Food Street' },
+      taiping:      { orderLabel: 'Day 2 • 30 ธ.ค. 15:45', anim: 'night_market',  tag: '🏮 Night Market' },
+      jiaxiu:       { orderLabel: 'Day 2 • 30 ธ.ค. 17:30', anim: 'pavilion',      tag: '🏯 Riverside Lights' },
+      qingyun:      { orderLabel: 'Day 2 • 30 ธ.ค. 18:30', anim: 'night_market',  tag: '🌙 Night Market' },
+      wjzstation:   { orderLabel: 'Day 3 • 31 ธ.ค. 09:39', anim: 'train_arrive',  tag: '🚄 CRH Arrive' },
+      yanbang:      { orderLabel: 'Day 3 • 31 ธ.ค. 09:50', anim: 'water_village', tag: '🏮 Water Village' },
+      mixc:         { orderLabel: 'Day 4 • 1 ม.ค. 16:30',  anim: 'mall',          tag: '🛍️ Shopping Mall' },
+      whitepalace:  { orderLabel: 'Day 4 • 1 ม.ค. 17:30',  anim: 'white_palace',  tag: '🏰 Golden Palace' },
+      qianlingshan: { orderLabel: 'Day 5 • 2 ม.ค. 10:30',  anim: 'park',          tag: '🏞️ Scenic Park' },
+      ange:         { orderLabel: 'Day 5 • 2 ม.ค. 21:05',  anim: 'hotel_night',   tag: '🏨 Hotel Night' }
+    };
+
+    function getDestLoopAnimSVG(locId) {
+      const meta = LOC_SCHEDULE_META[locId] || { anim: 'hotel_night', tag: '📍 Destination' };
+      const t = meta.anim;
+      if (t === 'plane_takeoff') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyTo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyTo)"/>' +
+            '<g class="dest-anim-cloud" opacity="0.8"><ellipse cx="55" cy="18" rx="18" ry="6" fill="#fff"/><ellipse cx="185" cy="14" rx="22" ry="6" fill="#fff"/></g>' +
+            '<rect x="0" y="48" width="240" height="14" fill="#334155"/>' +
+            '<line x1="8" y1="55" x2="232" y2="55" stroke="#fde047" stroke-width="2" stroke-dasharray="12 10"/>' +
+            '<g class="dest-anim-takeoff">' +
+              '<path d="M18 36 L44 36 L52 33 L44 31 L30 31 L22 24 L18 24 L23 31 L14 31 L11 27 L8 27 L11 33 L8 36 Z" fill="#ffffff" stroke="#0f172a" stroke-width="0.7"/>' +
+              '<line x1="-10" y1="34" x2="6" y2="34" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>' +
+            '</g>' +
+          '</svg>'
+        );
+      }
+      if (t === 'plane_landing') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyLd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyLd)"/>' +
+            '<circle cx="208" cy="16" r="9" fill="#fde047" opacity="0.9"/>' +
+            '<g class="dest-anim-cloud" opacity="0.75"><ellipse cx="70" cy="15" rx="20" ry="6" fill="#fff"/><ellipse cx="150" cy="20" rx="16" ry="5" fill="#fff"/></g>' +
+            '<rect x="0" y="48" width="240" height="14" fill="#334155"/>' +
+            '<line x1="8" y1="55" x2="232" y2="55" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 10"/>' +
+            '<circle class="intro-star-1" cx="40" cy="49" r="1.8" fill="#38bdf8"/><circle class="intro-star-2" cx="120" cy="49" r="1.8" fill="#38bdf8"/><circle class="intro-star-3" cx="200" cy="49" r="1.8" fill="#38bdf8"/>' +
+            '<g class="dest-anim-landing">' +
+              '<path d="M18 36 L44 36 L52 33 L44 31 L30 31 L22 24 L18 24 L23 31 L14 31 L11 27 L8 27 L11 33 L8 36 Z" fill="#ffffff" stroke="#0f172a" stroke-width="0.7"/>' +
+            '</g>' +
+          '</svg>'
+        );
+      }
+      if (t === 'train_arrive') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyTr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyTr)"/>' +
+            '<rect x="0" y="10" width="240" height="5" fill="#334155"/>' +
+            '<line x1="45" y1="15" x2="45" y2="48" stroke="#475569" stroke-width="2"/><line x1="195" y1="15" x2="195" y2="48" stroke="#475569" stroke-width="2"/>' +
+            '<circle class="intro-star-1" cx="195" cy="20" r="2.5" fill="#4ade80"/>' +
+            '<rect x="0" y="48" width="240" height="14" fill="#475569"/>' +
+            '<line x1="0" y1="48" x2="240" y2="48" stroke="#facc15" stroke-width="2"/>' +
+            '<g class="dest-anim-train">' +
+              '<path d="M22 45 L150 45 Q172 45 178 36 Q172 28 148 28 L22 28 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>' +
+              '<rect x="24" y="38" width="146" height="3.5" fill="#0284c7"/>' +
+              '<rect x="34" y="31" width="16" height="5" rx="1" fill="#0f172a"/><rect x="58" y="31" width="16" height="5" rx="1" fill="#0f172a"/><rect x="82" y="31" width="16" height="5" rx="1" fill="#0f172a"/><rect x="106" y="31" width="16" height="5" rx="1" fill="#0f172a"/><rect x="130" y="31" width="16" height="5" rx="1" fill="#0f172a"/>' +
+              '<path d="M154 31 L168 31 L173 35 L154 35 Z" fill="#38bdf8"/>' +
+              '<circle cx="174" cy="40" r="2" fill="#fde047"/>' +
+            '</g>' +
+          '</svg>'
+        );
+      }
+      if (t === 'hotel_night') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyHt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyHt)"/>' +
+            '<path d="M36 10 A9 9 0 1 0 43 24 A7 7 0 1 1 36 10 Z" fill="#fef08a"/>' +
+            '<circle class="intro-star-1" cx="68" cy="14" r="1.4" fill="#fef08a"/><circle class="intro-star-2" cx="195" cy="13" r="1.5" fill="#fff"/><circle class="intro-star-3" cx="216" cy="24" r="1.3" fill="#bae6fd"/>' +
+            '<rect x="84" y="16" width="72" height="46" rx="3" fill="#334155" stroke="#475569" stroke-width="1"/>' +
+            '<rect x="94" y="23" width="10" height="8" rx="1" fill="#fde047"/><rect x="115" y="23" width="10" height="8" rx="1" fill="#fbbf24" class="dest-anim-shimmer"/><rect x="136" y="23" width="10" height="8" rx="1" fill="#fde047"/>' +
+            '<rect x="94" y="36" width="10" height="8" rx="1" fill="#fbbf24"/><rect x="115" y="36" width="10" height="8" rx="1" fill="#fde047"/><rect x="136" y="36" width="10" height="8" rx="1" fill="#1e293b"/>' +
+            '<rect x="112" y="49" width="16" height="13" rx="1" fill="#f59e0b"/>' +
+            '<text class="dest-anim-zzz-1" x="160" y="24" fill="#bae6fd" font-size="10" font-weight="800">Z</text>' +
+            '<text class="dest-anim-zzz-2" x="169" y="16" fill="#7dd3fc" font-size="12" font-weight="800">z</text>' +
+          '</svg>'
+        );
+      }
+      if (t === 'food_street') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyFd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#450a0a"/><stop offset="100%" stop-color="#7c2d12"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyFd)"/>' +
+            '<path d="M0 10 Q60 18 120 10 T240 10" fill="none" stroke="#fde047" stroke-width="1.2"/>' +
+            '<g class="dest-anim-lantern" style="transform-origin:42px 13px"><ellipse cx="42" cy="22" rx="7" ry="9" fill="#ef4444" stroke="#fde047" stroke-width="1"/><line x1="42" y1="31" x2="42" y2="36" stroke="#fde047" stroke-width="1.2"/></g>' +
+            '<g class="dest-anim-lantern-delay" style="transform-origin:198px 13px"><ellipse cx="198" cy="22" rx="7" ry="9" fill="#ef4444" stroke="#fde047" stroke-width="1"/><line x1="198" y1="31" x2="198" y2="36" stroke="#fde047" stroke-width="1.2"/></g>' +
+            '<path class="dest-anim-steam-1" d="M108 35 Q104 28 109 22" fill="none" stroke="#fef9c3" stroke-width="2" stroke-linecap="round"/>' +
+            '<path class="dest-anim-steam-2" d="M120 34 Q124 27 119 20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>' +
+            '<path class="dest-anim-steam-3" d="M132 35 Q128 28 133 22" fill="none" stroke="#fef9c3" stroke-width="2" stroke-linecap="round"/>' +
+            '<path d="M92 38 L148 38 Q144 55 120 55 Q96 55 92 38 Z" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5"/>' +
+            '<line x1="100" y1="36" x2="146" y2="27" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>' +
+          '</svg>'
+        );
+      }
+      if (t === 'night_market') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyNm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyNm)"/>' +
+            '<path d="M0 12 Q60 22 120 12 T240 12" fill="none" stroke="#f472b6" stroke-width="1.3"/>' +
+            '<g class="dest-anim-lantern" style="transform-origin:48px 16px"><ellipse cx="48" cy="25" rx="7" ry="8.5" fill="#ef4444" stroke="#fde047" stroke-width="1"/></g>' +
+            '<g class="dest-anim-lantern-delay" style="transform-origin:120px 13px"><ellipse cx="120" cy="22" rx="7.5" ry="9" fill="#f97316" stroke="#fef08a" stroke-width="1"/></g>' +
+            '<g class="dest-anim-lantern" style="transform-origin:192px 16px"><ellipse cx="192" cy="25" rx="7" ry="8.5" fill="#ec4899" stroke="#fde047" stroke-width="1"/></g>' +
+            '<rect x="24" y="42" width="44" height="20" rx="2" fill="#312e81" stroke="#38bdf8" stroke-width="1"/>' +
+            '<rect x="96" y="40" width="48" height="22" rx="2" fill="#312e81" stroke="#f472b6" stroke-width="1"/>' +
+            '<rect x="172" y="42" width="44" height="20" rx="2" fill="#312e81" stroke="#fde047" stroke-width="1"/>' +
+            '<circle class="intro-star-1" cx="38" cy="49" r="2" fill="#fde047"/><circle class="intro-star-2" cx="120" cy="48" r="2.2" fill="#38bdf8"/><circle class="intro-star-3" cx="194" cy="49" r="2" fill="#f472b6"/>' +
+          '</svg>'
+        );
+      }
+      if (t === 'pavilion') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyPv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a5f"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyPv)"/>' +
+            '<circle cx="196" cy="14" r="7" fill="#fef08a" opacity="0.9"/>' +
+            '<rect x="0" y="46" width="240" height="16" fill="#0c4a6e"/>' +
+            '<path d="M88 30 L152 30 L144 23 L96 23 Z" fill="#b45309" stroke="#fde047" stroke-width="1"/>' +
+            '<path d="M96 21 L144 21 L136 14 L104 14 Z" fill="#92400e" stroke="#fde047" stroke-width="1"/>' +
+            '<rect x="102" y="30" width="36" height="16" fill="#78350f" stroke="#fbbf24" stroke-width="1"/>' +
+            '<rect x="114" y="34" width="12" height="10" fill="#fde047"/>' +
+            '<g class="dest-anim-shimmer"><line x1="94" y1="51" x2="146" y2="51" stroke="#fde047" stroke-width="2" stroke-linecap="round"/><line x1="104" y1="56" x2="136" y2="56" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/></g>' +
+          '</svg>'
+        );
+      }
+      if (t === 'water_village') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyWv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#061224"/><stop offset="100%" stop-color="#0f3460"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyWv)"/>' +
+            '<circle class="intro-star-1" cx="42" cy="12" r="2" fill="#fde047"/><circle class="intro-star-2" cx="195" cy="14" r="2" fill="#fb7185"/>' +
+            '<rect x="18" y="24" width="38" height="20" fill="#1e293b"/><path d="M12 25 Q37 14 62 25 Z" fill="#0f172a"/><rect x="25" y="29" width="8" height="7" fill="#fde047"/><rect x="40" y="29" width="8" height="7" fill="#fb923c"/>' +
+            '<rect x="184" y="22" width="38" height="22" fill="#1e293b"/><path d="M178 23 Q203 12 228 23 Z" fill="#0f172a"/><rect x="192" y="28" width="8" height="7" fill="#fde047"/><rect x="206" y="28" width="8" height="7" fill="#fde047"/>' +
+            '<rect x="0" y="44" width="240" height="18" fill="#0c4a6e"/>' +
+            '<g class="dest-anim-boat">' +
+              '<path d="M95 49 Q120 54 145 47 L139 55 Q120 58 101 55 Z" fill="#9a3412" stroke="#fbbf24" stroke-width="1"/>' +
+              '<circle cx="140" cy="45" r="3" fill="#ef4444" stroke="#fde047" stroke-width="0.9"/>' +
+            '</g>' +
+          '</svg>'
+        );
+      }
+      if (t === 'mall') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyMl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyMl)"/>' +
+            '<rect x="52" y="14" width="136" height="48" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>' +
+            '<rect x="64" y="22" width="28" height="16" rx="2" fill="#38bdf8" opacity="0.75"/><rect x="106" y="22" width="28" height="16" rx="2" fill="#818cf8" opacity="0.8"/><rect x="148" y="22" width="28" height="16" rx="2" fill="#38bdf8" opacity="0.75"/>' +
+            '<rect x="104" y="44" width="32" height="18" rx="2" fill="#fde047"/>' +
+            '<rect class="dest-anim-sheen" x="40" y="0" width="28" height="62" fill="#ffffff" opacity="0.35"/>' +
+            '<circle class="intro-star-1" cx="30" cy="18" r="2" fill="#fef08a"/><circle class="intro-star-2" cx="212" cy="22" r="2" fill="#fef08a"/>' +
+          '</svg>'
+        );
+      }
+      if (t === 'white_palace') {
+        return (
+          '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="skyWp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#312e81"/></linearGradient></defs>' +
+            '<rect width="240" height="62" fill="url(#skyWp)"/>' +
+            '<circle class="intro-star-1" cx="44" cy="14" r="1.6" fill="#fef08a"/><circle class="intro-star-2" cx="198" cy="15" r="1.6" fill="#fef08a"/>' +
+            '<rect x="0" y="47" width="240" height="15" fill="#1e3a8a"/>' +
+            '<rect x="66" y="26" width="108" height="21" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>' +
+            '<polygon points="64,26 120,10 176,26" fill="#fde68a" stroke="#f59e0b" stroke-width="1"/>' +
+            '<rect x="80" y="32" width="10" height="10" rx="5" fill="#f59e0b"/><rect x="115" y="30" width="10" height="17" rx="5" fill="#d97706"/><rect x="150" y="32" width="10" height="10" rx="5" fill="#f59e0b"/>' +
+            '<g class="dest-anim-shimmer"><line x1="72" y1="52" x2="168" y2="52" stroke="#fde047" stroke-width="2" stroke-linecap="round"/><line x1="90" y1="57" x2="150" y2="57" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/></g>' +
+          '</svg>'
+        );
+      }
+      // park
+      return (
+        '<svg viewBox="0 0 240 62" class="w-full h-14 rounded-xl overflow-hidden block" preserveAspectRatio="xMidYMid slice">' +
+          '<defs><linearGradient id="skyPk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs>' +
+          '<rect width="240" height="62" fill="url(#skyPk)"/>' +
+          '<g class="dest-anim-cloud" opacity="0.85"><ellipse cx="64" cy="15" rx="18" ry="5.5" fill="#fff"/><ellipse cx="182" cy="13" rx="20" ry="5.5" fill="#fff"/></g>' +
+          '<path d="M0 62 L0 40 Q48 16 96 42 Q144 12 192 40 Q218 24 240 38 L240 62 Z" fill="#15803d"/>' +
+          '<path d="M0 62 L0 48 Q70 30 135 50 Q190 34 240 48 L240 62 Z" fill="#16a34a"/>' +
+          '<path class="dest-anim-bird" d="M60 24 Q64 20 68 24 Q72 20 76 24" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>' +
+        '</svg>'
+      );
+    }
 
     function openNavigation(locId) {
       const loc = LOCATIONS[locId];
-      if (!loc || !loc.mapUrl) {
-        showToast('⚠️ ยังไม่มีลิงก์แผนที่สำหรับจุดนี้');
-        return;
-      }
+      if (!loc || !loc.mapUrl) return;
       try {
         const win = window.open(loc.mapUrl, '_blank', 'noopener,noreferrer');
         if (!win) {
@@ -1501,14 +1785,22 @@
       if (!track || !dots) return;
       const d = DAYS_DATA[selectedDayIdx];
       const ids = carouselScope === 'all' ? LOCATION_ORDER : d.locIds;
-      track.innerHTML = ids.map(id => {
+      track.innerHTML = ids.map((id, idx) => {
         const loc = LOCATIONS[id];
         if (!loc) return '';
+        const meta = LOC_SCHEDULE_META[id] || { orderLabel: loc.usedOn, tag: '' };
+        const topRightLabel = carouselScope === 'all'
+          ? ('#' + (idx + 1) + ' • ' + meta.orderLabel)
+          : loc.usedOn;
         return (
           '<div onclick="openLocationDetail(\'' + id + '\')" class="snap-center-card shrink-0 w-[84%] sm:w-[72%] bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5 cursor-pointer hover:border-sky-300 transition">' +
+            '<div class="relative">' +
+              getDestLoopAnimSVG(id) +
+              (meta.tag ? '<span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-slate-900/70 text-white text-[10px] font-extrabold backdrop-blur-sm">' + esc(meta.tag) + '</span>' : '') +
+            '</div>' +
             '<div class="flex items-center justify-between gap-2">' +
               '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold">' + esc(loc.cat) + ' • ' + esc(loc.city) + '</span>' +
-              '<span class="text-[11px] font-bold text-slate-400">' + esc(loc.usedOn) + '</span>' +
+              '<span class="text-[11px] font-extrabold ' + (carouselScope === 'all' ? 'text-indigo-700' : 'text-slate-400') + '">' + esc(topRightLabel) + '</span>' +
             '</div>' +
             '<div class="space-y-0.5">' +
               '<div class="text-sm font-extrabold text-[#0f172a] leading-snug">' + esc(loc.th) + '</div>' +
