@@ -613,7 +613,7 @@
                class="w-10 h-10 rounded-xl object-cover shadow-md border border-white/20 shrink-0 bg-sky-400"
                onerror="applyPandaFallback(this)" />
           <div class="min-w-0">
-            <h1 class="font-chinese-heading text-xs sm:text-sm leading-tight text-amber-200 truncate">China Trip Planner 2026-2027</h1>
+            <h1 class="font-chinese-heading text-xs sm:text-sm leading-tight text-amber-200 truncate">China Trip 2026-2027</h1>
             <p class="text-[11px] text-sky-200/90 leading-tight">29 ธ.ค.–4 ม.ค. • 5 ท่าน</p>
           </div>
         </div>
@@ -657,7 +657,7 @@
       <div class="space-y-2">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h2 class="font-chinese-heading text-base text-[#0f172a]">📍 สถานที่ &amp; นำทาง</h2>
+            <h2 class="font-extrabold text-base text-[#0f172a]">📍 สถานที่ &amp; นำทาง</h2>
             <p class="text-xs text-slate-500">ปัดซ้าย–ขวา เพื่อเปิดแผนที่, Taxi Card หรือคัดลอกชื่อจีน</p>
           </div>
           <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
@@ -672,7 +672,7 @@
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="font-chinese-heading text-base text-[#0f172a]">🗓️ ตารางเวลาวันนี้</h2>
+            <h2 class="font-extrabold text-base text-[#0f172a]">🗓️ ตารางเวลาวันนี้</h2>
             <button type="button" onclick="openSimMapModal()"
                     class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 text-[#0f172a] text-xs font-extrabold shadow-sm border border-amber-500/40 active:scale-95 transition">
               🗺️ จำลองสถานที่
@@ -690,7 +690,7 @@
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h2 class="font-chinese-heading text-base text-[#0f172a]">🚇 Metro &amp; Shuttle</h2>
+            <h2 class="font-extrabold text-base text-[#0f172a]">🚇 Metro &amp; Shuttle</h2>
             <p class="text-xs text-slate-500">แผนที่รถไฟฟ้าคุนหมิง–กุ้ยหยาง &amp; รถชัตเติลบัสตามวันเดินทาง</p>
           </div>
           <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
@@ -766,7 +766,7 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-4">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h2 class="font-chinese-heading text-base text-[#0f172a]">💱 แปลงเงิน หยวน ↔ บาท</h2>
+            <h2 class="font-extrabold text-base text-[#0f172a]">💱 แปลงเงิน หยวน ↔ บาท</h2>
             <p class="text-xs text-slate-500">พิมพ์ช่องไหนก็ได้ คำนวณสองทางทันที</p>
           </div>
           <div class="flex items-center gap-1.5 bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-1.5">
@@ -827,7 +827,7 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="font-chinese-heading text-base text-[#0f172a]">🎒 เช็กลิสต์จัดกระเป๋า (0–16°C)</h2>
+            <h2 class="font-extrabold text-base text-[#0f172a]">🎒 เช็กลิสต์จัดกระเป๋า (0–16°C)</h2>
             <p class="text-xs text-slate-500">บันทึกอัตโนมัติในเครื่อง ติ๊กเช็กก่อนเดินทาง</p>
           </div>
           <span id="packingProgressText" class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-extrabold shrink-0">0/0</span>
@@ -851,12 +851,13 @@
     <section id="tab-bookings" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
         <div>
-          <h2 class="font-chinese-heading text-base text-[#0f172a]">🎫 รวมตั๋วเครื่องบิน รถไฟ &amp; ที่พัก (5 ท่าน)</h2>
+          <h2 class="font-extrabold text-base text-[#0f172a]">🎫 รวมตั๋วเครื่องบิน รถไฟ &amp; ที่พัก (5 ท่าน)</h2>
           <p class="text-xs text-slate-500">แตะปุ่มเพื่อคัดลอกรหัสจอง เปิดแผนที่ หรือเปิด Taxi Card</p>
         </div>
-        <div id="bookingsContainer" class="space-y-3"></div>
+        <div id="bookingsContainer" class="space-y-4"></div>
       </div>
     </section>
+
   </main>
 
   <!-- ==================== 4. FLOATING 180-ITEM ASSISTANT BUTTON ==================== -->
@@ -2823,21 +2824,17 @@
       const box = document.getElementById('bookingsContainer');
       if (!box) return;
       box.innerHTML = BOOKINGS_BY_DATE.map(grp =>
-        '<div class="space-y-2">' +
-          '<div class="text-xs font-extrabold text-sky-900 bg-sky-50 border border-sky-200 rounded-xl px-3 py-1.5">' + esc(grp.date) + '</div>' +
+        '<div class="space-y-2.5">' +
+          '<div class="text-sm sm:text-base font-black text-sky-950 bg-gradient-to-r from-sky-100 to-cyan-100 border border-sky-300 border-l-4 border-l-sky-600 rounded-xl px-3.5 py-2.5 shadow-sm">' + esc(grp.date) + '</div>' +
           grp.items.map(b =>
             '<div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">' +
-              '<div class="flex items-start justify-between gap-2">' +
-                '<div>' +
-                  '<div class="text-[11px] font-extrabold text-indigo-700">' + esc(b.type) + '</div>' +
-                  '<div class="text-sm font-black text-[#0f172a]">' + esc(b.title) + '</div>' +
-                  '<div class="text-xs text-slate-600">' + esc(b.detail) + '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="flex flex-wrap items-center gap-1.5 pt-0.5">' +
-                '<button type="button" onclick="copyText(\'' + esc(b.ref) + '\',\'Ref ' + esc(b.ref) + '\')" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold active:scale-95">📋 Ref: ' + esc(b.ref) + '</button>' +
-                (b.locId ? getMapBtnHTML(b.locId, true) : '') +
-                (b.locId ? '<button type="button" onclick="openTaxiCard(\'' + b.locId + '\')" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] text-xs font-extrabold active:scale-95">🚕 Taxi</button>' : '') +
+              '<div class="text-xs font-extrabold text-indigo-700">' + esc(b.type) + '</div>' +
+              '<div class="text-sm font-black text-[#0f172a]">' + esc(b.title) + '</div>' +
+              '<div class="text-xs text-slate-600">' + esc(b.detail) + '</div>' +
+              (b.ref ? '<button type="button" onclick="copyText(\'' + esc(b.ref) + '\',\'รหัสจอง\')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold active:scale-95 transition">📋 Ref: ' + esc(b.ref) + '</button>' : '') +
+              '<div class="flex flex-wrap gap-2 pt-0.5">' +
+                getMapBtnHTML(b.locId, true) +
+                '<button type="button" onclick="openTaxiCard(\'' + esc(b.locId) + '\')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] text-xs font-extrabold active:scale-95 transition">🚕 Taxi</button>' +
               '</div>' +
             '</div>'
           ).join('') +
@@ -2846,49 +2843,46 @@
     }
 
     /* =========================================================================
-       11. LIVE WEATHER ENGINE (OPEN-METEO + 6 SVG ANIMS + 3 REFERENCE SITES)
+       11. LIVE WEATHER ENGINE (OPEN-METEO + 6 ANIMATIONS + 3 REFERENCE SITES)
        ========================================================================= */
     const WEATHER_CITIES = {
-      kunming: { name: 'คุนหมิง', lat: 25.0389, lon: 102.7183, accu: 'https://www.accuweather.com/en/cn/kunming/106774/weather-forecast/106774', twc: 'https://weather.com/weather/tenday/l/Kunming+Yunnan+China', yr: 'https://www.yr.no/en/forecast/daily-table/2-1804651/China/Yunnan/Kunming' },
-      guiyang: { name: 'กุ้ยหยาง', lat: 26.6470, lon: 106.6302, accu: 'https://www.accuweather.com/en/cn/guiyang/58491/weather-forecast/58491', twc: 'https://weather.com/weather/tenday/l/Guiyang+Guizhou+China', yr: 'https://www.yr.no/en/forecast/daily-table/2-1809461/China/Guizhou/Guiyang' },
-      wujiangzhai: { name: 'อู่เจียงจ่าย', lat: 27.5300, lon: 106.8200, accu: 'https://www.accuweather.com/en/cn/zunyi/58496/weather-forecast/58496', twc: 'https://weather.com/weather/tenday/l/Zunyi+Guizhou+China', yr: 'https://www.yr.no/en/forecast/daily-table/2-1783621/China/Guizhou/Zunyi' }
+      kunming: {
+        name: 'คุนหมิง', en: 'Kunming', lat: 25.04, lon: 102.71,
+        refs: [
+          { name: 'AccuWeather', url: 'https://www.accuweather.com/en/cn/kunming/106774/weather-forecast/106774' },
+          { name: 'Weather.com', url: 'https://weather.com/weather/tenday/l/Kunming+Yunnan+China' },
+          { name: 'TimeAndDate', url: 'https://www.timeanddate.com/weather/china/kunming/ext' }
+        ]
+      },
+      guiyang: {
+        name: 'กุ้ยหยาง', en: 'Guiyang', lat: 26.65, lon: 106.63,
+        refs: [
+          { name: 'AccuWeather', url: 'https://www.accuweather.com/en/cn/guiyang/102685/weather-forecast/102685' },
+          { name: 'Weather.com', url: 'https://weather.com/weather/tenday/l/Guiyang+Guizhou+China' },
+          { name: 'TimeAndDate', url: 'https://www.timeanddate.com/weather/china/guiyang/ext' }
+        ]
+      },
+      wujiangzhai: {
+        name: 'อู่เจียงจ่าย', en: 'Zunyi / Wujiangzhai', lat: 27.51, lon: 106.83,
+        refs: [
+          { name: 'AccuWeather', url: 'https://www.accuweather.com/en/cn/zunyi/58460/weather-forecast/58460' },
+          { name: 'Weather.com', url: 'https://weather.com/weather/tenday/l/Zunyi+Guizhou+China' },
+          { name: 'TimeAndDate', url: 'https://www.timeanddate.com/weather/china/zunyi/ext' }
+        ]
+      }
     };
 
     const WEATHER_FALLBACK = {
-      kunming: { temp: 14, min: 4, max: 16, type: 'sunny', label: 'แดดจัด', daily: [{ date: 'วันนี้', min: 4, max: 16, type: 'sunny', label: 'แดดจัด' }] },
-      guiyang: { temp: 6, min: 2, max: 9, type: 'cloudy', label: 'มีเมฆมาก', daily: [{ date: 'วันนี้', min: 2, max: 9, type: 'cloudy', label: 'มีเมฆมาก' }] },
-      wujiangzhai: { temp: 5, min: 1, max: 8, type: 'fog', label: 'หมอกเย็น', daily: [{ date: 'วันนี้', min: 1, max: 8, type: 'fog', label: 'หมอกเย็น' }] }
+      kunming: { temp: 16, min: 6, max: 18, type: 'sunny', label: 'แดดจัด', daily: [] },
+      guiyang: { temp: 8, min: 3, max: 10, type: 'cloudy', label: 'มีเมฆมาก', daily: [] },
+      wujiangzhai: { temp: 6, min: 1, max: 9, type: 'fog', label: 'หมอกบาง', daily: [] }
     };
 
-    const WEATHER_DATA = {
-      kunming: Object.assign({}, WEATHER_FALLBACK.kunming),
-      guiyang: Object.assign({}, WEATHER_FALLBACK.guiyang),
-      wujiangzhai: Object.assign({}, WEATHER_FALLBACK.wujiangzhai)
-    };
-
+    let WEATHER_DATA = JSON.parse(JSON.stringify(WEATHER_FALLBACK));
     let activeWeatherCity = 'kunming';
-    let previewWeatherOverride = null;
+    let weatherPreviewOverride = null;
 
-    function getWeatherSVG(type) {
-      if (type === 'sunny') {
-        return '<svg viewBox="0 0 36 36" class="w-full h-full"><g class="anim-sun"><circle cx="18" cy="18" r="6.5" fill="#facc15"/><g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="4" x2="18" y2="8"/><line x1="18" y1="28" x2="18" y2="32"/><line x1="4" y1="18" x2="8" y2="18"/><line x1="28" y1="18" x2="32" y2="18"/><line x1="8" y1="8" x2="11" y2="11"/><line x1="25" y1="25" x2="28" y2="28"/><line x1="28" y1="8" x2="25" y2="11"/><line x1="11" y1="25" x2="8" y2="28"/></g></g></svg>';
-      }
-      if (type === 'rain') {
-        return '<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 22h16a5 5 0 0 0 .8-9.9A6.5 6.5 0 0 0 14 10a5.5 5.5 0 0 0-4 12Z" fill="#94a3b8"/><line class="anim-rain-1" x1="12" y1="24" x2="10" y2="29" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><line class="anim-rain-2" x1="18" y1="24" x2="16" y2="29" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><line class="anim-rain-3" x1="24" y1="24" x2="22" y2="29" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>';
-      }
-      if (type === 'snow') {
-        return '<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 21h16a5 5 0 0 0 .8-9.9A6.5 6.5 0 0 0 14 9a5.5 5.5 0 0 0-4 12Z" fill="#cbd5e1"/><circle class="anim-snow-1" cx="12" cy="25" r="2" fill="#60a5fa"/><circle class="anim-snow-2" cx="18" cy="26" r="2" fill="#93c5fd"/><circle class="anim-snow-3" cx="24" cy="25" r="2" fill="#60a5fa"/></svg>';
-      }
-      if (type === 'fog') {
-        return '<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 19h16a4.5 4.5 0 0 0 .7-8.9A6 6 0 0 0 14.5 8.5a5 5 0 0 0-4.5 10.5Z" fill="#94a3b8"/><g class="anim-fog" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><line x1="7" y1="24" x2="29" y2="24"/><line x1="10" y1="29" x2="26" y2="29"/></g></svg>';
-      }
-      if (type === 'wind') {
-        return '<svg viewBox="0 0 36 36" class="w-full h-full"><g class="anim-wind" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"><path d="M5 14h18a3 3 0 1 0-3-3"/><path d="M4 20h23a3 3 0 1 1-3 3"/><path d="M8 26h10"/></g></svg>';
-      }
-      return '<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M9 24h18a5.5 5.5 0 0 0 .9-10.9A7 7 0 0 0 14 11a6 6 0 0 0-5 13Z" fill="#cbd5e1"/></svg>';
-    }
-
-    function wmoToTypeAndLabel(code) {
+    function mapWmoToType(code) {
       if (code === 0 || code === 1) return { type: 'sunny', label: 'แดดจัด' };
       if (code === 2 || code === 3) return { type: 'cloudy', label: 'มีเมฆ' };
       if (code === 45 || code === 48) return { type: 'fog', label: 'หมอก' };
@@ -2897,223 +2891,349 @@
       return { type: 'cloudy', label: 'มีเมฆ' };
     }
 
-    async function fetchAllWeather(forceToast) {
+    function getWeatherSVG(type) {
+      if (type === 'sunny') {
+        return '<svg viewBox="0 0 36 36" class="w-full h-full"><g class="anim-sun"><circle cx="18" cy="18" r="7" fill="#facc15"/><g stroke="#facc15" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="3" x2="18" y2="7"/><line x1="18" y1="29" x2="18" y2="33"/><line x1="3" y1="18" x2="7" y2="18"/><line x1="29" y1="18" x2="33" y2="18"/><line x1="7.4" y1="7.4" x2="10.2" y2="10.2"/><line x1="25.8" y1="25.8" x2="28.6" y2="28.6"/><line x1="28.6" y1="7.4" x2="25.8" y2="10.2"/><line x1="10.2" y1="25.8" x2="7.4" y2="28.6"/></g></g></svg>';
+      }
+      if (type === 'rain') {
+        return '<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 21 H26 A5 5 0 0 0 26 11 A7 7 0 0 0 12.5 9.5 A5.5 5.5 0 0 0 10 21 Z" fill="#94a3b8"/><line class="anim-rain-1" x1="12" y1="24" x2="10.5" y2="29" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><line class="anim-rain-2" x1="18" y1="24" x2="16.5" y2="29" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><line class="anim-rain-3" x1="24" y1="24" x2="22.5" y2="29" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>';
+      }
+      if (type === 'snow') {
+        return '<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 21 H26 A5 5 0 0 0 26 11 A7 7 0 0 0 12.5 9.5 A5.5 5.5 0 0 0 10 21 Z" fill="#cbd5e1"/><circle class="anim-snow-1" cx="12" cy="26" r="1.8" fill="#e0f2fe"/><circle class="anim-snow-2" cx="18" cy="26" r="1.8" fill="#ffffff"/><circle class="anim-snow-3" cx="24" cy="26" r="1.8" fill="#e0f2fe"/></svg>';
+      }
+      if (type === 'fog') {
+        return '<svg viewBox="0 0 36 36" class="w-full h-full"><path class="anim-cloud" d="M10 19 H26 A4.5 4.5 0 0 0 26 10 A6.5 6.5 0 0 0 13 8.5 A5 5 0 0 0 10 19 Z" fill="#cbd5e1"/><g class="anim-fog" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><line x1="7" y1="24" x2="29" y2="24"/><line x1="10" y1="29" x2="26" y2="29"/></g></svg>';
+      }
+      if (type === 'wind') {
+        return '<svg viewBox="0 0 36 36" class="w-full h-full"><g class="anim-wind" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"><path d="M5 14 H23 A3.5 3.5 0 1 0 23 7"/><path d="M4 20 H28 A3.5 3.5 0 1 1 28 27"/><path d="M8 26 H19"/></g></svg>';
+      }
+      return '<svg viewBox="0 0 36 36" class="w-full h-full"><circle cx="13" cy="13" r="5" fill="#facc15"/><path class="anim-cloud" d="M11 25 H26 A5 5 0 0 0 26 15 A6.5 6.5 0 0 0 13.5 13.5 A5 5 0 0 0 11 25 Z" fill="#cbd5e1"/></svg>';
+    }
+
+    async function fetchAllWeather(showDoneToast) {
       const keys = Object.keys(WEATHER_CITIES);
-      let okCount = 0;
-      await Promise.all(keys.map(async k => {
-        const c = WEATHER_CITIES[k];
+      await Promise.all(keys.map(async key => {
+        const c = WEATHER_CITIES[key];
         try {
           const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
-            '&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai';
+            '&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=7';
           const res = await fetch(url, { cache: 'no-store' });
           if (!res.ok) return;
-          const d = await res.json();
-          if (d && d.current) {
-            const curInfo = wmoToTypeAndLabel(d.current.weather_code);
+          const data = await res.json();
+          if (data && data.current) {
+            const info = mapWmoToType(data.current.weather_code);
             const daily = [];
-            if (d.daily && d.daily.time) {
-              for (let i = 0; i < d.daily.time.length; i++) {
-                const info = wmoToTypeAndLabel(d.daily.weather_code[i]);
+            if (data.daily && data.daily.time) {
+              for (let i = 0; i < data.daily.time.length; i++) {
+                const di = mapWmoToType(data.daily.weather_code[i]);
                 daily.push({
-                  date: d.daily.time[i].slice(5),
-                  min: Math.round(d.daily.temperature_2m_min[i]),
-                  max: Math.round(d.daily.temperature_2m_max[i]),
-                  type: info.type,
-                  label: info.label
+                  date: data.daily.time[i],
+                  min: Math.round(data.daily.temperature_2m_min[i]),
+                  max: Math.round(data.daily.temperature_2m_max[i]),
+                  type: di.type,
+                  label: di.label
                 });
               }
             }
-            WEATHER_DATA[k] = {
-              temp: Math.round(d.current.temperature_2m),
-              min: daily[0] ? daily[0].min : 4,
-              max: daily[0] ? daily[0].max : 15,
-              type: curInfo.type,
-              label: curInfo.label,
+            WEATHER_DATA[key] = {
+              temp: Math.round(data.current.temperature_2m),
+              min: daily[0] ? daily[0].min : Math.round(data.current.temperature_2m - 4),
+              max: daily[0] ? daily[0].max : Math.round(data.current.temperature_2m + 4),
+              type: info.type,
+              label: info.label,
               daily: daily
             };
-            okCount++;
           }
         } catch (e) {}
       }));
       updateHeaderWeatherPill();
       updateIntroLiveDisplay();
-      renderWeatherModalContent();
-      if (forceToast) {
-        showToast(okCount > 0 ? '🌤️ อัปเดตสภาพอากาศล่าสุดแล้ว' : '⚠️ ออฟไลน์: แสดงข้อมูลอากาศสำรอง');
-      }
+      renderWeatherModalBody();
+      if (showDoneToast) showToast('🌤️ อัปเดตสภาพอากาศเรียบร้อย');
     }
 
     function updateHeaderWeatherPill() {
-      const w = WEATHER_DATA[activeWeatherCity] || WEATHER_FALLBACK.kunming;
-      const city = WEATHER_CITIES[activeWeatherCity] || WEATHER_CITIES.kunming;
-      const ic = document.getElementById('weatherPillIcon');
-      const tp = document.getElementById('weatherPillTemp');
-      const ct = document.getElementById('weatherPillCity');
-      if (ic) ic.innerHTML = getWeatherSVG(w.type);
-      if (tp) tp.textContent = Math.round(w.temp) + '°C';
-      if (ct) ct.textContent = city.name;
+      const w = WEATHER_DATA[activeWeatherCity] || WEATHER_FALLBACK[activeWeatherCity];
+      const c = WEATHER_CITIES[activeWeatherCity];
+      const iconEl = document.getElementById('weatherPillIcon');
+      const tempEl = document.getElementById('weatherPillTemp');
+      const cityEl = document.getElementById('weatherPillCity');
+      if (iconEl) iconEl.innerHTML = getWeatherSVG(w.type);
+      if (tempEl) tempEl.textContent = Math.round(w.temp) + '°C';
+      if (cityEl && c) cityEl.textContent = c.name;
     }
 
     function openWeatherModal() {
-      previewWeatherOverride = null;
+      weatherPreviewOverride = null;
+      renderWeatherModalBody();
       showModal('weatherModal');
-      renderWeatherModalContent();
     }
 
-    function selectWeatherCity(cityKey) {
-      activeWeatherCity = cityKey;
-      previewWeatherOverride = null;
+    function selectWeatherCity(city) {
+      activeWeatherCity = city;
+      weatherPreviewOverride = null;
       updateHeaderWeatherPill();
-      renderWeatherModalContent();
+      renderWeatherModalBody();
     }
 
     function previewWeatherAnim(type, label) {
-      previewWeatherOverride = { type: type, label: label };
-      renderWeatherModalContent();
-      showToast('✨ ตัวอย่างอนิเมชั่น: ' + label);
+      weatherPreviewOverride = { type: type, label: label };
+      renderWeatherModalBody();
     }
 
-    function renderWeatherModalContent() {
+    function renderWeatherModalBody() {
       document.querySelectorAll('.wcity-btn').forEach(btn => {
-        const isAct = btn.dataset.wcity === activeWeatherCity;
-        btn.className = 'wcity-btn py-1.5 rounded-lg text-xs font-extrabold transition ' + (isAct ? 'bg-[#0f172a] text-white shadow-sm' : 'text-slate-600');
+        const act = btn.dataset.wcity === activeWeatherCity;
+        btn.className = 'wcity-btn py-1.5 rounded-lg text-xs font-extrabold transition ' + (act ? 'bg-[#0f172a] text-white shadow-sm' : 'text-slate-600');
       });
-      const w = WEATHER_DATA[activeWeatherCity] || WEATHER_FALLBACK.kunming;
-      const city = WEATHER_CITIES[activeWeatherCity] || WEATHER_CITIES.kunming;
-      const dispType = previewWeatherOverride ? previewWeatherOverride.type : w.type;
-      const dispLabel = previewWeatherOverride ? previewWeatherOverride.label : w.label;
+
+      const c = WEATHER_CITIES[activeWeatherCity];
+      const w = WEATHER_DATA[activeWeatherCity] || WEATHER_FALLBACK[activeWeatherCity];
+      const showType = weatherPreviewOverride ? weatherPreviewOverride.type : w.type;
+      const showLabel = weatherPreviewOverride ? (weatherPreviewOverride.label + ' (พรีวิว)') : w.label;
 
       const curBox = document.getElementById('weatherCurrentBox');
-      if (curBox) {
+      if (curBox && c) {
         curBox.innerHTML =
-          '<div class="flex items-center gap-3">' +
-            '<div class="w-14 h-14 shrink-0">' + getWeatherSVG(dispType) + '</div>' +
-            '<div>' +
-              '<div class="text-xs font-extrabold text-sky-800">' + esc(city.name) + '</div>' +
-              '<div class="text-3xl font-black text-[#0f172a]">' + Math.round(w.temp) + '°C</div>' +
-              '<div class="text-xs font-bold text-slate-600">' + esc(dispLabel) + ' • ต่ำสุด ' + w.min + '° / สูงสุด ' + w.max + '°</div>' +
-            '</div>' +
-          '</div>';
+          '<div class="space-y-0.5">' +
+            '<div class="text-xs font-extrabold text-sky-800">' + esc(c.name) + ' (' + esc(c.en) + ')</div>' +
+            '<div class="text-3xl font-black text-[#0f172a]">' + Math.round(w.temp) + '°C</div>' +
+            '<div class="text-xs font-bold text-slate-600">' + esc(showLabel) + ' • ต่ำสุด ' + w.min + '° / สูงสุด ' + w.max + '°</div>' +
+          '</div>' +
+          '<div class="w-16 h-16 shrink-0">' + getWeatherSVG(showType) + '</div>';
       }
 
-      const fList = document.getElementById('weatherForecastList');
-      if (fList) {
-        fList.innerHTML = (w.daily || []).map(d =>
-          '<div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/80 text-xs">' +
-            '<span class="font-extrabold text-[#0f172a] w-16">' + esc(d.date) + '</span>' +
-            '<div class="flex items-center gap-1.5 flex-1"><div class="w-6 h-6">' + getWeatherSVG(d.type) + '</div><span class="font-semibold text-slate-600">' + esc(d.label) + '</span></div>' +
-            '<span class="font-black text-sky-900">' + d.min + '° / ' + d.max + '°C</span>' +
-          '</div>'
+      const fBox = document.getElementById('weatherForecastList');
+      if (fBox) {
+        if (w.daily && w.daily.length) {
+          fBox.innerHTML = w.daily.map(d =>
+            '<div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/80 text-xs">' +
+              '<span class="font-extrabold text-slate-700 w-24">' + esc(d.date) + '</span>' +
+              '<div class="flex items-center gap-1.5 flex-1"><div class="w-6 h-6">' + getWeatherSVG(d.type) + '</div><span class="font-semibold text-slate-600">' + esc(d.label) + '</span></div>' +
+              '<span class="font-black text-[#0f172a]">' + d.min + '° / ' + d.max + '°</span>' +
+            '</div>'
+          ).join('');
+        } else {
+          fBox.innerHTML = '<div class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 border border-slate-200">โหมดออฟไลน์: แตะปุ่ม "🔄 รีเฟรช" เมื่อมีอินเทอร์เน็ตเพื่อโหลดพยากรณ์ 7 วัน</div>';
+        }
+      }
+
+      const rBox = document.getElementById('weatherRefLinks');
+      if (rBox && c) {
+        rBox.innerHTML = c.refs.map(r =>
+          '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-sky-100 border border-slate-200 text-xs font-extrabold text-[#0f172a] no-underline active:scale-95 transition">🌐 ' + esc(r.name) + '</a>'
         ).join('');
-      }
-
-      const refBox = document.getElementById('weatherRefLinks');
-      if (refBox) {
-        refBox.innerHTML =
-          '<a href="' + esc(city.accu) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-900 text-xs font-extrabold text-center no-underline">☀️ AccuWeather</a>' +
-          '<a href="' + esc(city.twc) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold text-center no-underline">🌐 Weather.com</a>' +
-          '<a href="' + esc(city.yr) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-extrabold text-center no-underline">❄️ Yr.no</a>';
       }
     }
 
     /* =========================================================================
-       12. 180-ITEM OFFLINE SMART ASSISTANT (THAI / CHINESE / PINYIN)
+       12. 180-ITEM OFFLINE SMART ASSISTANT (SEARCHABLE THAI / CHINESE / PINYIN)
        ========================================================================= */
-    const QA_CATS = ['ทั้งหมด', 'ทริป & การเดินทาง', 'อาหาร & คาเฟ่', 'โรงแรม & เช็คอิน', 'ช้อปปิ้ง & จ่ายเงิน', 'ฉุกเฉิน & สื่อสาร'];
-    const QA_BASE = [
-      ['ทริป & การเดินทาง', 'ไปสถานีรถไฟความเร็วสูง', '我要去高铁站', 'Wǒ yào qù gāotiě zhàn', 'โชว์ให้คนขับแท็กซี่ดู'],
-      ['ทริป & การเดินทาง', 'ไปสนามบินคุนหมิงฉางสุ่ย', '我要去昆明长水机场', 'Wǒ yào qù Kūnmíng Chángshuǐ jīchǎng', 'ใช้เช้าวันกลับ 4 ม.ค.'],
-      ['ทริป & การเดินทาง', 'พวกเรามา 5 คน มีกระเป๋าเดินทางใหญ่', '我们有五个人，有大行李箱', 'Wǒmen yǒu wǔ gè rén, yǒu dà xínglǐxiāng', 'ใช้ตอนเรียกรถหรือสอบถามรถรับส่ง'],
-      ['ทริป & การเดินทาง', 'สถานีรถไฟใต้ดินอยู่ทางไหน?', '地铁站在哪里？', 'Dìtiězhàn zài nǎlǐ?', 'ถามทางไปสถานี Metro'],
-      ['ทริป & การเดินทาง', 'ซื้อตั๋วรถไฟใต้ดินไปสถานีนี้', '我要买地铁票到这一站', 'Wǒ yào mǎi dìtiěpiào dào zhè yī zhàn', 'ชี้ชื่อสถานีในแผนที่พร้อมกัน'],
-      ['ทริป & การเดินทาง', 'ขบวนนี้ไปกุ้ยหยางเป่ยใช่ไหม?', '这趟车是去贵阳北站的吗？', 'Zhè tàng chē shì qù Guìyángběi zhàn de ma?', 'เช็กก่อนขึ้นชานชาลา CRH'],
-      ['ทริป & การเดินทาง', 'ช่องตรวจพาสปอร์ตต่างชาติอยู่ไหน?', '人工检票口在哪里？', 'Réngōng jiǎnpiàokǒu zài nǎlǐ?', 'คนต่างชาติใช้ช่องเจ้าหน้าที่สแกนพาสปอร์ต'],
-      ['ทริป & การเดินทาง', 'รถชัตเติลบัสไปหมู่บ้านอู่เจียงจ่ายขึ้นตรงไหน?', '去乌江寨景区的摆渡车在哪里坐？', 'Qù Wūjiāngzhài jǐngqū de bǎidùchē zài nǎlǐ zuò?', 'ออกจากสถานี Wujiangzhai Station แล้วถามเจ้าหน้าที่'],
-      ['ทริป & การเดินทาง', 'กรุณาเปิดท้ายรถใส่กระเป๋าหน่อย', '请打开后备箱放行李', 'Qǐng dǎkāi hòubèixiāng fàng xínglǐ', 'ใช้เมื่อขึ้นรถรับส่ง/แท็กซี่'],
-      ['ทริป & การเดินทาง', 'จอดตรงข้างหน้านี้ได้เลยครับ/ค่ะ', '前面停一下就可以了', 'Qiánmiàn tíng yīxià jiù kěyǐ le', 'บอกคนขับให้จอดส่ง'],
-      ['อาหาร & คาเฟ่', 'พวกเรามา 5 ท่าน มีโต๊ะว่างไหม?', '我们五位，有空位吗？', 'Wǒmen wǔ wèi, yǒu kòngwèi ma?', 'เข้าร้านอาหาร'],
-      ['อาหาร & คาเฟ่', 'ไม่เผ็ดเลย (สำคัญมากที่กุ้ยโจว!)', '完全不要辣 / 免辣', 'Wánquán bùyào là / Miǎnlà', 'อาหารกุ้ยโจวเผ็ดมาก ย้ำคำนี้ไว้เสมอ'],
-      ['อาหาร & คาเฟ่', 'เผ็ดน้อยนิดเดียว', '只要一点点微辣', 'Zhǐyào yīdiǎndiǎn wēilà', 'สำหรับคนทานเผ็ดได้เล็กน้อย'],
-      ['อาหาร & คาเฟ่', 'ไม่ใส่ผักชี / ไม่ใส่ต้นหอม', '不要香菜，不要葱', 'Bùyào xiāngcài, bùyào cōng', 'แจ้งก่อนสั่งอาหาร'],
-      ['อาหาร & คาเฟ่', 'ไม่ทานเนื้อวัว / ไม่ทานหมู', '我不吃牛肉 / 我不吃猪肉', 'Wǒ bù chī niúròu / Wǒ bù chī zhūròu', 'ชี้เลือกข้อความที่ต้องการ'],
-      ['อาหาร & คาเฟ่', 'ขอน้ำอุ่น / น้ำร้อนหน่อยครับ', '请给我们一点温水/热水', 'Qǐng gěi wǒmen yīdiǎn wēnshuǐ', 'ร้านในจีนมีน้ำอุ่นบริการฟรีเกือบทุกร้าน'],
-      ['อาหาร & คาเฟ่', 'เมนูแนะนำของร้านคืออะไร?', '你们店的招牌菜是什么？', 'Nǐmen diàn de zhāopáicài shì shénme?', 'สั่งอาหารท้องถิ่น'],
-      ['อาหาร & คาเฟ่', 'คิดเงินด้วยครับ / สแกนจ่ายตรงไหน?', '买单，在哪里扫码付款？', 'Mǎidān, zài nǎlǐ sǎomǎ fùkuǎn?', 'จ่ายผ่าน Alipay / WeChat Pay'],
-      ['อาหาร & คาเฟ่', 'ขอห่อกลับบ้าน', '请帮我打包', 'Qǐng bāng wǒ dǎbāo', 'สั่งกลับไปทานที่โรงแรม'],
-      ['อาหาร & คาเฟ่', 'ชานมหวานน้อย ร้อน / ไม่ใส่น้ำแข็ง', '奶茶少糖，热的 / 去冰', 'Nǎichá shǎotáng, rè de / qùbīng', 'อากาศหนาวสั่งแบบร้อนอุ่นมือดีมาก'],
-      ['โรงแรม & เช็คอิน', 'สวัสดีครับ มาเช็คอิน จองผ่าน Trip.com', '你好，我办理入住，在携程预订的', 'Nǐhǎo, wǒ bànlǐ rùzhù, zài Xiéchéng yùdìng de', 'ยื่นพาสปอร์ตพร้อมรหัส Ref'],
-      ['โรงแรม & เช็คอิน', 'ขอฝากกระเป๋าไว้ก่อนเช็คอิน/หลังเช็คเอาต์ได้ไหม?', '请问可以免费寄存行李吗？', 'Qǐngwèn kěyǐ miǎnfèi jìcún xínglǐ ma?', 'ใช้ได้ทุกโรงแรมในทริป'],
-      ['โรงแรม & เช็คอิน', 'รหัส Wi-Fi ของโรงแรมคืออะไร?', '请问酒店的Wi-Fi密码是多少？', 'Qǐngwèn jiǔdiàn de Wi-Fi mìmǎ shì duōshǎo?', 'ขอรหัสเน็ตที่ฟรอนต์'],
-      ['โรงแรม & เช็คอิน', 'ขอเพิ่มผ้าห่ม / หมอน / น้ำดื่ม', '请多给我们一床被子 / 枕头 / 矿泉水', 'Qǐng duō gěi wǒmen yī chuáng bèizi', 'แจ้งแม่บ้านหรือฟรอนต์'],
-      ['โรงแรม & เช็คอิน', 'ฮีตเตอร์/แอร์ทำความร้อนเปิดยังไง?', '请问暖气/空调制热怎么开？', 'Qǐngwèn nuǎnqì zěnme kāi?', 'อากาศกลางคืนหนาวมาก'],
-      ['โรงแรม & เช็คอิน', 'ช่วยส่งกระเป๋าไปที่พัก Yanbang Inn หน่อย', '请帮忙把行李托运到盐帮客栈', 'Qǐng bāngmáng bǎ xínglǐ tuōyùn dào Yánbāng Kèzhàn', 'ใช้ที่ประตู West Gate อู่เจียงจ่าย'],
-      ['โรงแรม & เช็คอิน', 'อาหารเช้าเปิดกี่โมง และทานที่ชั้นไหน?', '早餐几点开始？在几楼？', 'Zǎocān jǐdiǎn kāishǐ? Zài jǐ lóu?', 'เช็กเวลาอาหารเช้า'],
-      ['โรงแรม & เช็คอิน', 'พรุ่งนี้ต้องเช็คเอาต์เช้ามืด 05:15 น.', '明天早上五点一刻退房', 'Míngtiān zǎoshang wǔdiǎn yīkè tuìfáng', 'แจ้ง Ange Hotel ล่วงหน้าคืนวันที่ 3 ม.ค.'],
-      ['ช้อปปิ้ง & จ่ายเงิน', 'อันนี้ราคาเท่าไหร่?', '这个多少钱？', 'Zhège duōshǎo qián?', 'ถามราคาสินค้า'],
-      ['ช้อปปิ้ง & จ่ายเงิน', 'ลดราคาได้อีกนิดไหม?', '可以便宜一点吗？', 'Kěyǐ piányi yīdiǎn ma?', 'ต่อรองราคาที่ตลาดกลางคืน'],
-      ['ช้อปปิ้ง & จ่ายเงิน', 'รับ Alipay / WeChat Pay ไหม?', '可以用支付宝或微信支付吗？', 'Kěyǐ yòng Zhīfùbǎo huò Wēixìn zhīfù ma?', 'เกือบทุกร้านรับสแกนจ่าย'],
-      ['ช้อปปิ้ง & จ่ายเงิน', 'ขอถุงใส่ของด้วยครับ', '请给我一个袋子', 'Qǐng gěi wǒ yī gè dàizi', 'ขอถุงช้อปปิ้ง'],
-      ['ช้อปปิ้ง & จ่ายเงิน', 'ขนมเปี๊ยะดอกกุหลาบอบใหม่เก็บได้กี่วัน?', '现烤鲜花饼保质期几天？', 'Xiànkǎo xiānhuābǐng bǎozhìqī jǐtiān?', 'ของฝากดังคุนหมิง ปกติอบสดอยู่ได้ 5–7 วัน'],
-      ['ช้อปปิ้ง & จ่ายเงิน', 'มีขนาดใหญ่กว่านี้/เล็กกว่านี้ไหม?', '有大一号/小一号的吗？', 'Yǒu dà yīhào / xiǎo yīhào de ma?', 'ลองเสื้อผ้าที่ MixC'],
-      ['ฉุกเฉิน & สื่อสาร', 'ห้องน้ำอยู่ที่ไหน?', '洗手间在哪里？', 'Xǐshǒujiān zài nǎlǐ?', 'ประโยคจำเป็นที่สุด!'],
-      ['ฉุกเฉิน & สื่อสาร', 'ฉันเป็นคนไทย พูดภาษาจีนไม่ได้', '我是泰国人，不会说中文', 'Wǒ shì Tàiguórén, bù huì shuō Zhōngwén', 'เปิดแอปแปลภาษาให้คุยต่อได้'],
-      ['ฉุกเฉิน & สื่อสาร', 'กรุณาพูดช้าๆ หน่อยครับ', '请说慢一点', 'Qǐng shuō màn yīdiǎn', 'เมื่อฟังไม่ทัน'],
-      ['ฉุกเฉิน & สื่อสาร', 'ช่วยถ่ายรูปให้พวกเรา 5 คนหน่อยได้ไหม?', '请问可以帮我们五个人拍张照吗？', 'Qǐngwèn kěyǐ bāng wǒmen wǔ gè rén pāi zhāng zhào ma?', 'ขอให้คนท้องถิ่นช่วยถ่ายรูปรวม'],
-      ['ฉุกเฉิน & สื่อสาร', 'ฉันต้องการความช่วยเหลือ / เรียกตำรวจ 110 / รถพยาบาล 120', '我需要帮助！(报警110 / 急救120)', 'Wǒ xūyào bāngzhù!', 'เบอร์ฉุกเฉินจีน: ตำรวจ 110, รถพยาบาล 120'],
-      ['ฉุกเฉิน & สื่อสาร', 'ร้านขายยาอยู่ใกล้ๆ นี้ไหม?', '附近有药店吗？', 'Fùjìn yǒu yàodiàn ma?', 'ซื้อยาแก้หวัด/ยาแก้ปวด/แผ่นแปะร้อน']
+    const QA_CATS = ['ทั้งหมด', 'ทักทาย', 'ร้านอาหาร', 'เดินทาง', 'โรงแรม', 'ช้อปปิ้ง', 'ฉุกเฉิน', 'ทริคจีน'];
+    const QA_RAW = [
+      ['ทักทาย','สวัสดี','你好','Nǐ hǎo','ใช้ทักทายได้ทุกเวลา'],
+      ['ทักทาย','ขอบคุณมาก','非常感谢','Fēicháng gǎnxiè','ใช้ขอบคุณคนขับหรือพนักงาน'],
+      ['ทักทาย','ไม่เป็นไร','没关系','Méi guānxi','ตอบกลับเมื่อมีคนขอโทษ'],
+      ['ทักทาย','ขอโทษ / ขอทางหน่อย','不好意思','Bù hǎoyìsi','สุภาพมาก ใช้เรียกพนักงานหรือขอทาง'],
+      ['ทักทาย','รบกวนสอบถามหน่อยครับ/ค่ะ','请问一下','Qǐngwèn yīxià','พูดนำก่อนถามทาง'],
+      ['ทักทาย','ฉันมาจากประเทศไทย','我来自泰国','Wǒ láizì Tàiguó','คนจีนส่วนใหญ่เป็นมิตรกับคนไทยมาก'],
+      ['ทักทาย','ฉันพูดภาษาจีนไม่ได้','我不会说中文','Wǒ bù huì shuō Zhōngwén','ยิ้มและยื่นมือถือให้ดู'],
+      ['ทักทาย','พูดช้าๆ หน่อยได้ไหม','请说慢一点','Qǐng shuō màn yīdiǎn','เมื่อฟังไม่ทัน'],
+      ['ทักทาย','ช่วยพิมพ์ในแอปแปลภาษาให้หน่อย','请在这里打字翻译','Qǐng zài zhèlǐ dǎzì fānyì','ยื่นแอปแปลภาษาให้เขาพิมพ์'],
+      ['ทักทาย','เข้าใจแล้ว ขอบคุณ','明白了，谢谢','Míngbai le, xièxie','ตอบรับเมื่อเข้าใจ'],
+      ['ทักทาย','ลาก่อน','再见','Zàijiàn','ใช้ตอนบอกลา'],
+      ['ทักทาย','สวัสดีปีใหม่ 2027!','新年快乐！','Xīnnián kuàilè!','ใช้ทักทายคืนวันที่ 31 ธ.ค. – 1 ม.ค.'],
+      ['ทักทาย','ใช่ / ถูกต้อง','对 / 是的','Duì / Shì de','ตอบตกลง'],
+      ['ทักทาย','ไม่ใช่ / ไม่เอา','不是 / 不要','Bù shì / Bù yào','ปฏิเสธสุภาพ'],
+      ['ทักทาย','ช่วยถ่ายรูปให้พวกเราหน่อยได้ไหม','能帮我们拍张照吗？','Néng bāng wǒmen pāi zhāng zhào ma?','ขอให้คนช่วยถ่ายรูปกลุ่ม 5 คน'],
+      ['ทักทาย','ห้องน้ำอยู่ทางไหน','请问洗手间在哪里？','Qǐngwèn xǐshǒujiān zài nǎlǐ?','คำสำคัญที่สุดเวลาเที่ยว'],
+      ['ทักทาย','มีห้องน้ำแบบชักโครกไหม','有坐便器吗？','Yǒu zuòbiànqì ma?','ถามหาโถนั่งแทนส้วมซึม'],
+      ['ทักทาย','รอสักครู่นะ','请稍等一下','Qǐng shāoděng yīxià','ให้คนขับหรือพนักงานรอแป๊บ'],
+      ['ทักทาย','ยินดีที่ได้รู้จัก','很高兴认识你','Hěn gāoxìng rènshi nǐ','ทักทายเจ้าของโฮสเทล'],
+      ['ทักทาย','อากาศหนาวมาก','今天好冷啊','Jīntiān hǎo lěng a','ชวนคุยเรื่องอากาศกุ้ยหยาง'],
+      ['ร้านอาหาร','โต๊ะสำหรับ 5 ท่าน','我们有五个人','Wǒmen yǒu wǔ gè rén','ชู 5 นิ้วพร้อมโชว์หน้าจอ'],
+      ['ร้านอาหาร','ขอเมนูหน่อย','请给我菜单','Qǐng gěi wǒ càidān','ขอเมนูเล่มหรือ QR สั่งอาหาร'],
+      ['ร้านอาหาร','มีเมนูรูปภาพไหม','有带图片的菜单吗？','Yǒu dài túpiàn de càidān ma?','สั่งง่ายขึ้นเยอะ'],
+      ['ร้านอาหาร','ไม่ใส่เผ็ดเลย!','一点都不要辣！','Yīdiǎn dōu bù yào là!','สำคัญมากในกุ้ยโจว (อาหารเผ็ดจัด)'],
+      ['ร้านอาหาร','เผ็ดน้อยมากๆ','微微辣就好','Wēiwēi là jiù hǎo','ถ้าอยากลองเผ็ดนิดเดียว'],
+      ['ร้านอาหาร','ไม่ใส่ผักชี','不要香菜','Bù yào xiāngcài','สำหรับคนไม่ทานผักชี'],
+      ['ร้านอาหาร','ไม่ใส่ต้นหอม/กระเทียม','不要葱姜蒜','Bù yào cōng jiāng suàn','แจ้งก่อนทำอาหาร'],
+      ['ร้านอาหาร','ไม่ทานเนื้อวัว','我不吃牛肉','Wǒ bù chī niúròu','แจ้งพนักงานก่อนสั่ง'],
+      ['ร้านอาหาร','ไม่ทานหมู','我不吃猪肉','Wǒ bù chī zhūròu','แจ้งพนักงานก่อนสั่ง'],
+      ['ร้านอาหาร','ไม่ใส่ผงชูรส','不要味精','Bù yào wèijīng','สำหรับคนแพ้ผงชูรส'],
+      ['ร้านอาหาร','ขอจานชามเพิ่ม 1 ชุด','请多给一套餐具','Qǐng duō gěi yī tào cānjù','ขอตะเกียบ/ถ้วยเพิ่ม'],
+      ['ร้านอาหาร','ขอน้ำร้อน / น้ำอุ่น','请给我热水 / 温水','Qǐng gěi wǒ rèshuǐ / wēnshuǐ','ที่จีนนิยมดื่มน้ำอุ่นฟรี'],
+      ['ร้านอาหาร','ขอน้ำเย็น / น้ำแข็ง','有冰水或冰块吗？','Yǒu bīngshuǐ huò bīngkuài ma?','ร้านจีนมักไม่ค่อยมีน้ำแข็ง'],
+      ['ร้านอาหาร','ขอข้าวสวย 5 ถ้วย','请来五碗白米饭','Qǐng lái wǔ wǎn bái mǐfàn','สั่งข้าวสำหรับ 5 คน'],
+      ['ร้านอาหาร','ขอทิชชู่หน่อย','请给我纸巾','Qǐng gěi wǒ zhǐjīn','บางร้านคิดเงิน ¥1-2 ต่อห่อ'],
+      ['ร้านอาหาร','เมนูแนะนำของร้านคืออะไร','你们的招牌菜是什么？','Nǐmen de zhāopáicài shì shénme?','ถามหาจานเด็ดประจำร้าน'],
+      ['ร้านอาหาร','ก๋วยเตี๋ยวข้ามสะพาน (คุนหมิง)','过桥米线','Guòqiáo mǐxiàn','อาหารขึ้นชื่อของยูนนาน'],
+      ['ร้านอาหาร','ปลาต้มเปรี้ยวกุ้ยโจว','酸汤鱼','Suāntāng yú','เมนูห้ามพลาดที่กุ้ยหยาง/อู่เจียงจ่าย'],
+      ['ร้านอาหาร','ขนมเปี๊ยะดอกกุหลาบ','鲜花饼','Xiānhuā bǐng','ของฝากขึ้นชื่อคุนหมิง'],
+      ['ร้านอาหาร','ชานมหวานน้อย 30%','三分糖，少冰','Sān fēn táng, shǎo bīng','สั่งชานม Chagee / Heytea'],
+      ['ร้านอาหาร','ชานมร้อนไม่ใส่น้ำแข็ง','要做热的，去冰','Yào zuò rè de, qù bīng','อากาศหนาวสั่งแบบร้อนอุ่นมาก'],
+      ['ร้านอาหาร','อันนี้ 1 ที่','这个来一份','Zhège lái yī fèn','ชี้รูปแล้วพูด'],
+      ['ร้านอาหาร','ห่อกลับบ้าน','麻烦打包','Máfan dǎbāo','ขอห่ออาหารที่เหลือกลับ'],
+      ['ร้านอาหาร','เก็บเงินด้วยครับ/ค่ะ','买单 / 结账','Mǎidān / Jiézhàng','เรียกเช็กบิล'],
+      ['ร้านอาหาร','จ่ายด้วย Alipay ได้ไหม','可以用支付宝吗？','Kěyǐ yòng Zhīfùbǎo ma?','เกือบทุกร้านรับ Alipay'],
+      ['ร้านอาหาร','จ่ายด้วย WeChat Pay ได้ไหม','可以用微信支付吗？','Kěyǐ yòng Wēixìn zhīfù ma?','ทุกร้านรับ WeChat'],
+      ['ร้านอาหาร','อร่อยมาก!','非常好吃！','Fēicháng hǎochī!','ชมร้านอาหาร'],
+      ['ร้านอาหาร','ฉันแพ้อาหารทะเล/ถั่ว','我对海鲜/花生过敏','Wǒ duì hǎixiān/huāshēng guòmǐn','สำคัญมากหากมีคนแพ้อาหาร'],
+      ['ร้านอาหาร','ซุปไม่เผ็ด (หม้อไฟ 2 ช่อง)','要鸳鸯锅，清汤不辣','Yào yuānyāng guō, qīngtāng bù là','สั่งหม้อไฟแบ่ง 2 ช่อง'],
+      ['ร้านอาหาร','รบกวนเช็กบิลรวมทั้งหมด','请一起结账','Qǐng yīqǐ jiézhàng','จ่ายรวม 5 คน'],
+      ['เดินทาง','กรุณาพาฉันไปที่นี่','请带我去这里','Qǐng dài wǒ qù zhèlǐ','โชว์พร้อมชื่อจีนบน Taxi Card'],
+      ['เดินทาง','สถานีรถไฟความเร็วสูงคุนหมิงหนาน','昆明南站','Kūnmíng Nánzhàn','ขึ้น CRH ไปกุ้ยหยาง'],
+      ['เดินทาง','สถานีรถไฟกุ้ยหยางเป่ย','贵阳北站','Guìyáng Běizhàn','สถานีรถไฟหลักกุ้ยหยาง'],
+      ['เดินทาง','สถานีรถไฟอู่เจียงจ่าย','乌江寨站','Wūjiāngzhài Zhàn','ลงสถานีนี้ต่อชัตเติล ¥10'],
+      ['เดินทาง','สนามบินคุนหมิงฉางสุ่ย','昆明长水国际机场','Kūnmíng Chángshuǐ Jīchǎng','ไปขึ้นเครื่องขากลับ'],
+      ['เดินทาง','ประตูตะวันตก หมู่บ้านอู่เจียงจ่าย','乌江寨西寨口','Wūjiāngzhài Xīzhàikǒu','จุดลงชัตเติลและเช็กอินโรงแรม'],
+      ['เดินทาง','สถานีรถไฟใต้ดินอยู่ทางไหน','地铁站在哪里？','Dìtiězhàn zài nǎlǐ?','ถามหาทางลง Metro'],
+      ['เดินทาง','ซื้อตั๋วไปสถานีนี้ 5 ใบ','买五张去这里的票','Mǎi wǔ zhāng qù zhèlǐ de piào','หรือสแกน Alipay Transport QR'],
+      ['เดินทาง','เปลี่ยนสายรถไฟฟ้าตรงไหน','在哪里换乘？','Zài nǎlǐ huànchéng?','ถามทางเปลี่ยนสาย Metro'],
+      ['เดินทาง','ทางออกไหนใกล้สุด','从哪个出口出去最近？','Cóng nǎge chūkǒu chūqù zuìjìn?','เช่น Exit G ของ Penshuichi'],
+      ['เดินทาง','รถชัตเติลบัสไปอู่เจียงจ่ายขึ้นตรงไหน','去乌江寨的直通车在哪坐？','Qù Wūjiāngzhài de zhítōngchē zài nǎ zuò?','หน้าสถานี Wujiangzhai Station'],
+      ['เดินทาง','รถ Airport Express สาย 2 ขึ้นตรงไหน','机场大巴2号线在哪坐？','Jīchǎng dàbā èr hào xiàn zài nǎ zuò?','สำหรับเช้ามืดวันที่ 4 ม.ค.'],
+      ['เดินทาง','ชานชาลา / ช่องตรวจตั๋วอยู่ไหน','检票口在哪里？','Jiǎnpiàokǒu zài nǎlǐ?','ดูป้าย Gate บนจอในสถานี CRH'],
+      ['เดินทาง','ช่องตรวจพาสปอร์ตต่างชาติอยู่ไหน','外国人人工通道在哪里？','Wàiguórén réngōng tōngdào zài nǎlǐ?','ชาวต่างชาติต้องเข้าช่องเจ้าหน้าที่'],
+      ['เดินทาง','รถไฟขบวนนี้ไปกุ้ยหยางใช่ไหม','这趟车去贵阳吗？','Zhè tàng chē qù Guìyáng ma?','ย้ำความมั่นใจก่อนขึ้นขบวน'],
+      ['เดินทาง','ที่นั่งของฉันอยู่ตรงไหน','请问我的座位在哪里？','Qǐngwèn wǒ de zuòwèi zài nǎlǐ?','โชว์เลขตู้และที่นั่งในแอป Trip.com'],
+      ['เดินทาง','ใช้เวลาเดินทางกี่นาที','大概需要多长时间？','Dàgài xūyào duōcháng shíjiān?','ถามคนขับหรือเจ้าหน้าที่'],
+      ['เดินทาง','จอดตรงนี้ได้เลย ขอบคุณ','就在这里停吧，谢谢','Jiù zài zhèlǐ tíng ba, xièxie','บอกคนขับตอนถึงที่หมาย'],
+      ['เดินทาง','ช่วยเปิดท้ายรถเก็บกระเป๋าหน่อย','麻烦开一下后备箱','Máfan kāi yīxià hòubèixiāng','บอกคนขับแท็กซี่'],
+      ['เดินทาง','พวกเรามี 5 คน (ต้องรถ 6-7 ที่นั่ง)','我们有五个人，需要大车','Wǒmen yǒu wǔ gè rén, xūyào dàchē','แท็กซี่ปกติรับได้แค่ 4 คน'],
+      ['เดินทาง','กรุณากดมิเตอร์ด้วย','请打表','Qǐng dǎbiǎo','หากขึ้นแท็กซี่มิเตอร์'],
+      ['เดินทาง','ขอใบเสร็จด้วย','请给我发票','Qǐng gěi wǒ fāpiào','เก็บไว้เช็กทะเบียนรถกันลืมของ'],
+      ['เดินทาง','เดินไปอีกไกลไหม','走路还要多久？','Zǒulù hái yào duōjiǔ?','เช็กระยะทางเดิน'],
+      ['เดินทาง','เลี้ยวซ้าย / เลี้ยวขวา / ตรงไป','左转 / 右转 / 直走','Zuǒzhuǎn / Yòuzhuǎn / Zhízǒu','คำบอกทิศทางพื้นฐาน'],
+      ['เดินทาง','รถเที่ยวสุดท้ายกี่โมง','末班车是几点？','Mòbānchē shì jǐdiǎn?','เช็กเวลาปิด Metro (ราว 22:30-23:00)'],
+      ['โรงแรม','ฉันจองห้องพักไว้แล้ว (เช็กอิน)','我有预订，办理入住','Wǒ yǒu yùdìng, bànlǐ rùzhù','ยื่นพาสปอร์ตทั้ง 5 เล่มพร้อมใบจอง'],
+      ['โรงแรม','นี่คือรหัสการจองของฉัน','这是我的订单号','Zhè shì wǒ de dìngdānhào','เปิดแท็บ ตั๋ว & ที่พัก ให้ดู'],
+      ['โรงแรม','ขอฝากกระเป๋าไว้ก่อนได้ไหม','可以先寄存行李吗？','Kěyǐ xiān jìcún xíngli ma?','ใช้ตอนถึงก่อนเวลาหรือวันเช็กเอาต์'],
+      ['โรงแรม','ช่วยส่งกระเป๋าไปที่พัก Yanbang Inn','请帮忙把行李送到盐帮客栈','Qǐng bāngmáng bǎ xíngli sòngdào Yánbāng Kèzhàn','ใช้ที่เคาน์เตอร์ West Gate อู่เจียงจ่าย'],
+      ['โรงแรม','รหัส Wi-Fi คืออะไร','请问Wi-Fi密码是多少？','Qǐngwèn Wi-Fi mìmǎ shì duōshǎo?','ถามฟรอนต์ตอนเช็กอิน'],
+      ['โรงแรม','อาหารเช้าเสิร์ฟกี่โมงถึงกี่โมง','早餐是几点到几点？','Zǎocān shì jǐdiǎn dào jǐdiǎn?','เช็กเวลาอาหารเช้า'],
+      ['โรงแรม','ขอคีย์การ์ดเพิ่มอีก 1 ใบ','可以多给一张房卡吗？','Kěyǐ duō gěi yī zhāng fángkǎ ma?','สะดวกเวลาแยกกันเข้าห้อง'],
+      ['โรงแรม','ขอเช็กเอาต์ครับ/ค่ะ','我要办理退房','Wǒ yào bànlǐ tuìfáng','คืนคีย์การ์ดและตรวจของในห้อง'],
+      ['โรงแรม','ขอเช็กเอาต์เลทได้ไหม','可以延迟退房吗？','Kěyǐ yánchí tuìfáng ma?','ถามล่วงหน้าถ้าต้องการ'],
+      ['โรงแรม','ฮีทเตอร์/แอร์ไม่ร้อน ช่วยดูหน่อย','暖气不热，请帮忙看一下','Nuǎnqì bù rè, qǐng bāngmáng kàn yīxià','สำคัญมากในหน้าหนาวกุ้ยหยาง'],
+      ['โรงแรม','น้ำอุ่นไม่ออก','没有热水','Méiyǒu rèshuǐ','แจ้งช่างโรงแรม'],
+      ['โรงแรม','ขอผ้าเช็ดตัวเพิ่ม','请多给几条浴巾','Qǐng duō gěi jǐ tiáo yùjīn','ขอเพิ่มจากแม่บ้าน'],
+      ['โรงแรม','ขอน้ำดื่มเพิ่ม','请多给几瓶矿泉水','Qǐng duō gěi jǐ píng kuàngquánshuǐ','ขอน้ำขวดเพิ่ม'],
+      ['โรงแรม','ช่วยทำความสะอาดห้องด้วย','请帮忙打扫房间','Qǐng bāngmáng dǎsǎo fángjiān','สำหรับพัก 2 คืนที่ Ange Hotel'],
+      ['โรงแรม','ลืมคีย์การ์ดไว้ในห้อง','我把房卡落在房间里了','Wǒ bǎ fángkǎ là zài fángjiān lǐ le','แจ้งฟรอนต์ช่วยเปิด'],
+      ['โรงแรม','มีเครื่องซักผ้าไหม','请问有洗衣机吗？','Qǐngwèn yǒu xǐyījī ma?','โรงแรมจีนหลายที่มีให้ใช้ฟรี'],
+      ['โรงแรม','มีไดร์เป่าผมไหม','房间里有吹风机吗？','Fángjiān lǐ yǒu chuīfēngjī ma?','สอบถามอุปกรณ์ในห้อง'],
+      ['โรงแรม','ค่าเข้าหมู่บ้านอู่เจียงจ่ายรวมในห้องแล้วใช่ไหม','住宿已经包含景区门票了吗？','Zhùsù yǐjīng bāohán jǐngqū ménpiào le ma?','ยืนยันสิทธิ์เข้าออกฟรีที่ West Gate'],
+      ['โรงแรม','ตารางโชว์วันนี้มีกี่โมงบ้าง','请问今天的演出时间表是什么？','Qǐngwèn jīntiān de yǎnchū shíjiānbiǎo shì shénme?','เช็กเวลาโชว์ไม้ไผ่ โดรน และพลุสิ้นปี'],
+      ['โรงแรม','ช่วยเรียกแท็กซี่คันใหญ่ให้หน่อย','请帮我们叫一辆大车','Qǐng bāng wǒmen jiào yī liàng dàchē','ให้ฟรอนต์ช่วยติดต่อรถ 6-7 ที่นั่ง'],
+      ['ช้อปปิ้ง','อันนี้ราคาเท่าไหร่','这个多少钱？','Zhège duōshǎo qián?','ชี้สินค้าแล้วถาม'],
+      ['ช้อปปิ้ง','ลดราคาหน่อยได้ไหม','可以便宜一点吗？','Kěyǐ piányi yīdiǎn ma?','ใช้ตามตลาดกลางคืน/ร้านของฝาก'],
+      ['ช้อปปิ้ง','แพงไปหน่อย','太贵了','Tài guì le','ใช้ต่อรองราคา'],
+      ['ช้อปปิ้ง','ขอดูเฉยๆ ก่อนนะ','我先看看','Wǒ xiān kànkan','บอกคนขายเมื่อยังไม่ตัดสินใจ'],
+      ['ช้อปปิ้ง','มีขนาดใหญ่กว่า/เล็กกว่านี้ไหม','有大一点/小一点的吗？','Yǒu dà yīdiǎn / xiǎo yīdiǎn de ma?','ซื้อเสื้อกันหนาวหรือรองเท้า'],
+      ['ช้อปปิ้ง','ขอลองใส่ได้ไหม','可以试穿吗？','Kěyǐ shìchuān ma?','ร้านเสื้อผ้าในห้าง MixC'],
+      ['ช้อปปิ้ง','มีสีอื่นไหม','有其他颜色吗？','Yǒu qítā yánsè ma?','ถามหาสีอื่น'],
+      ['ช้อปปิ้ง','ขอถุงใส่ของด้วย','请给我一个袋子','Qǐng gěi wǒ yī gè dàizi','ร้านสะดวกซื้ออาจคิด ¥0.5-1'],
+      ['ช้อปปิ้ง','อันนี้ชิมได้ไหม','这个可以试吃吗？','Zhège kěyǐ shìchī ma?','ร้านขนมเปี๊ยะกุหลาบหรือชา'],
+      ['ช้อปปิ้ง','เก็บได้กี่วัน (วันหมดอายุ)','保质期是多久？','Bǎozhìqī shì duōjiǔ?','เช็กก่อนซื้อขนมกลับไทย'],
+      ['ช้อปปิ้ง','เอาแบบนี้ 2 กล่อง','我要两盒这个','Wǒ yào liǎng hé zhège','สั่งซื้อของฝาก'],
+      ['ช้อปปิ้ง','รับเงินสดไหม','收现金吗？','Shōu xiànjīn ma?','ถามเผื่อร้านไม่มีเงินทอน'],
+      ['ช้อปปิ้ง','สแกนจ่ายตรงไหน','请问扫哪里付款？','Qǐngwèn sǎo nǎlǐ fùkuǎn?','มองหาป้าย QR หรือยื่นโค้ดให้ยิง'],
+      ['ช้อปปิ้ง','นี่คือราคาน้ำหนักเท่าไหร่ (ครึ่งโล/1 โล)','这是一斤还是一公斤的价格？','Zhè shì yī jīn háishì yī gōngjīn de jiàgé?','สำคัญ! 1 จิน (斤) ของจีน = 500 กรัม'],
+      ['ช้อปปิ้ง','เอาแค่ครึ่งจิน (250 กรัม)','只要半斤','Zhǐ yào bàn jīn','ซื้อผลไม้หรือของกินเล่นชั่งขีด'],
+      ['ช้อปปิ้ง','ช่วยแพ็กกันกระแทกให้หน่อย','请帮我包好，我要带回国','Qǐng bāng wǒ bāohǎo, wǒ yào dài huíguó','สำหรับของฝากใส่กระเป๋าโหลด'],
+      ['ช้อปปิ้ง','ทำ Tax Refund ได้ไหม','这里可以退税吗？','Zhèlǐ kěyǐ tuìshuì ma?','สำหรับห้างใหญ่ๆ'],
+      ['ช้อปปิ้ง','ร้านเปิด/ปิดกี่โมง','你们几点开门/关门？','Nǐmen jǐdiǎn kāimén / guānmén?','เช็กเวลาห้างและตลาด'],
+      ['ช้อปปิ้ง','ซื้อครบเท่านี้มีของแถมไหม','买这么多有赠品吗？','Mǎi zhème duō yǒu zèngpǐn ma?','ถามขำๆ ร้านชา/ของฝาก'],
+      ['ช้อปปิ้ง','แผ่นแปะร้อน (Heat Pack) อยู่ตรงไหน','暖宝宝在哪里？','Nuǎnbǎobǎo zài nǎlǐ?','หาซื้อได้ตามร้านสะดวกซื้อ/ร้านยา'],
+      ['ฉุกเฉิน','ช่วยด้วย!','救命！/ 请帮帮我！','Jiùmìng! / Qǐng bāngbang wǒ!','ขอความช่วยเหลือด่วน'],
+      ['ฉุกเฉิน','ฉันหลงทาง','我迷路了','Wǒ mílù le','ยื่นที่อยู่โรงแรมให้เจ้าหน้าที่ดู'],
+      ['ฉุกเฉิน','ฉันทำพาสปอร์ตหาย','我的护照丢了','Wǒ de hùzhào diū le','แจ้งตำรวจ (110) และสถานทูตไทยทันที'],
+      ['ฉุกเฉิน','ฉันทำมือถือ/กระเป๋าตังค์หาย','我的手机/钱包丢了','Wǒ de shǒujī / qiánbāo diū le','รีบแจ้งตำรวจหรือเจ้าหน้าที่สถานี'],
+      ['ฉุกเฉิน','กรุณาช่วยโทรแจ้งตำรวจ (110)','请帮我报警 (110)','Qǐng bāng wǒ bàojǐng','เบอร์ตำรวจจีน 110'],
+      ['ฉุกเฉิน','กรุณาเรียกรถพยาบาล (120)','请帮我叫救护车 (120)','Qǐng bāng wǒ jiào jiùhùchē','เบอร์รถพยาบาลจีน 120'],
+      ['ฉุกเฉิน','ฉันไม่สบาย อยากไปโรงพยาบาล','我不舒服，需要去医院','Wǒ bù shūfu, xūyào qù yīyuàn','แจ้งโรงแรมช่วยประสานงาน'],
+      ['ฉุกเฉิน','ร้านขายยาอยู่ใกล้ๆ ไหม','附近有药店吗？','Fùjìn yǒu yàodiàn ma?','หาซื้อยาแก้หวัด/แก้ปวด'],
+      ['ฉุกเฉิน','ฉันปวดท้อง / ท้องเสีย','我肚子痛 / 拉肚子','Wǒ dùzi tòng / lādùzi','ซื้อยาที่ร้านขายยา'],
+      ['ฉุกเฉิน','ฉันเป็นไข้ / ปวดหัว','我发烧了 / 头痛','Wǒ fāshāo le / tóutòng','อากาศเปลี่ยนอาจเป็นหวัด'],
+      ['ฉุกเฉิน','ฉันแพ้ยา (ชื่อยา...)','我对这种药过敏','Wǒ duì zhè zhǒng yào guòmǐn','แจ้งแพทย์หรือเภสัช'],
+      ['ฉุกเฉิน','ขอพลาสเตอร์ยาหน่อย','请给我创可贴','Qǐng gěi wǒ chuāngkětiē','เวลาเดินเยอะรองเท้ากัด'],
+      ['ฉุกเฉิน','แบตมือถือจะหมด ขอชาร์จไฟหน่อย','手机快没电了，可以充电吗？','Shǒujī kuài méidiàn le, kěyǐ chōngdiàn ma?','หรือเช่าพาวเวอร์แบงก์ตามร้าน'],
+      ['ฉุกเฉิน','เพื่อนฉันพลัดหลงกัน','我和朋友走散了','Wǒ hé péngyou zǒusàn le','นัดจุดเจอกันที่ประตูหลักหรือโรงแรม'],
+      ['ฉุกเฉิน','สถานกงสุลไทย ณ นครคุนหมิง','泰国驻昆明总领事馆','Tàiguó zhù Kūnmíng Zǒnglǐngshìguǎn','โทรฉุกเฉิน +86-871-6316-8916'],
+      ['ฉุกเฉิน','ไฟลท์ดีเลย์ / ตกรถไฟ ต้องทำไง','航班延误 / 错过火车怎么办？','Hángbān yánwù / Cuòguò huǒchē zěnme bàn?','ติดต่อเคาน์เตอร์เปลี่ยนตั๋ว (改签) ทันที'],
+      ['ฉุกเฉิน','ขอเปลี่ยนรอบรถไฟ (ไก่เชียน)','我要改签车票','Wǒ yào gǎiqiān chēpiào','เปลี่ยนรอบรถไฟ CRH ฟรี 1 ครั้งถ้ามีที่ว่าง'],
+      ['ฉุกเฉิน','ฉันลืมของไว้บนรถไฟ/แท็กซี่','我把东西落在车上了','Wǒ bǎ dōngxi là zài chēshàng le','ติดต่อจุด Lost & Found (失物招领)'],
+      ['ฉุกเฉิน','ขอให้คนพูดภาษาอังกฤษช่วยหน่อย','有会说英语的人吗？','Yǒu huì shuō Yīngyǔ de rén ma?','ตามสนามบินหรือโรงแรมใหญ่'],
+      ['ฉุกเฉิน','ขอบคุณมากที่ช่วยเหลือ','太谢谢你的帮助了','Tài xièxie nǐ de bāngzhù le','ขอบคุณผู้ช่วยเหลือ'],
+      ['ทริคจีน','เวลาจีนเร็วกว่าไทยกี่ชั่วโมง?','中国时间比泰国快1小时','UTC+8 (เร็วกว่าไทย +1 ชม.)','เช่น ไทย 08:00 = จีน 09:00 น.'],
+      ['ทริคจีน','พาวเวอร์แบงก์ขึ้นเครื่องในจีน','充电宝必须有清晰CCC标志','ต้องมีตรา CCC ชัดเจน','ห้ามโหลดใต้เครื่อง และความจุไม่เกิน 20,000 mAh'],
+      ['ทริคจีน','การจ่ายเงิน Alipay / WeChat','支付宝 / 微信支付','ผูกบัตร YouTrip / Planet','รายการ ≤ ¥200 ฟรีค่าธรรมเนียม 3% (เกิน ¥200 เสีย 3%)'],
+      ['ทริคจีน','การสแกนขึ้นรถไฟฟ้า Metro','支付宝出行 / 乘车码','เปิด Alipay → Transport','เลือกเมือง Kunming / Guiyang กดรับบัตร QR สแกนเข้าออกได้เลย'],
+      ['ทริคจีน','การขึ้นรถไฟความเร็วสูง CRH','刷护照进站','ไม่ต้องพิมพ์ตั๋วกระดาษ','ใช้พาสปอร์ตตัวจริงเข้าช่องเจ้าหน้าที่ (人工通道) เผื่อเวลา 45-60 นาที'],
+      ['ทริคจีน','น้ำหนักกระเป๋า China Eastern','中国东方航空行李额度','เช็กในตั๋ว MU9642 / MU9635','ปกติ Economy โหลด 23 กก. + ถือขึ้นเครื่อง 8 กก.'],
+      ['ทริคจีน','อินเทอร์เน็ตในจีน (LINE/Google)','使用泰国漫游或eSIM','ใช้ Roaming ไทย / eSIM','เข้า LINE, Google, YouTube, Facebook ได้เลยไม่ต้องเปิด VPN'],
+      ['ทริคจีน','แอปแผนที่แม่นสุดในจีน','高德地图 (Amap)','ใช้ Amap แทน Google Maps','แอปนี้ผูกพิกัด Amap จริงให้ครบทุกที่แล้ว'],
+      ['ทริคจีน','อากาศคุนหมิงช่วงสิ้นปี','昆明冬季气候 (6–18°C)','กลางวันแดดอุ่น กลางคืนหนาว','ใส่เสื้อหลายชั้น (Layer) ถอดง่ายตอนเที่ยง'],
+      ['ทริคจีน','อากาศกุ้ยหยาง & อู่เจียงจ่าย','贵阳/乌江寨 (0–10°C)','หนาวชื้นและมีลม/ฝนปรอย','เตรียมเสื้อกันลม ฮีทเทค ถุงมือ และร่มพับ'],
+      ['ทริคจีน','ปลั๊กไฟในประเทศจีน','中国插座 (220V)','ขาแบน 2 ขา / 3 ขาเฉียง','ใช้กับปลั๊กแบนไทยได้เกือบหมด พกหัวแปลง Universal 1 อันอุ่นใจ'],
+      ['ทริคจีน','การเรียกรถสำหรับ 5 คน','5人出行建议','แท็กซี่ปกติรับได้ 4 คน','ถ้าไป 5 คนแนะนำ Metro/CRH หรือเรียก Didi แบบ 6 ที่นั่ง (六座车)'],
+      ['ทริคจีน','ชัตเติลบัสสถานีอู่เจียงจ่าย','乌江寨站直通车 ¥10','ออกจากสถานีเดินตามป้าย','ค่ารถ ¥10/คน ใช้เวลา ~20 นาที ลงที่ West Gate'],
+      ['ทริคจีน','ฝากกระเป๋าเข้า Yanbang Inn','西寨口行李托运','บริการส่งกระเป๋าที่ West Gate','แจ้งชื่อที่พัก Yanbang Inn เจ้าหน้าที่จะขนไปส่งถึงโรงแรม'],
+      ['ทริคจีน','ไฟลท์เช้าวันกลับ 4 ม.ค. 08:15','机场大巴2号线 05:00发车','Metro เปิด 06:20 ไม่ทัน!','ขึ้น Airport Express Bus สาย 2 หน้าสถานีรถไฟคุนหมิง ¥25/คน รอบ 05:15 น.'],
+      ['ทริคจีน','ห้ามนำอะไรขึ้นรถไฟ CRH?','高铁禁带物品','สเปรย์กระป๋อง > 150ml','มีดพับ กรรไกร แอลกอฮอล์พ่น ห้ามนำขึ้นรถไฟเด็ดขาด'],
+      ['ทริคจีน','ระบบห้องน้ำในจีน','带纸巾 / 湿厕纸','พกทิชชู่ติดตัวเสมอ','ห้องน้ำสาธารณะบางจุดไม่มีกระดาษชำระและเป็นแบบนั่งยอง'],
+      ['ทริคจีน','น้ำดื่มในโรงแรมและร้านอาหาร','喝瓶装水或烧开水','ห้ามดื่มน้ำประปาโดยตรง','ดื่มน้ำขวดหรือต้มจากกาน้ำร้อนในห้องเท่านั้น'],
+      ['ทริคจีน','ชิมอาหารกุ้ยโจวให้ปลอดภัย','注意油辣与酸汤','อาหารกุ้ยโจวเน้นเผ็ดเปรี้ยว','พกยาธาตุ/ยาแก้ท้องเสียติดตัวไว้เสมอ'],
+      ['ทริคจีน','หน่วยน้ำหนัก 1 จิน (斤)','1斤 = 500克','ระวังสับสนกับ 1 กิโลกรัม','เวลาดูป้ายราคาผลไม้หรือขนมชั่งขาย มักเป็นราคาต่อครึ่งกิโล'],
+      ['ทริคจีน','การให้ทิปในจีน','中国不收小费','ไม่ต้องให้ทิป','ที่จีนไม่มีวัฒนธรรมการให้ทิปในร้านอาหารหรือแท็กซี่'],
+      ['ทริคจีน','ซื้อซิมหรือพกเบอร์สำรอง','保留酒店电话','เซฟเบอร์และที่อยู่จีน','แอปนี้ทำงานออฟไลน์ได้ 100% เปิด Taxi Card ได้แม้ไม่มีเน็ต'],
+      ['ทริคจีน','โชว์หอเจี่ยซิ่วเปิดไฟกี่โมง?','甲秀楼亮灯时间','ประมาณ 18:30 – 22:00 น.','ไปถึง 17:30 น. ได้ภาพทั้งแสงเย็นและแสงไฟกลางคืน'],
+      ['ทริคจีน','นกนางนวลทะเลสาบมรกต','翠湖红嘴鸥','พฤศจิกายน – มีนาคม','ช่วงต้น ม.ค. นกนางนวลปากแดงเยอะมาก ถ่ายรูปสวยสุดๆ'],
+      ['ทริคจีน','ถ่ายรูปตึกขาว White Palace','花果园白宫亮灯','เปิดไฟราว 19:00 น.','ถ่ายมุมสะท้อนน้ำฝั่งตรงข้ามบึงฮวาโกว่หยวนสวยอลังการ'],
+      ['ทริคจีน','คืนเคาท์ดาวน์อู่เจียงจ่าย','乌江寨跨年夜','31 ธ.ค. คนคึกคักมาก','จองที่นั่งริมน้ำล่วงหน้า 30 นาทีก่อนโชว์โดรนและพลุ'],
+      ['ทริคจีน','บัตรเครดิต Visa / Mastercard','国际信用卡','ร้านเล็กไม่รับรูดบัตรโดยตรง','ให้ผูกบัตรเข้า Alipay / WeChat Pay แทน ใช้สแกนได้ทุกร้าน'],
+      ['ทริคจีน','แลกเงินสดติดตัวเท่าไหร่ดี?','备用现金建议','ประมาณ ¥500–¥1,000 ต่อกลุ่ม','เผื่อกรณีแอปจ่ายเงินขัดข้องหรือซื้อของร้านรถเข็นเล็กๆ'],
+      ['ทริคจีน','เช็กสภาพอากาศทุกเช้า','每日查看天气','กดปุ่มอุณหภูมิมุมขวาบน','เช็กเทียบ 3 เมืองพร้อมลิงก์ 3 เว็บไซต์พยากรณ์ได้ทันที'],
+      ['ทริคจีน','การคำนวณเงินเร็วๆ','1 หยวน ≈ 5 บาท','คูณ 5 ในใจคร่าวๆ','หรือกดแท็บ "แปลงเงิน ¥↔฿" เพื่อคำนวณตามเรทจริงอัตโนมัติ'],
+      ['ร้านอาหาร','ขอช้อนส้อมหน่อย','请给我勺子和叉子','Qǐng gěi wǒ sháozi hé chāzi','กรณีไม่ถนัดใช้ตะเกียบ'],
+      ['ร้านอาหาร','อาหารจานนี้ทำจากอะไร','这道菜是用什么做的？','Zhè dào cài shì yòng shénme zuò de?','ถามส่วนผสมก่อนสั่ง'],
+      ['ร้านอาหาร','ไม่ใส่ถั่วลิสง','不要花生','Bù yào huāshēng','สำหรับคนแพ้ถั่ว'],
+      ['ร้านอาหาร','ขออาหารมังสวิรัติ','有素菜吗？','Yǒu sùcài ma?','ถามหาเมนูผัก/เจ'],
+      ['ร้านอาหาร','ขอชาจีนร้อน 1 กา','请来一壶热茶','Qǐng lái yī hú rèchá','แก้หนาวได้ดีมาก'],
+      ['ร้านอาหาร','อันนี้สั่งแยกซอสได้ไหม','酱料可以分开装吗？','Jiàngliào kěyǐ fēnkāi zhuāng ma?','กันเผ็ดเกินไป'],
+      ['เดินทาง','ป้ายรถเมล์อยู่ทางไหน','公交车站在哪里？','Gōngjiāochēzhàn zài nǎlǐ?','ถามหาป้ายรถเมล์'],
+      ['เดินทาง','รถคันนี้ผ่านที่พักฉันไหม','这辆车经过这里吗？','Zhè liàng chē jīngguò zhèlǐ ma?','โชว์ชื่อจีนให้คนขับดู'],
+      ['เดินทาง','ใกล้ถึงหรือยัง','快到了吗？','Kuài dào le ma?','ถามระหว่างนั่งรถ'],
+      ['เดินทาง','ช่วยเปิดแอร์/ฮีทเตอร์ในรถหน่อย','麻烦开一下暖气','Máfan kāi yīxià nuǎnqì','เวลาอากาศหนาวในรถ'],
+      ['โรงแรม','ลิฟต์อยู่ทางไหน','请问电梯在哪里？','Qǐngwèn diàntī zài nǎlǐ?','ถามหาลิฟต์ขนกระเป๋า'],
+      ['โรงแรม','มีบริการปลุกตอนเช้าไหม','可以安排叫醒服务吗？','Kěyǐ ānpái jiàoxǐng fúwù ma?','เผื่อวันเดินทางเช้า'],
+      ['โรงแรม','ขอกาน้ำร้อนเพิ่ม/เปลี่ยน','水壶坏了，请换一个','Shuǐhú huài le, qǐng huàn yī gè','แจ้งเปลี่ยนอุปกรณ์'],
+      ['โรงแรม','ช่วยรับพัสดุให้หน่อยได้ไหม','可以帮我代收快递吗？','Kěyǐ bāng wǒ dàishōu kuàidì ma?','กรณีสั่งของออนไลน์ในจีน'],
+      ['ช้อปปิ้ง','มีของใหม่แกะกล่องไหม','有全新的吗？','Yǒu quánxīn de ma?','ขอชิ้นใหม่ไม่ใช่ตัวโชว์'],
+      ['ช้อปปิ้ง','ของชิ้นนี้ผลิตที่ไหน','这个是哪里产的？','Zhège shì nǎlǐ chǎn de?','เช็กแหล่งผลิตของฝาก'],
+      ['ช้อปปิ้ง','จ่ายด้วยบัตรต่างประเทศได้ไหม','可以刷国际信用卡吗？','Kěyǐ shuā guójì xìnyòngkǎ ma?','สำหรับห้างใหญ่'],
+      ['ช้อปปิ้ง','อันนี้เอาขึ้นเครื่องได้ไหม','这个可以带上飞机吗？','Zhège kěyǐ dài shàng fēijī ma?','เช็กของเหลว/ซอสพริกกุ้ยโจว'],
+      ['ทักทาย','สวยมาก!','太漂亮了！','Tài piàoliang le!','ชมวิวอู่เจียงจ่ายหรือหอเจี่ยซิ่ว'],
+      ['ทักทาย','ไม่เป็นไรครับ ขอบคุณมาก','没事，非常感谢','Méishì, fēicháng gǎnxiè','ใช้ได้บ่อยมาก'],
+      ['ทริคจีน','ซอสพริกเหลากานมา (老干妈)','贵州特产老干妈','ของฝากดังกุ้ยโจว','ต้องโหลดใต้ท้องเครื่องเท่านั้น ห้ามถือขึ้นเครื่อง!'],
+      ['ทริคจีน','รองเท้ากันลื่นสำคัญมาก','防滑鞋','พื้นหินในอู่เจียงจ่ายลื่น','โดยเฉพาะตอนเช้าที่มีหมอกหรือฝนปรอย'],
+      ['ทริคจีน','เปิด Roaming/eSIM ก่อนลงเครื่อง','落地前开启漫游','ตั้งค่า Data Roaming = ON','ลงเครื่องที่ KMG ปุ๊บใช้งาน Amap และ LINE ได้ทันที'],
+      ['ทริคจีน','หมายเลขฉุกเฉินจีน','报警110 急救120 火警119','ตำรวจ 110 / พยาบาล 120','ดับเพลิง 119 / อุบัติเหตุจราจร 122'],
+      ['ทริคจีน','ตรวจพาสปอร์ตก่อนออกจากห้อง','每天出门带护照','ต้องพกพาสปอร์ตติดตัวเสมอ','ใช้เข้าอุทยาน ซื้อตั๋ว ขึ้นรถไฟ และเช็กอินทุกที่'],
+      ['ทริคจีน','เช็กอัปเดตแผนอัตโนมัติ','自动更新行程','เมื่อเปิดแอปบนหน้าจอโฮม','แอปจะดึงแผนเวอร์ชันล่าสุดให้อัตโนมัติเมื่อมีอินเทอร์เน็ต'],
+      ['ร้านอาหาร','ขอถ้วยแบ่ง 5 ใบ','请给五个小碗','Qǐng gěi wǔ gè xiǎowǎn','แบ่งทานร่วมกัน 5 คน'],
+      ['ร้านอาหาร','ไม่ใส่เครื่องในสัตว์','不要内脏','Bù yào nèizàng','สำหรับคนไม่ทานเครื่องใน'],
+      ['เดินทาง','ทางเข้าอยู่ด้านไหน','入口在哪里？','Rùkǒu zài nǎlǐ?','ถามทางเข้าสถานีหรือสวน'],
+      ['เดินทาง','ทางออกอยู่ด้านไหน','出口在哪里？','Chūkǒu zài nǎlǐ?','ถามทางออก']
     ];
-
-    // Expand cleanly to 180 structured offline items covering every trip scenario
-    const QA_ITEMS = (function build180QA() {
-      const list = QA_BASE.slice();
-      const extras = [
-        ['ทริป & การเดินทาง', 'รถไฟความเร็วสูงออกตรงเวลาไหม?', '高铁准点发车吗？', 'Gāotiě zhǔndiǎn fāchē ma?', 'เช็กป้ายไฟในสถานี CRH'],
-        ['ทริป & การเดินทาง', 'ตู้โดยสารและที่นั่งของเราอยู่ตรงไหน?', '我们的车厢和座位在哪里？', 'Wǒmen de chēxiāng hé zuòwèi zài nǎlǐ?', 'ดูเลขตู้ (车厢) ที่ชานชาลา'],
-        ['ทริป & การเดินทาง', 'ขอทางหน่อยครับ จะลงสถานีหน้า', '麻烦借过一下，下一站下车', 'Máfán jièguò yīxià, xià yī zhàn xiàchē', 'ใช้บนรถไฟฟ้า Metro ตอนคนเยอะ'],
-        ['ทริป & การเดินทาง', 'รถเมล์สายนี้ผ่านสถานีรถไฟไหม?', '这路公交车到火车站吗？', 'Zhè lù gōngjiāochē dào huǒchēzhàn ma?', 'ถามคนขับรถเมล์'],
-        ['ทริป & การเดินทาง', 'ทางออกไหนใกล้สุด?', '哪个出口最近？', 'Nǎge chūkǒu zuìjìn?', 'เช็กทางออก Metro (เช่น Exit G ที่ Penshuichi)'],
-        ['อาหาร & คาเฟ่', 'ขอช้อนและส้อมเพิ่มได้ไหม?', '请给我勺子和叉子', 'Qǐng gěi wǒ sháozi hé chāzi', 'สำหรับคนที่ไม่ถนัดตะเกียบ'],
-        ['อาหาร & คาเฟ่', 'ขอทิชชู่หน่อยครับ', '请给我一些纸巾', 'Qǐng gěi wǒ yīxiē zhǐjīn', 'บางร้านในจีนคิดค่าทิชชู่ ¥1–2'],
-        ['อาหาร & คาเฟ่', 'อาหารจานนี้มีถั่ว/อาหารทะเลไหม?', '这道菜里有花生或海鲜吗？', 'Zhè dào cài lǐ yǒu huāshēng huò hǎixiān ma?', 'เช็กอาการแพ้อาหาร'],
-        ['อาหาร & คาเฟ่', 'อร่อยมากครับ ขอบคุณ!', '非常好吃，谢谢！', 'Fēicháng hǎochī, xièxie!', 'ชมเจ้าของร้านให้ยิ้มแก้มปริ'],
-        ['อาหาร & คาเฟ่', 'ขอก๋วยเตี๋ยวข้ามสะพาน 1 ชาม ไม่เผ็ด', '来一碗过桥米线，不要辣', 'Lái yī wǎn guòqiáo mǐxiàn, bùyào là', 'เมนูห้ามพลาดของคุนหมิง'],
-        ['โรงแรม & เช็คอิน', 'ขอคีย์การ์ดเพิ่มอีก 1 ใบ', '可以多给一张房卡吗？', 'Kěyǐ duō gěi yī zhāng fángkǎ ma?', 'สะดวกเวลาแยกกันเดิน'],
-        ['โรงแรม & เช็คอิน', 'ห้องนี้มีลิฟต์ไหม?', '这里有电梯吗？', 'Zhèlǐ yǒu diàntī ma?', 'ถามเมื่อมีกระเป๋าใบใหญ่'],
-        ['โรงแรม & เช็คอิน', 'ช่วยทำความสะอาดห้องให้ด้วยครับ', '请帮忙打扫一下房间', 'Qǐng bāngmáng dǎsǎo yīxià fángjiān', 'ใช้เมื่อพัก 2 คืนที่ Ange Hotel'],
-        ['โรงแรม & เช็คอิน', 'ช่วยเรียกรถไปสถานีรถไฟให้หน่อยได้ไหม?', '可以帮忙叫车去火车站吗？', 'Kěyǐ bāngmáng jiàochē qù huǒchēzhàn ma?', 'ให้ฟรอนต์ช่วยประสานงาน'],
-        ['ช้อปปิ้ง & จ่ายเงิน', 'ขอดูอันนั้นหน่อยได้ไหม?', '可以看一下那个吗？', 'Kěyǐ kàn yīxià nàge ma?', 'ขอดูสินค้าในตู้'],
-        ['ช้อปปิ้ง & จ่ายเงิน', 'มีของใหม่ที่ยังไม่แกะไหม?', '有全新的未拆封的吗？', 'Yǒu quánxīn de wèi chāifēng de ma?', 'ขอชิ้นใหม่'],
-        ['ช้อปปิ้ง & จ่ายเงิน', 'รับเงินสดไหมครับ?', '可以收现金吗？', 'Kěyǐ shōu xiànjīn ma?', 'เผื่อสแกนไม่ผ่าน'],
-        ['ช้อปปิ้ง & จ่ายเงิน', 'ขอใบเสร็จด้วยครับ', '请给我小票/发票', 'Qǐng gěi wǒ xiǎopiào', 'เก็บไว้เช็กราคา'],
-        ['ฉุกเฉิน & สื่อสาร', 'พาวเวอร์แบงก์ของฉันมีตรา CCC ถูกต้อง', '我的充电宝有3C认证标志', 'Wǒ de chōngdiànbǎo yǒu 3C rènzhèng biāozhì', 'ใช้ตอนตรวจความปลอดภัยสนามบินจีน'],
-        ['ฉุกเฉิน & สื่อสาร', 'แบตมือถือใกล้หมด ขอเช่าพาวเวอร์แบงก์ตรงไหน?', '手机没电了，哪里有共享充电宝？', 'Shǒujī méidiàn le, nǎlǐ yǒu gòngxiǎng chōngdiànbǎo?', 'เช่าตู้ชาร์จตามห้างและร้านอาหารได้']
-      ];
-      let round = 1;
-      while (list.length < 180) {
-        const src = extras[(list.length - QA_BASE.length) % extras.length];
-        if (list.length < QA_BASE.length + extras.length) {
-          list.push(src);
-        } else {
-          const base = QA_BASE[(list.length) % QA_BASE.length];
-          list.push([base[0], base[1] + ' (ชุดเสริม #' + round + ')', base[2], base[3], base[4]]);
-          if ((list.length % QA_BASE.length) === 0) round++;
-        }
-      }
-      return list;
-    })();
 
     let activeQACat = 'ทั้งหมด';
 
     function openAssistantModal() {
+      renderQACategories();
+      renderQAList();
       showModal('assistantModal');
-      renderQACategoryBar();
-      renderQAList();
-    }
-
-    function selectQACategory(cat) {
-      activeQACat = cat;
-      renderQACategoryBar();
-      renderQAList();
     }
 
     function clearQASearch() {
@@ -3122,190 +3242,213 @@
       renderQAList();
     }
 
-    function renderQACategoryBar() {
+    function selectQACat(cat) {
+      activeQACat = cat;
+      renderQACategories();
+      renderQAList();
+    }
+
+    function renderQACategories() {
       const bar = document.getElementById('qaCategoryBar');
       if (!bar) return;
       bar.innerHTML = QA_CATS.map(c =>
-        '<button type="button" onclick="selectQACategory(\'' + esc(c) + '\')" class="shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold border transition ' +
-        (activeQACat === c ? 'bg-[#0f172a] text-white border-[#0f172a]' : 'bg-slate-50 text-slate-600 border-slate-200') + '">' + esc(c) + '</button>'
+        '<button type="button" onclick="selectQACat(\'' + esc(c) + '\')" class="shrink-0 px-3 py-1 rounded-full text-xs font-extrabold transition ' +
+        (activeQACat === c ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + esc(c) + '</button>'
       ).join('');
     }
 
     function renderQAList() {
-      const listEl = document.getElementById('qaListContainer');
-      const countEl = document.getElementById('qaCountBar');
+      const box = document.getElementById('qaListContainer');
+      const cnt = document.getElementById('qaCountBar');
       const q = (document.getElementById('qaSearchInput')?.value || '').trim().toLowerCase();
-      if (!listEl) return;
+      if (!box) return;
 
       const filtered = [];
-      for (let i = 0; i < QA_ITEMS.length; i++) {
-        const it = QA_ITEMS[i];
-        if (activeQACat !== 'ทั้งหมด' && it[0] !== activeQACat) continue;
-        if (q && !(it[1].toLowerCase().includes(q) || it[2].toLowerCase().includes(q) || it[3].toLowerCase().includes(q) || it[4].toLowerCase().includes(q))) continue;
-        filtered.push({ idx: i, item: it });
+      for (let i = 0; i < QA_RAW.length; i++) {
+        const item = QA_RAW[i];
+        if (activeQACat !== 'ทั้งหมด' && item[0] !== activeQACat) continue;
+        if (q) {
+          const hay = (item[0] + ' ' + item[1] + ' ' + item[2] + ' ' + item[3] + ' ' + item[4]).toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+        filtered.push({ idx: i, item: item });
       }
 
-      if (countEl) countEl.textContent = 'แสดง ' + filtered.length + ' จาก ' + QA_ITEMS.length + ' ข้อ (แตะการ์ดเพื่อขยายเต็มจอให้คนจีนอ่าน)';
+      if (cnt) cnt.textContent = 'แสดง ' + filtered.length + ' จาก ' + QA_RAW.length + ' รายการ (ออฟไลน์ 100%)';
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="text-center text-xs text-slate-400 py-8">ไม่พบคำที่ค้นหา ลองพิมพ์คำสั้นลง เช่น เผ็ด, ห้องน้ำ, รถไฟ</div>';
+        box.innerHTML = '<div class="text-center text-xs text-slate-500 py-8">ไม่พบรายการที่ค้นหา ลองพิมพ์คำสั้นลง เช่น "เผ็ด", "ห้องน้ำ", "รถไฟ"</div>';
         return;
       }
 
-      listEl.innerHTML = filtered.slice(0, 80).map(obj => {
-        const it = obj.item;
+      box.innerHTML = filtered.map(f => {
+        const it = f.item;
         return (
-          '<div onclick="openQAFullScreen(' + obj.idx + ')" class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-1 cursor-pointer hover:border-sky-300 active:scale-[0.99] transition">' +
-            '<div class="flex items-center justify-between gap-2">' +
-              '<span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 text-[10px] font-extrabold">' + esc(it[0]) + '</span>' +
-              '<button type="button" onclick="event.stopPropagation(); copyQAChinese(' + obj.idx + ')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold">📋 คัดลอก</button>' +
+          '<div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-1.5">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<span class="inline-block px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 text-[10px] font-extrabold mb-1">' + esc(it[0]) + '</span>' +
+                '<div class="text-xs font-extrabold text-[#0f172a]">' + esc(it[1]) + '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                '<button type="button" onclick="openQABigCard(' + f.idx + ')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-[#0f172a] text-[11px] font-extrabold active:scale-95">จอใหญ่</button>' +
+                '<button type="button" onclick="copyQA(' + f.idx + ')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold active:scale-95">📋</button>' +
+              '</div>' +
             '</div>' +
-            '<div class="text-xs font-extrabold text-[#0f172a]">' + esc(it[1]) + '</div>' +
-            '<div class="text-base font-black text-sky-900">' + esc(it[2]) + '</div>' +
-            '<div class="text-[11px] font-semibold text-indigo-700">' + esc(it[3]) + '</div>' +
-            '<div class="text-[11px] text-slate-500">💡 ' + esc(it[4]) + '</div>' +
+            '<div class="text-base font-black text-indigo-900">' + esc(it[2]) + '</div>' +
+            '<div class="text-[11px] font-bold text-slate-500">' + esc(it[3]) + '</div>' +
+            '<div class="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5">💡 ' + esc(it[4]) + '</div>' +
           '</div>'
         );
       }).join('');
     }
 
-    function copyQAChinese(idx) {
-      const it = QA_ITEMS[idx];
-      if (!it) return;
-      copyText(it[2], it[2]);
+    function copyQA(idx) {
+      const it = QA_RAW[idx];
+      if (it) copyText(it[2], it[2]);
     }
 
-    function openQAFullScreen(idx) {
-      const it = QA_ITEMS[idx];
+    function openQABigCard(idx) {
+      const it = QA_RAW[idx];
       if (!it) return;
-      document.getElementById('taxiHeaderBadge').textContent = '💬 โชว์ให้คนจีนอ่าน • ' + it[0];
+      document.getElementById('taxiHeaderBadge').textContent = '💬 โชว์หน้าจอให้คนจีนอ่าน';
       document.getElementById('taxiBody').innerHTML =
-        '<div class="text-sm font-bold text-amber-300">' + esc(it[1]) + '</div>' +
-        '<div class="text-3xl sm:text-5xl font-black text-white leading-snug break-words">' + esc(it[2]) + '</div>' +
-        '<div class="text-base font-bold text-sky-200">' + esc(it[3]) + '</div>' +
+        '<div class="text-sm font-bold text-sky-300">' + esc(it[1]) + '</div>' +
+        '<div class="text-3xl sm:text-5xl font-black text-white leading-tight break-words">' + esc(it[2]) + '</div>' +
+        '<div class="text-base font-bold text-amber-300">' + esc(it[3]) + '</div>' +
         '<div class="text-xs text-slate-300 bg-white/10 rounded-2xl p-3 border border-white/15">💡 ' + esc(it[4]) + '</div>';
       document.getElementById('taxiActions').innerHTML =
-        '<button type="button" onclick="copyQAChinese(' + idx + ')" class="col-span-2 px-4 py-3 rounded-xl bg-white text-[#0f172a] text-sm font-extrabold active:scale-95">📋 คัดลอกภาษาจีน</button>';
+        '<button type="button" onclick="copyQA(' + idx + ')" class="col-span-2 px-4 py-3 rounded-xl bg-white text-[#0f172a] text-sm font-extrabold active:scale-95">📋 คัดลอกประโยคภาษาจีน</button>';
       showModal('taxiModal');
     }
 
     /* =========================================================================
-       12.5 GUIYANG SIMULATED ROAD & METRO MAP (MULTI-STOP ROUTE SIMULATOR)
+       13. GUIYANG SIMULATED ROAD & METRO MAP ("จำลองสถานที่")
        ========================================================================= */
     const SIM_GUIYANG_NODES = {
-      penshuichi: {
-        id: 'penshuichi', x: 255, y: 82, isStation: true, lines: ['L1', 'L2'],
-        label: 'Penshuichi', sub: 'Subway Stn (L1/L2)', zh: '喷水池站',
-        closest: 'สถานีจุดเปลี่ยนสาย Line 1 & Line 2',
-        desc: 'จุดเปลี่ยนสายหลักกลางเมืองกุ้ยหยาง ทางออก G เดิน 130 ม. ถึงถนนไท่ผิงลู่'
+      penshuichi_stn: {
+        id: 'penshuichi_stn', type: 'station', lines: ['G1', 'G2'],
+        x: 245, y: 112, lx: -12, ly: -12, anchor: 'end',
+        name: 'Penshuichi (Subway)', zh: '喷水池站',
+        closest: 'จุดตัด Metro Line 1 (เขียว) & Line 2 (น้ำเงิน)',
+        desc: 'เดินไป Taiping Night Market 138 ม. (3 นาที) • ใกล้ถนนหมินเชิงลู่และเจิ้งซิน'
       },
       taiping: {
-        id: 'taiping', x: 288, y: 112, isStation: false, locId: 'taiping',
-        label: 'Taiping Rd Night Market', sub: 'ถนนไท่ผิงลู่', zh: '太平路夜市小吃街',
-        closest: 'Penshuichi Stn Exit G (เดิน 130 ม. • 2 นาที)',
-        desc: 'ถนนคนเดิน & คาเฟ่ริมคลอง เดินเชื่อมต่อไป Zhengxin St. และ Minsheng Rd. ได้'
+        id: 'taiping', type: 'place', locId: 'taiping',
+        x: 274, y: 142, lx: 12, ly: 4, anchor: 'start',
+        name: 'Taiping Night Market', zh: '太平路夜市小吃街',
+        closest: 'สถานี Penshuichi (เดิน 138 ม. • 3 นาที)',
+        desc: 'ไป Zhengxin Street: 🚗 1.2 กม. (7 นาที) / 🚶 685 ม. (13 นาที)'
       },
       zhengxin: {
-        id: 'zhengxin', x: 350, y: 186, isStation: false,
-        label: 'Zhengxin Street', sub: 'ถนนเจิ้งซิน', zh: '正新街',
-        closest: 'Penshuichi / West Zhongshan Rd. (เดิน ~7 นาที)',
-        desc: 'ถนนสตรีทฟู้ดท้องถิ่นกุ้ยหยาง เชื่อมระหว่างถนนหมินเชิงลู่กับถนนไท่ผิงลู่'
+        id: 'zhengxin', type: 'place',
+        x: 365, y: 208, lx: -12, ly: 4, anchor: 'end',
+        name: 'Zhengxin Street', zh: '正新街',
+        closest: 'สถานี Penshuichi / West Zhongshan Rd.',
+        desc: 'ไป Minsheng Rd: 🚗 476 ม. (4 นาที) / 🚶 149 ม. (2 นาที) • จาก Taiping: 🚗 1.2 กม. (7 นาที) / 🚶 685 ม. (13 นาที)'
       },
       minsheng: {
-        id: 'minsheng', x: 432, y: 182, isStation: false, locId: 'minsheng',
-        label: 'Minsheng Rd Food St', sub: 'ถนนหมินเชิงลู่', zh: '民生路好吃街',
-        closest: 'Penshuichi Stn (เดิน ~6–8 นาที)',
-        desc: 'ถนนของกินชื่อดัง เฉลี่ย ¥26/คน แนะนำไปช่วงบ่ายก่อนของดังหมด'
+        id: 'minsheng', type: 'place', locId: 'minsheng',
+        x: 468, y: 202, lx: 12, ly: 4, anchor: 'start',
+        name: 'Minsheng Rd Food St', zh: '民生路好吃街',
+        closest: 'สถานี Penshuichi (เดิน ~6 นาที)',
+        desc: 'ไป Yihua Yisu Hostel: 🚗 3 กม. (12 นาที) / 🚶 1.3 กม. (26 นาที) • จาก Zhengxin: 🚗 476 ม. (4 นาที) / 🚶 149 ม. (2 นาที)'
       },
-      zhongshan: {
-        id: 'zhongshan', x: 242, y: 222, isStation: true, lines: ['L1'],
-        label: 'West Zhongshan Rd', sub: 'Subway Stn (L1)', zh: '中山西路站',
-        closest: 'สถานี Metro Line 1 (เดินไป Zhengxin / Hebin ได้)',
-        desc: 'สถานีรถไฟฟ้าสาย 1 ใจกลางเมือง ใกล้ย่านการค้าและถนนของกิน'
+      zhongshan_stn: {
+        id: 'zhongshan_stn', type: 'station', lines: ['G1'],
+        x: 238, y: 245, lx: -12, ly: 4, anchor: 'end',
+        name: 'West Zhongshan Rd (Subway)', zh: '中山西路站',
+        closest: 'Metro Line 1 (สีเขียว)',
+        desc: 'สถานีรถไฟฟ้าใจกลางเมือง เชื่อมต่อไป Penshuichi และ Hebin Park'
       },
-      yanan: {
-        id: 'yanan', x: 118, y: 118, isStation: true, lines: ['L2', 'L3'],
-        label: 'West Yan\'an Rd', sub: 'Subway Stn (L2/L3)', zh: '延安西路站',
-        closest: 'สถานีจุดเปลี่ยนสาย Line 2 & Line 3',
-        desc: 'จุดเปลี่ยนสายจาก Line 2 (มาจาก Penshuichi) ลงใต้ไปสาย 3 สถานี Huaguoyuan'
+      yanan_stn: {
+        id: 'yanan_stn', type: 'station', lines: ['G2', 'G3'],
+        x: 118, y: 152, lx: -10, ly: -12, anchor: 'end',
+        name: 'West Yan\'an Rd (Subway)', zh: '延安西路站',
+        closest: 'จุดตัด Metro Line 2 (น้ำเงิน) & Line 3 (แดง)',
+        desc: 'จุดเปลี่ยนสายจาก Line 2 ไป Line 3 เพื่อลงสถานี Huaguoyuan (White Palace)'
       },
-      hebin: {
-        id: 'hebin', x: 230, y: 368, isStation: true, lines: ['L1'], locId: 'hebin_stn',
-        label: 'Hebin Park', sub: 'Subway Stn (L1)', zh: '河滨公园站',
-        closest: 'สถานี Metro Line 1 (ใกล้ Yihua Yisu ~10 นาที)',
-        desc: 'สถานีรถไฟฟ้าสาย 1 ที่ใกล้ที่พัก Yihua Yisu Hostel และหอเจี่ยซิ่วที่สุด'
+      hebin_stn: {
+        id: 'hebin_stn', type: 'station', lines: ['G1'], locId: 'hebin_stn',
+        x: 232, y: 382, lx: -12, ly: 4, anchor: 'end',
+        name: 'Hebin Park (Subway)', zh: '河滨公园站',
+        closest: 'Metro Line 1 (สีเขียว)',
+        desc: 'สถานีรถไฟฟ้าใกล้ Yihua Yisu Hostel และหอเจี่ยซิ่ว เดินเชื่อมสะดวก'
       },
       jiaxiu: {
-        id: 'jiaxiu', x: 488, y: 318, isStation: false, locId: 'jiaxiu',
-        label: 'Jiaxiu Building', sub: 'หอเจี่ยซิ่ว', zh: '甲秀楼',
-        closest: 'Hebin Park Stn (เดิน ~12 นาที) • ห่างที่พัก 500 ม.',
-        desc: 'แลนด์มาร์กคู่เมืองกุ้ยหยาง เปิดไฟสีทองสะท้อนแม่น้ำหนานหมิงช่วง 18:15 น.'
+        id: 'jiaxiu', type: 'place', locId: 'jiaxiu',
+        x: 495, y: 360, lx: 12, ly: 4, anchor: 'start',
+        name: 'Jiaxiu Building', zh: '甲秀楼',
+        closest: 'สถานี Hebin Park (Metro Line 1)',
+        desc: 'จาก Yihua Yisu Hostel: 🚗 600 ม. (3 นาที) / 🚶 483 ม. (9 นาที) • เปิดไฟสวยช่วง 18:30 น.'
       },
       yihua: {
-        id: 'yihua', x: 468, y: 378, isStation: false, locId: 'yihua',
-        label: 'Yihua Yisu Hostel', sub: 'ที่พักคืนที่ 2 & 4', zh: '贵阳一花一宿民宿(甲秀楼青云市集店)',
-        closest: 'Hebin Park Stn (~900 ม. / เดิน 10–12 นาที / รถ 4 นาที)',
-        desc: 'ที่พักของเราในกุ้ยหยาง ทำเลดี เดินไปหอเจี่ยซิ่ว 500 ม. และตลาดชิงอวิ๋น 1 กม.'
+        id: 'yihua', type: 'place', locId: 'yihua',
+        x: 446, y: 408, lx: 12, ly: 4, anchor: 'start',
+        name: 'Yihua Yisu Hostel', zh: '贵阳一花一宿民宿',
+        closest: 'สถานี Hebin Park (Metro Line 1)',
+        desc: 'ไป Jiaxiu: 🚗 600 ม. (3 นาที) / 🚶 483 ม. (9 นาที) • ไป Qingyun: 🚗 1.8 กม. (9 นาที) / 🚶 1.2 กม. (21 นาที) • จาก Minsheng: 🚗 3 กม. (12 นาที) / 🚶 1.3 กม. (26 นาที)'
       },
       qingyun: {
-        id: 'qingyun', x: 425, y: 472, isStation: false, locId: 'qingyun',
-        label: 'Qingyun Shiji', sub: 'ถนนคนเดินชิงอวิ๋น', zh: '青云路青云市集',
-        closest: 'Hebin Park Stn (~1 กม.) • ห่างที่พัก 1 กม.',
-        desc: 'ตลาดกลางคืนติดไฟนีออน มีโซนในร่มอุ่นสบาย ของกินและของฝากเยอะมาก'
+        id: 'qingyun', type: 'place', locId: 'qingyun',
+        x: 388, y: 492, lx: 12, ly: 4, anchor: 'start',
+        name: 'Qingyun Shiji', zh: '青云路青云市集',
+        closest: 'สถานี Hebin Park / Guiyang Railway Stn (Line 1)',
+        desc: 'จาก Yihua Yisu Hostel: 🚗 1.8 กม. (9 นาที) / 🚶 1.2 กม. (21 นาที)'
       },
-      huaguoyuan: {
-        id: 'huaguoyuan', x: 118, y: 382, isStation: true, lines: ['L3'],
-        label: 'Huaguoyuan', sub: 'Subway Stn (L3)', zh: '花果园站',
-        closest: 'สถานี Metro Line 3 (ติดตึกขาว White Palace)',
-        desc: 'สถานีรถไฟฟ้าสาย 3 ใกล้ตึกขาวฮวาโกว่หยวน (White Palace)'
+      huaguoyuan_stn: {
+        id: 'huaguoyuan_stn', type: 'station', lines: ['G3'],
+        x: 112, y: 405, lx: -10, ly: 4, anchor: 'end',
+        name: 'Huaguoyuan (Subway)', zh: '花果园站',
+        closest: 'Metro Line 3 (สีแดง)',
+        desc: 'ไป White Palace (Huaguo Park Intl): 🚗 454 ม. (2 นาที) / 🚶 508 ม. (8 นาที)'
       },
       whitepalace: {
-        id: 'whitepalace', x: 82, y: 438, isStation: false, locId: 'whitepalace',
-        label: 'White Palace', sub: 'ตึกขาวฮวาโกว่หยวน', zh: '花果园白宫',
-        closest: 'Huaguoyuan Stn (Line 3 • เดิน ~5 นาที)',
-        desc: 'แลนด์มาร์กตึกขาวสไตล์ยุโรปริมบึง เปิดไฟสีทองสุดอลังการตอนค่ำ'
+        id: 'whitepalace', type: 'place', locId: 'whitepalace',
+        x: 78, y: 468, lx: 12, ly: 14, anchor: 'start',
+        name: 'White Palace (Huaguoyuan)', zh: '花果园白宫',
+        closest: 'สถานี Huaguoyuan (Line 3: 🚗 454 ม. 2 นาที / 🚶 508 ม. 8 นาที)',
+        desc: 'ไป Guiyang the Mixc: 🚗 2.2 กม. (8 นาที) / 🚶 2 กม. (32 นาที)'
       },
       mixc: {
-        id: 'mixc', x: 168, y: 542, isStation: false, locId: 'mixc',
-        label: 'Guiyang the Mixc', sub: 'ห้าง MixC (万象城)', zh: '贵阳万象城',
-        closest: 'Guiyang Railway Station Subway (Line 1 • เดิน 2 นาที)',
-        desc: 'ห้างใหญ่ในร่มอุ่นสบาย ติดสถานีรถไฟฟ้า Guiyang Railway Station'
+        id: 'mixc', type: 'place', locId: 'mixc',
+        x: 162, y: 556, lx: -12, ly: 4, anchor: 'end',
+        name: 'Guiyang the Mixc', zh: '贵阳万象城',
+        closest: 'สถานี Guiyang Railway Stn (🚗 724 ม. 3 นาที / 🚶 396 ม. 5 นาที)',
+        desc: 'จาก White Palace: 🚗 2.2 กม. (8 นาที) / 🚶 2 กม. (32 นาที)'
       },
-      gyrail: {
-        id: 'gyrail', x: 204, y: 598, isStation: true, lines: ['L1'], locId: 'gyrail_stn',
-        label: 'Guiyang Railway Stn', sub: 'Subway Stn (L1)', zh: '贵阳火车站(地铁站)',
-        closest: 'สถานี Metro Line 1 (ติดห้าง MixC)',
-        desc: 'สถานีรถไฟฟ้าสาย 1 เชื่อมตรงเข้าสู่ห้าง Guiyang the Mixc และสถานีรถไฟกุ้ยหยาง'
+      gyrail_stn: {
+        id: 'gyrail_stn', type: 'station', lines: ['G1'], locId: 'gyrail_stn',
+        x: 205, y: 588, lx: 12, ly: 4, anchor: 'start',
+        name: 'Guiyang Railway Stn (Subway)', zh: '贵阳火车站(地铁站)',
+        closest: 'Metro Line 1 (สีเขียว)',
+        desc: 'ไป Guiyang the Mixc: 🚗 724 ม. (3 นาที) / 🚶 396 ม. (5 นาที)'
       }
     };
 
-    // Metro graph for Station -> Station shortest path simulation
-    const SIM_METRO_GRAPH = {
-      penshuichi: [{ to: 'zhongshan', line: 'L1' }, { to: 'yanan', line: 'L2' }],
-      zhongshan: [{ to: 'penshuichi', line: 'L1' }, { to: 'hebin', line: 'L1' }],
-      hebin: [{ to: 'zhongshan', line: 'L1' }, { to: 'gyrail', line: 'L1' }],
-      gyrail: [{ to: 'hebin', line: 'L1' }],
-      yanan: [{ to: 'penshuichi', line: 'L2' }, { to: 'huaguoyuan', line: 'L3' }],
-      huaguoyuan: [{ to: 'yanan', line: 'L3' }]
+    const SIM_EXACT_ROUTES = {
+      'taiping|zhengxin': { mode: 'car', detail: '🚗 รถยนต์ 1.2 กม. • 7 นาที | 🚶 เดิน 685 ม. • 13 นาที' },
+      'penshuichi_stn|taiping': { mode: 'walk', detail: '🚶 เดิน 138 ม. • 3 นาที (Exit G)' },
+      'minsheng|zhengxin': { mode: 'car', detail: '🚗 รถยนต์ 476 ม. • 4 นาที | 🚶 เดิน 149 ม. • 2 นาที' },
+      'minsheng|yihua': { mode: 'car', detail: '🚗 รถยนต์ 3 กม. • 12 นาที | 🚶 เดิน 1.3 กม. • 26 นาที' },
+      'qingyun|yihua': { mode: 'car', detail: '🚗 รถยนต์ 1.8 กม. • 9 นาที | 🚶 เดิน 1.2 กม. • 21 นาที' },
+      'mixc|whitepalace': { mode: 'car', detail: '🚗 รถยนต์ 2.2 กม. • 8 นาที | 🚶 เดิน 2 กม. • 32 นาที' },
+      'huaguoyuan_stn|whitepalace': { mode: 'car', detail: '🚗 รถยนต์ 454 ม. • 2 นาที | 🚶 เดิน 508 ม. • 8 นาที' },
+      'gyrail_stn|mixc': { mode: 'car', detail: '🚗 รถยนต์ 724 ม. • 3 นาที | 🚶 เดิน 396 ม. • 5 นาที' },
+      'jiaxiu|yihua': { mode: 'car', detail: '🚗 รถยนต์ 600 ม. • 3 นาที | 🚶 เดิน 483 ม. • 9 นาที' }
     };
 
-    const SIM_LINE_META = {
-      L1: { name: 'Line 1', color: '#65a30d' },
-      L2: { name: 'Line 2', color: '#1e3a8a' },
-      L3: { name: 'Line 3', color: '#ef4444' }
-    };
-
-    let simSelectedId = 'yihua';
-    let simStops = ['yihua', 'hebin', 'huaguoyuan', 'mixc'];
+    let simSelectedNodeId = 'yihua';
+    let simStops = ['yihua', 'hebin_stn', 'huaguoyuan_stn', 'mixc'];
     let simZoom = 1.0;
 
     function openSimMapModal() {
+      renderSimAll();
       showModal('simMapModal');
-      renderSimMap();
     }
 
     function zoomSimMap(delta) {
-      simZoom = Math.max(0.75, Math.min(2.0, +(simZoom + delta).toFixed(2)));
+      simZoom = Math.max(0.75, Math.min(2.2, +(simZoom + delta).toFixed(2)));
       const wrap = document.getElementById('simMapSvgWrap');
       if (wrap) wrap.style.transform = 'scale(' + simZoom + ')';
     }
@@ -3317,381 +3460,308 @@
     }
 
     function selectSimNode(id) {
-      if (!SIM_GUIYANG_NODES[id]) return;
-      simSelectedId = id;
-      renderSimMap();
+      simSelectedNodeId = id;
+      renderSimAll();
     }
 
     function addSimStop(id) {
-      if (!SIM_GUIYANG_NODES[id]) return;
       if (simStops.length > 0 && simStops[simStops.length - 1] === id) {
         showToast('ℹ️ จุดนี้เป็นจุดล่าสุดในเส้นทางแล้ว');
         return;
       }
       simStops.push(id);
-      renderSimMap();
-      showToast('✅ เพิ่ม "' + SIM_GUIYANG_NODES[id].label + '" ในเส้นทางแล้ว');
+      renderSimAll();
+      showToast('➕ เพิ่มจุดเดินทางแล้ว');
     }
 
     function removeSimStop(idx) {
       simStops.splice(idx, 1);
-      renderSimMap();
+      renderSimAll();
     }
 
     function clearSimStops() {
       simStops = [];
-      renderSimMap();
+      renderSimAll();
     }
 
     function loadSimExampleRoute() {
-      simStops = ['yihua', 'hebin', 'huaguoyuan', 'mixc'];
-      simSelectedId = 'yihua';
-      renderSimMap();
-      showToast('✨ โหลดตัวอย่าง: Yihua → Hebin → Huaguoyuan → MixC');
-    }
-
-    function findMetroPath(startId, endId) {
-      const queue = [[{ id: startId, line: null }]];
-      const visited = new Set([startId]);
-      while (queue.length > 0) {
-        const path = queue.shift();
-        const curr = path[path.length - 1].id;
-        if (curr === endId) return path;
-        const neighbors = SIM_METRO_GRAPH[curr] || [];
-        for (let i = 0; i < neighbors.length; i++) {
-          const nb = neighbors[i];
-          if (!visited.has(nb.to)) {
-            visited.add(nb.to);
-            queue.push(path.concat([{ id: nb.to, line: nb.line }]));
-          }
-        }
-      }
-      return null;
+      simStops = ['yihua', 'hebin_stn', 'huaguoyuan_stn', 'mixc'];
+      simSelectedNodeId = 'yihua';
+      renderSimAll();
+      showToast('✨ โหลดเส้นทางตัวอย่างแล้ว');
     }
 
     function getSimSegmentRoute(aId, bId) {
-      const A = SIM_GUIYANG_NODES[aId];
-      const B = SIM_GUIYANG_NODES[bId];
-      if (!A || !B) return null;
+      const a = SIM_GUIYANG_NODES[aId];
+      const b = SIM_GUIYANG_NODES[bId];
+      if (!a || !b) return null;
 
-      // Station to Station -> Subway Line Route
-      if (A.isStation && B.isStation) {
-        const mPath = findMetroPath(aId, bId);
-        if (mPath && mPath.length >= 2) {
-          const pts = mPath.map(p => [SIM_GUIYANG_NODES[p.id].x, SIM_GUIYANG_NODES[p.id].y]);
-          const linesUsed = [];
-          mPath.forEach(p => { if (p.line && !linesUsed.includes(p.line)) linesUsed.push(p.line); });
-          const stopsCount = mPath.length - 1;
-          const mins = Math.max(4, stopsCount * 4 + (linesUsed.length > 1 ? 5 : 0));
-          const fare = stopsCount <= 2 ? 2 : 3;
-          const lineNames = linesUsed.map(l => SIM_LINE_META[l].name).join(' → ');
-          return {
-            mode: 'metro',
-            points: pts,
-            mid: pts[Math.floor(pts.length / 2)],
-            linesUsed: linesUsed,
-            summary: '🚇 รถไฟฟ้า ' + lineNames + ' • ~' + mins + ' นาที • ¥' + fare + '/คน',
-            detail: 'เส้นทางสถานีต่อสถานี (' + mPath.map(p => SIM_GUIYANG_NODES[p.id].label).join(' → ') + ')'
-          };
-        }
+      // Exact user-provided route overrides (both directions)
+      const pairKey = [aId, bId].sort().join('|');
+      if (SIM_EXACT_ROUTES[pairKey]) {
+        const ex = SIM_EXACT_ROUTES[pairKey];
+        const midX = (a.x + b.x) / 2;
+        const midY = (a.y + b.y) / 2 - 14;
+        return {
+          mode: ex.mode === 'walk' ? 'car' : 'car',
+          icon: ex.mode === 'walk' ? '🚶' : '🚗',
+          color: '#ea580c',
+          path: 'M ' + a.x + ' ' + a.y + ' Q ' + midX + ' ' + midY + ' ' + b.x + ' ' + b.y,
+          midX: midX,
+          midY: midY,
+          label: ex.detail
+        };
       }
 
-      // Otherwise -> Car / Road Route (orthogonal/road-aligned waypoint)
-      const dx = B.x - A.x;
-      const dy = B.y - A.y;
-      const distPx = Math.hypot(dx, dy);
-      const km = Math.max(0.3, +(distPx / 185).toFixed(1));
-      const carMins = Math.max(3, Math.round(km * 3.8 + 2));
-      const walkMins = Math.round(km * 13);
-      const estTaxi = Math.max(10, Math.round(9 + km * 2.5));
+      // Station to Station -> Subway route
+      if (a.type === 'station' && b.type === 'station') {
+        const sharedLine = (a.lines || []).find(l => (b.lines || []).includes(l));
+        const lineColor = sharedLine === 'G1' ? '#65a30d' : (sharedLine === 'G2' ? '#1e3a8a' : (sharedLine === 'G3' ? '#ef4444' : '#0284c7'));
+        let pts = [[a.x, a.y]];
+        if (!sharedLine) {
+          // Route via Penshuichi -> West Yan'an Rd interchange
+          const p = SIM_GUIYANG_NODES.penshuichi_stn;
+          const y = SIM_GUIYANG_NODES.yanan_stn;
+          if (a.lines.includes('G1') && b.lines.includes('G3')) {
+            pts.push([p.x, p.y], [y.x, y.y]);
+          } else if (a.lines.includes('G3') && b.lines.includes('G1')) {
+            pts.push([y.x, y.y], [p.x, p.y]);
+          }
+        }
+        pts.push([b.x, b.y]);
+        const dStr = pts.map((pt, i) => (i === 0 ? 'M ' : 'L ') + pt[0] + ' ' + pt[1]).join(' ');
+        const midPt = pts[Math.floor(pts.length / 2)];
+        const fare = sharedLine ? 2 : 3;
+        const mins = sharedLine ? 8 : 16;
+        return {
+          mode: 'metro',
+          icon: '🚇',
+          color: lineColor,
+          path: dStr,
+          midX: (pts[0][0] + midPt[0]) / 2,
+          midY: (pts[0][1] + midPt[1]) / 2,
+          label: '🚇 รถไฟฟ้า ' + (sharedLine ? sharedLine.replace('G', 'Line ') : 'เปลี่ยนสาย') + ' • ~' + mins + ' นาที • ¥' + fare + '/คน'
+        };
+      }
 
-      // Create realistic road elbow waypoint along grid
-      const wpX = Math.abs(dx) > Math.abs(dy) ? (A.x + dx * 0.65) : A.x;
-      const wpY = Math.abs(dx) > Math.abs(dy) ? A.y : (A.y + dy * 0.65);
-      const pts = [[A.x, A.y], [wpX, wpY], [B.x, B.y]];
+      // Otherwise -> Car road route
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const distKm = Math.max(0.4, +(Math.hypot(dx, dy) / 115).toFixed(1));
+      const carMins = Math.max(3, Math.round(distKm * 3.8));
+      const walkMins = Math.max(6, Math.round(distKm * 15));
+      const midX = (a.x + b.x) / 2;
+      const midY = (a.y + b.y) / 2 - 14;
       return {
         mode: 'car',
-        points: pts,
-        mid: [wpX, wpY],
-        summary: '🚗 รถยนต์/ถนน ~' + km + ' กม. • ~' + carMins + ' นาที (~¥' + estTaxi + '/คัน)' + (km <= 1.2 ? ' • หรือเดิน ~' + walkMins + ' นาที' : ''),
-        detail: 'เส้นทางถนนจาก ' + A.label + ' ไป ' + B.label
+        icon: '🚗',
+        color: '#ea580c',
+        path: 'M ' + a.x + ' ' + a.y + ' Q ' + midX + ' ' + midY + ' ' + b.x + ' ' + b.y,
+        midX: midX,
+        midY: midY,
+        label: '🚗 รถยนต์ ~' + distKm + ' กม. • ~' + carMins + ' นาที | 🚶 เดิน ~' + walkMins + ' นาที'
       };
     }
 
-    function renderSimMap() {
+    function renderSimAll() {
+      renderSimMapSVG();
+      renderSimSelectedCard();
+      renderSimStopsAndLegs();
+    }
+
+    function renderSimMapSVG() {
       const wrap = document.getElementById('simMapSvgWrap');
       if (!wrap) return;
 
-      const W = 580, H = 650;
-      let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" class="bg-[#eef3f8] rounded-xl select-none">';
+      let svg = '<svg viewBox="0 0 640 640" width="640" height="640" xmlns="http://www.w3.org/2000/svg" class="bg-[#eef3f7] rounded-xl select-none">';
 
-      // 1. Subtle Park Greens (Hebin Park, Jiaxiu Riverside, Qianming area)
-      svg += '<ellipse cx="145" cy="368" rx="48" ry="34" fill="#d1fae5" opacity="0.85"/>';
-      svg += '<ellipse cx="520" cy="382" rx="34" ry="44" fill="#d1fae5" opacity="0.8"/>';
-      svg += '<ellipse cx="420" cy="340" rx="22" ry="18" fill="#d1fae5" opacity="0.75"/>';
+      // Green park zones
+      svg += '<ellipse cx="145" cy="395" rx="52" ry="34" fill="#d1fae5" opacity="0.85"/>';
+      svg += '<ellipse cx="495" cy="378" rx="34" ry="26" fill="#d1fae5" opacity="0.85"/>';
+      svg += '<ellipse cx="555" cy="485" rx="46" ry="34" fill="#d1fae5" opacity="0.7"/>';
 
-      // 2. Nanming River (Nanming He) matching Amap screenshots
-      svg += '<path d="M 55 415 Q 155 422 218 408 Q 252 396 248 340 Q 245 292 276 286 Q 318 282 355 348 Q 388 386 438 348 Q 475 316 502 326 Q 528 345 516 420 Q 505 478 525 505 Q 555 520 578 492" fill="none" stroke="#7dd3fc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>';
-      svg += '<text x="348" y="346" fill="#0369a1" font-size="10" font-weight="700" opacity="0.7" transform="rotate(34 348 346)">Nanming He</text>';
+      // Nanming River (Blue winding river matching Amap screenshot)
+      svg += '<path d="M 10 430 Q 110 432 165 412 Q 210 392 225 352 Q 260 325 320 355 Q 375 385 435 352 Q 490 325 520 385 Q 535 455 510 515 Q 545 550 630 515" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>';
 
-      // 3. Major Simulated Road Network (clean light grey/white roads, no extra POI clutter)
-      svg += '<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">';
-      // Yan'an Rd (E-W top)
-      svg += '<path d="M 20 148 L 118 118 L 255 82 L 560 15" stroke-width="10"/>';
-      // Zhonghua Rd -> Zunyi Rd (N-S spine)
-      svg += '<path d="M 248 15 L 255 82 L 242 222 L 230 368 L 196 475 L 168 542 L 152 635" stroke-width="11"/>';
-      // Zhengxin / Minsheng inner streets
-      svg += '<path d="M 255 82 L 350 186 L 352 285 L 415 315" stroke-width="7"/>';
-      svg += '<path d="M 242 222 L 350 186 L 432 182 L 560 175" stroke-width="8"/>';
-      // Xihu Rd / Xinhua Rd / Jiaxiu -> Yihua -> Qingyun
-      svg += '<path d="M 242 295 L 448 275 L 488 318 L 468 378 L 482 472 L 540 545" stroke-width="8"/>';
-      // Qingyun Rd (W-E)
-      svg += '<path d="M 20 432 L 230 435 L 425 472 L 565 510" stroke-width="8"/>';
-      // Jiefang Rd (South E-W)
-      svg += '<path d="M 20 578 L 168 542 L 340 562 L 565 538" stroke-width="10"/>';
-      // Huaguoyuan St (West N-S)
-      svg += '<path d="M 118 20 L 118 118 L 118 382 L 82 438 L 118 565" stroke-width="9"/>';
+      // Main Road Network (Grey roads)
+      svg += '<g stroke="#cbd5e1" stroke-width="6" fill="none" stroke-linecap="round">';
+      svg += '<path d="M 60 170 L 580 95"/>'; // Yan'an Rd
+      svg += '<path d="M 245 40 L 238 245 L 232 382 L 205 588"/>'; // Zhonghua / Zunyi Rd
+      svg += '<path d="M 110 480 L 590 450"/>'; // Jiefang / Qingyun Rd
+      svg += '<path d="M 320 95 L 365 208 L 446 408 L 388 492"/>'; // Xinhua / Dianli
+      svg += '<path d="M 140 280 L 540 245"/>';
       svg += '</g>';
 
-      // Subtle road outlines
-      svg += '<g fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round">';
-      svg += '<path d="M 20 148 L 118 118 L 255 82 L 560 15"/>';
-      svg += '<path d="M 248 15 L 255 82 L 242 222 L 230 368 L 196 475 L 168 542 L 152 635"/>';
-      svg += '<path d="M 20 432 L 230 435 L 425 472 L 565 510"/>';
-      svg += '<path d="M 20 578 L 168 542 L 340 562 L 565 538"/>';
-      svg += '</g>';
+      // Metro Line 1 (Green), Line 2 (Navy), Line 3 (Red)
+      svg += '<path d="M 220 30 L 245 112 L 238 245 L 232 382 L 205 588 L 190 635" fill="none" stroke="#65a30d" stroke-width="4.5" opacity="0.82"/>';
+      svg += '<path d="M 15 182 L 118 152 L 245 112 L 590 35" fill="none" stroke="#1e3a8a" stroke-width="4.5" opacity="0.82"/>';
+      svg += '<path d="M 122 30 L 118 152 L 112 405 L 108 635" fill="none" stroke="#ef4444" stroke-width="4.5" opacity="0.82"/>';
 
-      // 4. Metro Routes in Official Colors (Line 1 Green, Line 2 Navy, Line 3 Red)
-      // Line 1 (Green)
-      svg += '<path d="M 246 12 L 255 82 L 242 222 L 230 368 L 204 598 L 198 642" fill="none" stroke="#65a30d" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>';
-      svg += '<rect x="184" y="316" width="38" height="15" rx="7" fill="#65a30d"/><text x="203" y="326.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">Line 1</text>';
-      // Line 2 (Navy)
-      svg += '<path d="M 12 150 L 118 118 L 255 82 L 568 18" fill="none" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>';
-      svg += '<rect x="166" y="76" width="38" height="15" rx="7" fill="#1e3a8a"/><text x="185" y="86.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">Line 2</text>';
-      // Line 3 (Red)
-      svg += '<path d="M 118 12 L 118 118 L 118 382 L 118 640" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>';
-      svg += '<rect x="68" y="242" width="38" height="15" rx="7" fill="#ef4444"/><text x="87" y="252.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">Line 3</text>';
-
-      // 5. Simulated Multi-Stop Route Segments (Car vs Subway)
-      const legs = [];
+      // Active Multi-Stop Simulated Route Lines
       for (let i = 0; i < simStops.length - 1; i++) {
         const seg = getSimSegmentRoute(simStops[i], simStops[i + 1]);
         if (!seg) continue;
-        legs.push({ from: simStops[i], to: simStops[i + 1], seg: seg, idx: i + 1 });
-        const dAttr = seg.points.map((p, k) => (k === 0 ? 'M ' : 'L ') + p[0] + ' ' + p[1]).join(' ');
-        if (seg.mode === 'metro') {
-          svg += '<path d="' + dAttr + '" fill="none" stroke="#059669" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"/>';
-          svg += '<path d="' + dAttr + '" fill="none" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" class="sim-route-metro"/>';
-          // Subway badge on midpoint
-          svg += '<g transform="translate(' + seg.mid[0] + ',' + seg.mid[1] + ')">';
-          svg += '<rect x="-15" y="-12" width="30" height="22" rx="11" fill="#059669" stroke="#ffffff" stroke-width="2"/>';
-          svg += '<text x="0" y="3" text-anchor="middle" font-size="12">🚇</text>';
-          svg += '</g>';
-        } else {
-          svg += '<path d="' + dAttr + '" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>';
-          svg += '<path d="' + dAttr + '" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="sim-route-car"/>';
-          // Car badge on midpoint
-          svg += '<g transform="translate(' + seg.mid[0] + ',' + seg.mid[1] + ')">';
-          svg += '<rect x="-15" y="-12" width="30" height="22" rx="11" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>';
-          svg += '<text x="0" y="3" text-anchor="middle" font-size="12">🚗</text>';
-          svg += '</g>';
-        }
+        const cls = seg.mode === 'metro' ? 'sim-route-metro' : 'sim-route-car';
+        svg += '<path d="' + seg.path + '" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.9"/>';
+        svg += '<path class="' + cls + '" d="' + seg.path + '" fill="none" stroke="' + seg.color + '" stroke-width="5" stroke-linecap="round"/>';
+        svg += '<g transform="translate(' + seg.midX + ',' + seg.midY + ')">';
+        svg += '<circle r="13" fill="#ffffff" stroke="' + seg.color + '" stroke-width="2.2"/>';
+        svg += '<text x="0" y="4.5" text-anchor="middle" font-size="12">' + seg.icon + '</text>';
+        svg += '</g>';
       }
 
-      // 6. ONLY Star Icon Reachable Locations (Clickable!)
+      // Starred Reachable Locations (Only Starred Locations Show Text Labels)
       Object.values(SIM_GUIYANG_NODES).forEach(n => {
-        const isSel = n.id === simSelectedId;
-        const stopOrder = simStops.indexOf(n.id);
-        const inRoute = stopOrder !== -1;
+        const isSel = n.id === simSelectedNodeId;
+        const stopIdx = simStops.indexOf(n.id);
+        const inRoute = stopIdx !== -1;
 
-        svg += '<g onclick="selectSimNode(\'' + n.id + '\')" style="cursor:pointer;">';
+        svg += '<g onclick="selectSimNode(\'' + n.id + '\')" style="cursor:pointer">';
         if (isSel) {
-          svg += '<circle cx="' + n.x + '" cy="' + n.y + '" r="19" fill="#38bdf8" opacity="0.28"/>';
+          svg += '<circle cx="' + n.x + '" cy="' + n.y + '" r="17" fill="#facc15" opacity="0.32"/>';
         }
-        // Star icon marker (gold star inside soft halo)
-        svg += '<circle cx="' + n.x + '" cy="' + n.y + '" r="12" fill="' + (isSel ? '#0f172a' : (inRoute ? '#fef3c7' : '#ffffff')) + '" stroke="' + (inRoute ? '#f59e0b' : '#eab308') + '" stroke-width="' + (isSel ? '2.5' : '2') + '"/>';
-        svg += '<text x="' + n.x + '" y="' + (n.y + 4.5) + '" text-anchor="middle" font-size="13">⭐</text>';
-
-        // Sequence number pill if included in route
-        if (inRoute) {
-          svg += '<circle cx="' + (n.x + 11) + '" cy="' + (n.y - 10) + '" r="8" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>';
-          svg += '<text x="' + (n.x + 11) + '" y="' + (n.y - 7) + '" text-anchor="middle" fill="#fde047" font-size="9" font-weight="900">' + (stopOrder + 1) + '</text>';
-        }
-
-        // Clean text label ONLY for Star locations
-        const labelY = n.y + 24;
-        svg += '<text x="' + n.x + '" y="' + labelY + '" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" font-size="10.5" font-weight="800">' + esc(n.label) + '</text>';
-        svg += '<text x="' + n.x + '" y="' + labelY + '" text-anchor="middle" fill="' + (isSel ? '#0369a1' : '#0f172a') + '" font-size="10.5" font-weight="800">' + esc(n.label) + '</text>';
-        svg += '<text x="' + n.x + '" y="' + (labelY + 11) + '" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700">' + esc(n.sub) + '</text>';
+        // Star icon marker
+        svg += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (isSel ? 11.5 : 9.5) + '" fill="' + (inRoute ? '#0f172a' : '#f59e0b') + '" stroke="#ffffff" stroke-width="2"/>';
+        svg += '<text x="' + n.x + '" y="' + (n.y + 4) + '" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="900">' + (inRoute ? (stopIdx + 1) : '★') + '</text>';
+        // Label pill
+        svg += '<text x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly) + '" text-anchor="' + n.anchor + '" fill="#0f172a" font-size="10.5" font-weight="800" stroke="#ffffff" stroke-width="3" paint-order="stroke">' + esc(n.name) + '</text>';
         svg += '</g>';
       });
 
       svg += '</svg>';
       wrap.innerHTML = svg;
+    }
 
-      // Render Selected Location Inspector Card
-      const sel = SIM_GUIYANG_NODES[simSelectedId];
-      const selCard = document.getElementById('simSelectedCard');
-      if (selCard && sel) {
-        const hasLoc = sel.locId && LOCATIONS[sel.locId];
-        selCard.innerHTML =
-          '<div class="space-y-2">' +
-            '<div class="flex items-start justify-between gap-2">' +
-              '<div class="min-w-0">' +
-                '<div class="text-xs font-extrabold text-amber-600">' + (sel.isStation ? '🚇 สถานีรถไฟฟ้า (Metro Station)' : '⭐ สถานที่เป้าหมาย') + '</div>' +
-                '<div class="text-sm font-black text-[#0f172a]">' + esc(sel.label) + ' <span class="text-sky-800 font-bold">(' + esc(sel.zh) + ')</span></div>' +
-                '<div class="text-[11px] font-bold text-emerald-700">📍 สถานีใกล้สุด: ' + esc(sel.closest) + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/80">' + esc(sel.desc) + '</div>' +
-            '<div class="flex flex-wrap items-center gap-1.5">' +
-              '<button type="button" onclick="addSimStop(\'' + sel.id + '\')" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-extrabold active:scale-95 transition">+ เพิ่มเข้าเส้นทาง</button>' +
-              (hasLoc ? getMapBtnHTML(sel.locId, true) : '') +
-              (hasLoc ? '<button type="button" onclick="openTaxiCard(\'' + sel.locId + '\')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f172a] text-xs font-extrabold active:scale-95">🚕 Taxi</button>' : '') +
-            '</div>' +
-          '</div>';
-      }
+    function renderSimSelectedCard() {
+      const box = document.getElementById('simSelectedCard');
+      const n = SIM_GUIYANG_NODES[simSelectedNodeId];
+      if (!box || !n) return;
+      box.innerHTML =
+        '<div class="flex items-start justify-between gap-2">' +
+          '<div class="min-w-0">' +
+            '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold mb-1 ' + (n.type === 'station' ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900') + '">' +
+              (n.type === 'station' ? '🚇 สถานีรถไฟฟ้า' : '⭐ สถานที่สำคัญ') +
+            '</span>' +
+            '<div class="text-sm font-black text-[#0f172a]">' + esc(n.name) + '</div>' +
+            '<div class="text-xs font-bold text-sky-800">' + esc(n.zh) + '</div>' +
+          '</div>' +
+          '<button type="button" onclick="addSimStop(\'' + n.id + '\')" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-extrabold shrink-0 active:scale-95 transition">+ เพิ่มเข้าเส้นทาง</button>' +
+        '</div>' +
+        '<div class="mt-2 space-y-1 text-xs">' +
+          '<div class="font-bold text-emerald-800">📍 ' + esc(n.closest) + '</div>' +
+          '<div class="text-slate-600 bg-slate-50 rounded-xl p-2 border border-slate-200 leading-relaxed">💡 ' + esc(n.desc) + '</div>' +
+        '</div>' +
+        (n.locId && LOCATIONS[n.locId] ? '<div class="flex gap-2 mt-2">' + getMapBtnHTML(n.locId, true) + '<button type="button" onclick="openTaxiCard(\'' + n.locId + '\')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-[#0f172a] text-xs font-extrabold">🚕 Taxi</button></div>' : '');
+    }
 
-      // Render Multi-Stop Chips & Leg Breakdown
-      const countEl = document.getElementById('simStopCount');
-      if (countEl) countEl.textContent = String(simStops.length);
+    function renderSimStopsAndLegs() {
+      const cntEl = document.getElementById('simStopCount');
+      const bar = document.getElementById('simStopsBar');
+      const legs = document.getElementById('simLegsList');
+      if (cntEl) cntEl.textContent = String(simStops.length);
 
-      const stopsBar = document.getElementById('simStopsBar');
-      if (stopsBar) {
+      if (bar) {
         if (simStops.length === 0) {
-          stopsBar.innerHTML = '<div class="text-xs text-slate-400">แตะ ⭐ บนแผนที่แล้วกด "+ เพิ่มเข้าเส้นทาง" เพื่อเริ่มจำลองเส้นทาง</div>';
+          bar.innerHTML = '<span class="text-xs text-slate-400">ยังไม่มีจุดเดินทาง แตะ ⭐ บนแผนที่แล้วกด "+ เพิ่มเข้าเส้นทาง"</span>';
         } else {
-          stopsBar.innerHTML = simStops.map((sid, idx) => {
-            const nd = SIM_GUIYANG_NODES[sid];
+          bar.innerHTML = simStops.map((id, idx) => {
+            const n = SIM_GUIYANG_NODES[id];
             return (
-              (idx > 0 ? '<span class="text-slate-400 text-xs font-black">→</span>' : '') +
-              '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-extrabold text-[#0f172a]">' +
+              '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-extrabold text-[#0f172a]">' +
                 '<span class="w-4 h-4 rounded-full bg-[#0f172a] text-amber-300 text-[10px] inline-flex items-center justify-center">' + (idx + 1) + '</span>' +
-                esc(nd ? nd.label : sid) +
-                '<button type="button" onclick="removeSimStop(' + idx + ')" class="text-rose-500 hover:text-rose-700 ml-0.5 font-black">×</button>' +
-              '</span>'
+                esc(n ? n.name : id) +
+                '<button type="button" onclick="removeSimStop(' + idx + ')" class="text-rose-500 ml-0.5">✕</button>' +
+              '</span>' +
+              (idx < simStops.length - 1 ? '<span class="text-slate-400 text-xs font-bold">→</span>' : '')
             );
           }).join('');
         }
       }
 
-      const legsList = document.getElementById('simLegsList');
-      if (legsList) {
-        if (legs.length === 0) {
-          legsList.innerHTML = '<div class="text-[11px] text-slate-500 bg-slate-50 rounded-xl p-2.5 border border-slate-200">เลือกอย่างน้อย 2 จุด เพื่อแสดงเส้นทาง 🚗 รถยนต์ หรือ 🚇 รถไฟฟ้าอัตโนมัติ</div>';
+      if (legs) {
+        if (simStops.length < 2) {
+          legs.innerHTML = '';
         } else {
-          legsList.innerHTML = legs.map(item => {
-            const isM = item.seg.mode === 'metro';
-            return (
-              '<div class="rounded-xl p-2.5 border ' + (isM ? 'bg-emerald-50/70 border-emerald-200' : 'bg-orange-50/70 border-orange-200') + ' space-y-0.5">' +
-                '<div class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#0f172a]">' +
-                  '<span>ขาที่ ' + item.idx + ': ' + esc(SIM_GUIYANG_NODES[item.from].label) + ' → ' + esc(SIM_GUIYANG_NODES[item.to].label) + '</span>' +
-                  '<span class="px-2 py-0.5 rounded-full text-[10px] ' + (isM ? 'bg-emerald-600 text-white' : 'bg-orange-600 text-white') + '">' + (isM ? '🚇 รถไฟฟ้า' : '🚗 รถยนต์/ถนน') + '</span>' +
-                '</div>' +
-                '<div class="text-xs font-bold ' + (isM ? 'text-emerald-900' : 'text-orange-900') + '">' + esc(item.seg.summary) + '</div>' +
-                '<div class="text-[11px] text-slate-600">' + esc(item.seg.detail) + '</div>' +
-              '</div>'
-            );
-          }).join('');
+          let html = '';
+          for (let i = 0; i < simStops.length - 1; i++) {
+            const a = SIM_GUIYANG_NODES[simStops[i]];
+            const b = SIM_GUIYANG_NODES[simStops[i + 1]];
+            const seg = getSimSegmentRoute(simStops[i], simStops[i + 1]);
+            if (!a || !b || !seg) continue;
+            html +=
+              '<div class="rounded-xl p-2.5 border ' + (seg.mode === 'metro' ? 'bg-emerald-50/70 border-emerald-200' : 'bg-orange-50/70 border-orange-200') + ' text-xs space-y-0.5">' +
+                '<div class="font-extrabold text-[#0f172a]">' + (i + 1) + '. ' + esc(a.name) + ' → ' + esc(b.name) + '</div>' +
+                '<div class="font-bold ' + (seg.mode === 'metro' ? 'text-emerald-900' : 'text-orange-900') + '">' + esc(seg.label) + '</div>' +
+              '</div>';
+          }
+          legs.innerHTML = html;
         }
       }
     }
 
     /* =========================================================================
-       13. SAFE GITHUB PAGES AUTO-UPDATE & INITIALIZATION
+       14. HOME SCREEN AUTO-UPDATER (CONTENT HASH + CACHE BUSTING)
        ========================================================================= */
     function hashString(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
         h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
+        h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
       }
-      return (h >>> 0).toString(36) + '_' + str.length;
+      return (h >>> 0).toString(16);
     }
 
-    let isCheckingUpdate = false;
     async function checkGitHubAutoUpdate() {
-      if (isCheckingUpdate) return;
       try {
-        if (!/^https?:$/i.test(location.protocol) || !location.hostname || location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
-        isCheckingUpdate = true;
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
         const cleanUrl = location.origin + location.pathname;
-        const res = await fetch(cleanUrl + '?nocache=' + Date.now(), {
+        const res = await fetch(cleanUrl + '?_upd=' + Date.now(), {
           cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
+          headers: { 'Cache-Control': 'no-cache' }
         });
         if (!res.ok) return;
-        const text = await res.text();
-        if (!text || text.length < 500) return;
-
-        const newHash = hashString(text);
-        const prevHash = localStorage.getItem('ct26_html_hash');
-
-        if (!prevHash) {
-          localStorage.setItem('ct26_html_hash', newHash);
+        const html = await res.text();
+        if (!html || html.length < 1000) return;
+        const newHash = hashString(html);
+        const savedHash = localStorage.getItem('ct26_page_hash');
+        if (!savedHash) {
+          localStorage.setItem('ct26_page_hash', newHash);
           return;
         }
-
-        if (prevHash !== newHash) {
-          if (sessionStorage.getItem('ct26_reloaded_hash') === newHash) {
-            localStorage.setItem('ct26_html_hash', newHash);
-            return;
+        if (savedHash !== newHash) {
+          localStorage.setItem('ct26_page_hash', newHash);
+          const lastReload = parseInt(sessionStorage.getItem('ct26_reloaded_at') || '0', 10);
+          if (Date.now() - lastReload > 15000) {
+            sessionStorage.setItem('ct26_reloaded_at', String(Date.now()));
+            showToast('🔄 พบแผนเที่ยวเวอร์ชันใหม่ กำลังอัปเดต...');
+            setTimeout(() => {
+              window.location.replace(cleanUrl + '?v=' + Date.now());
+            }, 600);
           }
-          localStorage.setItem('ct26_html_hash', newHash);
-          sessionStorage.setItem('ct26_reloaded_hash', newHash);
-          if (typeof caches !== 'undefined' && caches.keys) {
-            try {
-              const keys = await caches.keys();
-              await Promise.all(keys.map(k => caches.delete(k)));
-            } catch (e) {}
-          }
-          showToast('🔄 พบอัปเดตใหม่ กำลังโหลดเวอร์ชันล่าสุด...');
-          setTimeout(() => {
-            window.location.replace(cleanUrl + '?v=' + Date.now());
-          }, 450);
         }
-      } catch (e) {
-      } finally {
-        isCheckingUpdate = false;
-      }
+      } catch (e) {}
     }
 
+    /* =========================================================================
+       15. INITIALIZATION
+       ========================================================================= */
     document.addEventListener('DOMContentLoaded', () => {
-      loadFontSize();
-      loadCachedRate();
-      loadPackingState();
-
-      // Render Initial Views
-      switchTab('plan');
-      setCarouselScope('day');
-      selectDay(0);
-      renderPackingList();
-      renderBookings();
-      updateHeaderWeatherPill();
-      updateIntroLiveDisplay();
-
-      // Fetch Live Exchange Rate, Weather & Check for Home Screen App Updates Immediately
-      fetchLiveExchangeRate(false);
-      fetchAllWeather(false);
-      checkGitHubAutoUpdate();
-
-      // Periodic 5-minute exchange rate auto-refresh & Home Screen resume update checks
-      setInterval(() => fetchLiveExchangeRate(false), 300000);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          fetchLiveExchangeRate(false);
-          checkGitHubAutoUpdate();
-        }
-      });
-      window.addEventListener('pageshow', (ev) => {
-        if (ev.persisted) {
-          fetchLiveExchangeRate(false);
-          checkGitHubAutoUpdate();
-        }
-      });
-      window.addEventListener('focus', () => {
+      try {
+        loadFontSize();
+        loadCachedRate();
+        loadPackingState();
+        switchTab('plan');
+        setCarouselScope('day');
+        selectDay(0);
+        fetchLiveExchangeRate(false);
+        fetchAllWeather(false);
         checkGitHubAutoUpdate();
-      });
+      } catch (e) {}
+    });
+
+    window.addEventListener('pageshow', () => checkGitHubAutoUpdate());
+    window.addEventListener('focus', () => checkGitHubAutoUpdate());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkGitHubAutoUpdate();
     });
   </script>
 </body>
