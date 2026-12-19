@@ -666,7 +666,10 @@
           </div>
         </div>
         <div id="carouselTrack" class="flex gap-3 overflow-x-auto no-scrollbar snap-x-mandatory pb-2"></div>
-        <div id="carouselDots" class="flex items-center justify-center gap-1.5"></div>
+        <div class="flex justify-center">
+          <div id="carouselDots" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full select-none touch-none cursor-pointer transition-all duration-150" aria-label="จุดเปลี่ยนการ์ดสถานที่ (กดค้างและลากเพื่อเลื่อนเร็ว)"></div>
+        </div>
+        <label id="hapticSwitchLabel" class="sr-only" aria-hidden="true"><input id="hapticSwitchInput" type="checkbox" switch /></label>
       </div>
 
       <div class="space-y-2.5">
@@ -1936,7 +1939,141 @@
           '</div>'
         );
       }).join('');
-      dots.innerHTML = ids.map((_, idx) => '<span class="w-2 h-2 rounded-full ' + (idx === 0 ? 'bg-[#0f172a] w-5' : 'bg-slate-300') + ' transition-all"></span>').join('');
+      carouselCount = ids.length;
+      carouselActiveIdx = 0;
+      track.scrollLeft = 0;
+      dots.innerHTML = ids.map((_, idx) =>
+        '<span data-dot-idx="' + idx + '" class="h-2 rounded-full pointer-events-none transition-all duration-200 ' +
+        (idx === 0 ? 'bg-[#0f172a] w-5' : 'bg-slate-300 w-2') + '"></span>'
+      ).join('');
+    }
+
+    let carouselCount = 0;
+    let carouselActiveIdx = 0;
+    let carouselIsScrubbing = false;
+    let carouselScrollRaf = null;
+    let carouselControlsReady = false;
+
+    function triggerHaptic(ms) {
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(ms || 8);
+        }
+      } catch (e) {}
+      try {
+        // Native iOS 17.4+ Taptic Engine subtle tick via switch input
+        const lbl = document.getElementById('hapticSwitchLabel');
+        if (lbl) lbl.click();
+      } catch (e) {}
+    }
+
+    function setCarouselDotActive(idx, withHaptic) {
+      if (carouselCount <= 0) return;
+      const clamped = Math.max(0, Math.min(carouselCount - 1, idx));
+      if (clamped === carouselActiveIdx) return;
+      carouselActiveIdx = clamped;
+      const dots = document.getElementById('carouselDots');
+      if (dots) {
+        const spans = dots.children;
+        for (let i = 0; i < spans.length; i++) {
+          spans[i].className = 'h-2 rounded-full pointer-events-none transition-all duration-200 ' +
+            (i === clamped ? 'bg-[#0f172a] w-5' : 'bg-slate-300 w-2');
+        }
+      }
+      if (withHaptic) triggerHaptic(6);
+    }
+
+    function scrollCarouselToIdx(idx, smooth) {
+      const track = document.getElementById('carouselTrack');
+      if (!track || !track.children.length) return;
+      const clamped = Math.max(0, Math.min(track.children.length - 1, idx));
+      const card = track.children[clamped];
+      if (!card) return;
+      const targetLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+      track.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+    }
+
+    function syncCarouselDotFromScroll() {
+      if (carouselIsScrubbing) return;
+      const track = document.getElementById('carouselTrack');
+      if (!track || !track.children.length) return;
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < track.children.length; i++) {
+        const card = track.children[i];
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - center);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      setCarouselDotActive(bestIdx, false);
+    }
+
+    function setupCarouselControls() {
+      if (carouselControlsReady) return;
+      const track = document.getElementById('carouselTrack');
+      const dots = document.getElementById('carouselDots');
+      if (!track || !dots) return;
+      carouselControlsReady = true;
+
+      // Sync dots while swiping carousel cards
+      track.addEventListener('scroll', () => {
+        if (carouselIsScrubbing) return;
+        if (carouselScrollRaf) cancelAnimationFrame(carouselScrollRaf);
+        carouselScrollRaf = requestAnimationFrame(syncCarouselDotFromScroll);
+      }, { passive: true });
+
+      function getIdxFromClientX(clientX) {
+        if (carouselCount <= 1) return 0;
+        const rect = dots.getBoundingClientRect();
+        const pad = 10;
+        const usableW = Math.max(1, rect.width - pad * 2);
+        const ratio = Math.max(0, Math.min(1, (clientX - (rect.left + pad)) / usableW));
+        return Math.round(ratio * (carouselCount - 1));
+      }
+
+      function startScrub(e) {
+        if (carouselCount <= 1) return;
+        carouselIsScrubbing = true;
+        try { if (e.pointerId !== undefined && dots.setPointerCapture) dots.setPointerCapture(e.pointerId); } catch (err) {}
+        dots.classList.add('bg-slate-200/90', 'shadow-inner', 'scale-105');
+        track.classList.remove('snap-x-mandatory');
+        const idx = getIdxFromClientX(e.clientX);
+        const changed = idx !== carouselActiveIdx;
+        setCarouselDotActive(idx, false);
+        scrollCarouselToIdx(idx, false);
+        triggerHaptic(changed ? 10 : 6);
+      }
+
+      function moveScrub(e) {
+        if (!carouselIsScrubbing) return;
+        if (e.cancelable) e.preventDefault();
+        const idx = getIdxFromClientX(e.clientX);
+        if (idx !== carouselActiveIdx) {
+          setCarouselDotActive(idx, true);
+          scrollCarouselToIdx(idx, false);
+        }
+      }
+
+      function endScrub(e) {
+        if (!carouselIsScrubbing) return;
+        carouselIsScrubbing = false;
+        try { if (e && e.pointerId !== undefined && dots.releasePointerCapture) dots.releasePointerCapture(e.pointerId); } catch (err) {}
+        dots.classList.remove('bg-slate-200/90', 'shadow-inner', 'scale-105');
+        track.classList.add('snap-x-mandatory');
+        scrollCarouselToIdx(carouselActiveIdx, true);
+      }
+
+      dots.addEventListener('pointerdown', startScrub);
+      dots.addEventListener('pointermove', moveScrub);
+      dots.addEventListener('pointerup', endScrub);
+      dots.addEventListener('pointercancel', endScrub);
     }
 
     function renderTimeline() {
@@ -3269,7 +3406,6 @@
                   '</div>' +
                   '<div class="min-w-0 flex-1 leading-snug">' +
                     '<div class="text-xs font-extrabold text-[#0f172a] truncate">' + esc(d.descEn || d.label) + '</div>' +
-                    '<div class="text-[11px] text-slate-500 truncate">🌙 ' + esc(d.nightEn || d.label) + '</div>' +
                   '</div>' +
                   '<div class="shrink-0 flex flex-col items-end gap-0.5">' +
                     '<span class="text-xs font-bold text-sky-700">💧 ' + d.rainProb + '%</span>' +
@@ -3306,6 +3442,7 @@
                         '<div class="text-xs font-black text-[#0f172a]">🌅 ' + esc(d.sunrise) + ' • 🌇 ' + esc(d.sunset) + '</div>' +
                       '</div>' +
                     '</div>' +
+                    '<div class="text-[11px] font-semibold text-indigo-900 bg-indigo-50/70 rounded-xl px-3 py-2 border border-indigo-200/80">🌙 ' + esc(d.nightEn || d.label) + '</div>' +
                     '<div class="text-[11px] font-semibold text-slate-700 bg-white rounded-xl px-3 py-2 border border-slate-200">' + esc(getWearTip(d.feelsMin, d.rainProb)) + '</div>' +
                   '</div>'
                 ) : '') +
@@ -4333,6 +4470,7 @@
         loadCachedRate();
         loadPackingState();
         switchTab('plan');
+        setupCarouselControls();
         setCarouselScope('day');
         selectDay(0);
         fetchLiveExchangeRate(false);
