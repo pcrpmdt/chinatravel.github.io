@@ -929,47 +929,53 @@
           <div id="weatherRefLinks" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
-          <div class="text-xs font-extrabold text-slate-600">✨ ทดสอบอนิเมชั่นสภาพอากาศ (6 แบบ)</div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="previewWeatherAnim('sunny','แดดจัด')" class="py-1.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-900 active:scale-95">☀️ แดดจัด</button>
-            <button type="button" onclick="previewWeatherAnim('cloudy','มีเมฆ')" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-800 active:scale-95">☁️ มีเมฆ</button>
-            <button type="button" onclick="previewWeatherAnim('fog','หมอก')" class="py-1.5 px-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-900 active:scale-95">🌫️ หมอก</button>
-            <button type="button" onclick="previewWeatherAnim('rain','ฝน')" class="py-1.5 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-900 active:scale-95">🌧️ ฝน</button>
-            <button type="button" onclick="previewWeatherAnim('snow','หิมะ')" class="py-1.5 px-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-bold text-blue-900 active:scale-95">❄️ หิมะ</button>
-            <button type="button" onclick="previewWeatherAnim('wind','ลม')" class="py-1.5 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900 active:scale-95">🌬️ ลม</button>
-          </div>
-        </div>
+
       </div>
     </div>
   </div>
 
-  <!-- ==================== 8. 180-ITEM OFFLINE SMART ASSISTANT MODAL ==================== -->
+  <!-- ==================== 8. OFFLINE KEYWORD CHAT ASSISTANT MODAL ==================== -->
   <div id="assistantModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) hideModal('assistantModal')">
     <div class="bg-white w-full max-w-lg h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="p-3.5 bg-gradient-to-r from-[#0f172a] via-indigo-950 to-sky-900 text-white flex items-center justify-between gap-2">
+      <div class="p-3.5 bg-gradient-to-r from-[#0f172a] via-indigo-950 to-sky-900 text-white flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-2xl">🤖</span>
           <div class="min-w-0">
-            <h3 class="text-sm font-extrabold">คู่มือ &amp; ประโยคจีน 180 ข้อ (ออฟไลน์ 100%)</h3>
-            <p class="text-[11px] text-sky-200">ค้นหาได้ทั้ง ไทย / จีน / พินอิน • โชว์จอใหญ่ให้คนจีนอ่านได้</p>
+            <h3 class="text-sm font-extrabold">คู่มือถาม-ตอบ (แชทออฟไลน์)</h3>
+            <p class="text-[11px] text-sky-200">พิมพ์คีย์เวิร์ดหรือคำถาม เพื่อรับคำตอบทันที • ใช้ได้แม้ไม่มีเน็ต</p>
           </div>
         </div>
-        <button type="button" onclick="hideModal('assistantModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-extrabold shrink-0">✕</button>
-      </div>
-
-      <div class="p-2.5 bg-white border-b border-slate-200 space-y-2">
-        <div class="relative">
-          <input id="qaSearchInput" type="text" oninput="renderQAList()"
-                 placeholder="🔍 ค้นหา เช่น ไม่เผ็ด, ห้องน้ำ, Didi, รถไฟ, 5 ท่าน..."
-                 class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl pl-3 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400" />
-          <button type="button" onclick="clearQASearch()" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-extrabold px-1.5 py-1">✕</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="resetQAChat()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-extrabold active:scale-95">ล้างแชท</button>
+          <button type="button" onclick="hideModal('assistantModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-extrabold">✕</button>
         </div>
-        <div id="qaCategoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
-      <div id="qaCountBar" class="px-3 py-1.5 bg-slate-100/80 text-[11px] font-bold text-slate-600 border-b border-slate-200"></div>
-      <div id="qaListContainer" class="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50"></div>
+      <!-- Important Quick Keywords Bar (Compact) -->
+      <div class="px-3 py-2 bg-white border-b border-slate-200 shrink-0">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[10px] font-extrabold text-slate-400 shrink-0">คีย์เวิร์ดสำคัญ:</span>
+          <button type="button" onclick="askQAKeyword('รหัสจอง')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[11px] font-extrabold text-sky-900 active:scale-95">รหัสจอง</button>
+          <button type="button" onclick="askQAKeyword('ไม่เผ็ด')" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-extrabold text-rose-900 active:scale-95">ไม่เผ็ด</button>
+          <button type="button" onclick="askQAKeyword('ห้องน้ำ')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[11px] font-extrabold text-slate-800 active:scale-95">ห้องน้ำ</button>
+          <button type="button" onclick="askQAKeyword('ชัตเติล')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-extrabold text-amber-900 active:scale-95">ชัตเติล</button>
+          <button type="button" onclick="askQAKeyword('ไฟลท์เช้า')" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[11px] font-extrabold text-indigo-900 active:scale-95">ไฟลท์เช้า</button>
+          <button type="button" onclick="askQAKeyword('พาวเวอร์แบงก์')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-extrabold text-emerald-900 active:scale-95">CCC</button>
+          <button type="button" onclick="askQAKeyword('5 ท่าน')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[11px] font-extrabold text-slate-800 active:scale-95">5 ท่าน</button>
+          <button type="button" onclick="askQAKeyword('ฉุกเฉิน')" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-extrabold text-rose-800 active:scale-95">ฉุกเฉิน</button>
+        </div>
+      </div>
+
+      <!-- Chat Messages Stream -->
+      <div id="qaChatMessages" class="flex-1 overflow-y-auto p-3 space-y-3 bg-slate-50"></div>
+
+      <!-- Chat Input Form -->
+      <form onsubmit="sendQAChat(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0" style="padding-bottom: max(10px, env(safe-area-inset-bottom, 10px));">
+        <input id="qaChatInput" type="text" autocomplete="off"
+               placeholder="พิมพ์คีย์เวิร์ด เช่น รหัสจอง, ไม่เผ็ด, รถไฟ, Didi, โชว์..."
+               class="flex-1 text-sm bg-slate-100 border border-slate-300 rounded-2xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:bg-white" />
+        <button type="submit" class="px-4 py-2.5 rounded-2xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shrink-0 active:scale-95 transition">ส่ง ➤</button>
+      </form>
     </div>
   </div>
 
@@ -1696,14 +1702,14 @@
     const DAYS_DATA = [
       {
         day: 1, dateShort: '29 ธ.ค.', dateFull: '29 ธ.ค. 2026', city: 'คุนหมิง', weatherCity: 'kunming',
-        routeSummary: 'กรุงเทพฯ ✈️ คุนหมิง (MU9642)',
-        hotel: 'Fumanjia LOFT (ใกล้สถานีคุนหมิงหนาน)',
+        routeSummary: 'กรุงเทพฯ ✈️ คุนหมิง',
+        hotel: 'Fumanjia LOFT',
         locIds: ['bkk', 'kmg', 'fumanjia'],
         events: [
           { time: '06:00', title: 'เช็กอินสนามบินสุวรรณภูมิ', transport: '🚗 รถส่วนตัว / Airport Rail Link (฿45)', locId: 'bkk', ref: '1622933310710340', note: 'เที่ยวบิน China Eastern MU9642 • เตรียมพาสปอร์ตและพาวเวอร์แบงก์ที่มีตรา CCC ชัดเจน' },
           {
             time: '08:30', title: 'เที่ยวบิน China Eastern MU9642', transport: '✈️ เครื่องบิน (เวลาจีนเร็วกว่าไทย +1 ชม.)', locId: 'kmg', ref: '1622933310710340',
-            transit: { icon: '✈️', from: 'กรุงเทพฯ (BKK)', to: 'คุนหมิง (KMG)', depart: '08:30', arrive: '11:55', duration: '2 ชม. 25 นาที' },
+            transit: { icon: '✈️', label: 'MU9642', from: 'กรุงเทพฯ (BKK)', to: 'คุนหมิง (KMG)', depart: '08:30', arrive: '11:55', duration: '2 ชม. 25 นาที' },
             note: 'ถึงสนามบินคุนหมิงฉางสุ่ย 11:55 น. • ผ่าน ตม. เปิดใช้งาน eSIM / Roaming และตรวจรับกระเป๋าให้ครบ 5 ท่าน'
           },
           { time: '13:00', title: 'นั่ง Metro ไปโรงแรม Fumanjia LOFT', transport: '🚇 Metro สาย 6 → สาย 4 (¥8/คน • ~65 นาที)', locId: 'fumanjia', ref: '1622932788244284', note: 'ขึ้นสาย 6 จาก Airport Center (机场中心) → เปลี่ยนสาย 4 ที่ Juhua (菊华) → ลง Kunming South Railway Station (昆明南火车站) แล้วเดินต่อ 8–10 นาที' },
@@ -1713,14 +1719,14 @@
       },
       {
         day: 2, dateShort: '30 ธ.ค.', dateFull: '30 ธ.ค. 2026', city: 'กุ้ยหยาง', weatherCity: 'guiyang',
-        routeSummary: 'คุนหมิงหนาน 🚄 กุ้ยหยางเป่ย (08:34 → 11:26)',
-        hotel: 'Yihua Yisu Hostel (เช็คอิน 12:00)',
+        routeSummary: 'คุนหมิงหนาน 🚄 กุ้ยหยางเป่ย',
+        hotel: 'Yihua Yisu Hostel',
         locIds: ['kmnan', 'gybei', 'yihua', 'hebin_stn', 'taiping', 'minsheng', 'jiaxiu'],
         events: [
           { time: '07:30', title: 'เช็กเอาต์ไปสถานีคุนหมิงหนาน', transport: '🚶 เดิน (~10 นาที) / 🚗 Didi (~5 นาที)', locId: 'kmnan', note: 'โรงแรมอยู่ใกล้สถานีมาก เผื่อเวลาสแกนกระเป๋าและตรวจพาสปอร์ต 1 ชม.' },
           {
             time: '08:34', title: 'รถไฟความเร็วสูง CRH (คุนหมิงหนาน → กุ้ยหยางเป่ย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿6,140.40)', locId: 'gybei', ref: '1622933417157102',
-            transit: { icon: '🚄', from: 'คุนหมิงหนาน', to: 'กุ้ยหยางเป่ย', depart: '08:34', arrive: '11:26', duration: '2 ชม. 52 นาที' },
+            transit: { icon: '🚄', label: 'CRH', from: 'คุนหมิงหนาน', to: 'กุ้ยหยางเป่ย', depart: '08:34', arrive: '11:26', duration: '2 ชม. 52 นาที' },
             note: 'ถึงสถานี Guiyangbei 11:26 น. เชื่อม Metro สาย 1 เข้าเมืองสะดวกมาก'
           },
           { time: '11:45', title: 'เข้าเช็กอิน Yihua Yisu Hostel & มื้อเที่ยง', transport: '🚇 Metro สาย 1 ลง Hebin Park (¥3) / 🚗 Didi 20–25 นาที', locId: 'yihua', ref: '1622932788614221', note: 'เช็คอิน 12:00 น. • ทานมื้อเที่ยงร้านใกล้ที่พัก พักเหนื่อยก่อนออกเที่ยวบ่าย' },
@@ -1734,12 +1740,12 @@
       },
       {
         day: 3, dateShort: '31 ธ.ค.', dateFull: '31 ธ.ค. 2026', city: 'อู่เจียงจ่าย', weatherCity: 'wujiangzhai',
-        routeSummary: 'กุ้ยหยางเป่ย 🚄 อู่เจียงจ่าย (คืนสิ้นปี 🎉)',
-        hotel: 'Wujiangzhai Yanbang Inn (ในหมู่บ้าน)',
+        routeSummary: 'กุ้ยหยางเป่ย 🚄 อู่เจียงจ่าย',
+        hotel: 'Wujiangzhai Yanbang Inn',
         locIds: ['gybei', 'wjzstation', 'yanbang'],
         events: [
           { time: '07:45', title: 'นั่ง Metro ไปสถานีกุ้ยหยางเป่ย', transport: '🚶 เดิน + 🚇 Metro สาย 1 (¥3/คน • ~28 นาที)', locId: 'gybei', note: 'ขึ้น Metro สาย 1 จาก West Zhongshan Rd. / Hebin Park → ตรงถึง Guiyangbei Station ไม่ต้องกลัวรถติด' },
-          { time: '09:02', title: 'รถไฟความเร็วสูง CRH (กุ้ยหยางเป่ย → อู่เจียงจ่าย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿1,244.65)', locId: 'wjzstation', ref: '1622933415425025', transit: { icon: '🚄', from: 'กุ้ยหยางเป่ย', to: 'อู่เจียงจ่าย', depart: '09:02', arrive: '09:39', duration: '37 นาที' }, note: 'ถึงสถานี Wujiangzhai 09:39 น. ออกหน้าสถานีขึ้นรถชัตเติลบัสอุทยาน ¥10/คน ได้เลย' },
+          { time: '09:02', title: 'รถไฟความเร็วสูง CRH (กุ้ยหยางเป่ย → อู่เจียงจ่าย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿1,244.65)', locId: 'wjzstation', ref: '1622933415425025', transit: { icon: '🚄', label: 'CRH', from: 'กุ้ยหยางเป่ย', to: 'อู่เจียงจ่าย', depart: '09:02', arrive: '09:39', duration: '37 นาที' }, note: 'ถึงสถานี Wujiangzhai 09:39 น. ออกหน้าสถานีขึ้นรถชัตเติลบัสอุทยาน ¥10/คน ได้เลย' },
           { time: '09:50', title: 'ต่อรถชัตเติลเข้าหมู่บ้าน & เช็กอิน', transport: '🚌 ชัตเติลบัสอุทยาน (¥10/คน • 20 นาที)', locId: 'yanbang', ref: '1622932788244284', note: 'ลงที่ West Gate เช็กอินฝากกระเป๋าให้เจ้าหน้าที่ส่งไป Yanbang Inn (ที่พักรวมค่าเข้าหมู่บ้านแล้ว)' },
           { time: '12:00', title: 'มื้อเที่ยง Linjiang Food Street', transport: '🚶 เดินในหมู่บ้าน', locId: 'yanbang', note: 'ชิมปลาต้มเปรี้ยวกุ้ยโจวและอาหารพื้นเมืองริมแม่น้ำอู่เจียง' },
           { time: '13:30', title: 'เดินชมบ้านไม้เตี้ยวเจี่ยวโหล & สะพานหิน', transport: '🚶 เดินในหมู่บ้าน', locId: 'yanbang', note: '• ไฮไลท์: บ้านไม้ริมน้ำสีมรกต, หอโคมไฟ, ชงชาเตาถ่านริมน้ำ' },
@@ -1749,14 +1755,14 @@
       },
       {
         day: 4, dateShort: '1 ม.ค.', dateFull: '1 ม.ค. 2027', city: 'กุ้ยหยาง', weatherCity: 'guiyang',
-        routeSummary: 'อู่เจียงจ่าย 🚄 กุ้ยหยางเป่ย (15:10 → 15:54)',
-        hotel: 'Yihua Yisu Hostel (คืนที่ 4)',
+        routeSummary: 'อู่เจียงจ่าย 🚄 กุ้ยหยางเป่ย',
+        hotel: 'Yihua Yisu Hostel',
         locIds: ['yanbang', 'wjzstation', 'gybei', 'yihua', 'mixc', 'whitepalace', 'qingyun'],
         events: [
           { time: '08:30', title: 'ล่องเรือพายไม้โบราณชมหมอกเช้า', transport: '🛶 เรือพายโบราณ (~¥60/คน)', locId: 'yanbang', note: 'บรรยากาศเช้าวันปีใหม่ หมอกลอยเหนือแม่น้ำสีมรกต ถ่ายรูปสวยมาก' },
           { time: '10:30', title: 'เดินเก็บตกคาเฟ่ & เช็กเอาต์', transport: '🚶 เดิน', locId: 'yanbang', note: 'ฝากกระเป๋าให้เจ้าหน้าที่ขนไปจุดรับ-ส่ง West Gate แล้วทานข้าวเที่ยง 12:00 ในหมู่บ้าน' },
           { time: '13:50', title: 'นั่งชัตเติลไปสถานีรถไฟอู่เจียงจ่าย', transport: '🚌 ชัตเติลบัสอุทยาน (¥10/คน • 20 นาที)', locId: 'wjzstation', note: 'ออกเดินทางจาก West Gate เผื่อเวลาถึงสถานีก่อนรถไฟออก ~50 นาที' },
-          { time: '15:10', title: 'รถไฟความเร็วสูง CRH (อู่เจียงจ่าย → กุ้ยหยางเป่ย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿1,245.25)', locId: 'gybei', ref: '1622933417500622', transit: { icon: '🚄', from: 'อู่เจียงจ่าย', to: 'กุ้ยหยางเป่ย', depart: '15:10', arrive: '15:54', duration: '44 นาที' }, note: 'ถึงสถานี Guiyangbei 15:54 น. นั่ง Metro สาย 1 หรือเรียก Didi กลับเข้าที่พัก' },
+          { time: '15:10', title: 'รถไฟความเร็วสูง CRH (อู่เจียงจ่าย → กุ้ยหยางเป่ย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿1,245.25)', locId: 'gybei', ref: '1622933417500622', transit: { icon: '🚄', label: 'CRH', from: 'อู่เจียงจ่าย', to: 'กุ้ยหยางเป่ย', depart: '15:10', arrive: '15:54', duration: '44 นาที' }, note: 'ถึงสถานี Guiyangbei 15:54 น. นั่ง Metro สาย 1 หรือเรียก Didi กลับเข้าที่พัก' },
           { time: '16:15', title: 'เข้าเช็กอิน Yihua Yisu Hostel (คืนที่ 4)', transport: '🚇 Metro สาย 1 (¥3/คน) / 🚗 Didi (~20–25 นาที)', locId: 'yihua', ref: '1622932789172342', note: 'Ref: 1622932789172342 (฿1,511.18) • เก็บกระเป๋า พักผ่อนสักครู่' },
           { time: '17:00', title: 'ช้อปปิ้ง & คาเฟ่ห้าง Guiyang MixC', transport: '🚇 Metro สาย 1 ลง Guiyang Railway Stn (เดิน 5 นาที 396 ม.)', locId: 'mixc', note: 'จากสถานีรถไฟกุ้ยหยาง: รถ 3 นาที (724 ม.) / เดิน 5 นาที (396 ม.) • ห้างอุ่นสบายหลบลมหนาว' },
           { time: '18:30', title: 'ถ่ายรูปตึกขาว White Palace เปิดไฟ', transport: '🚗 Didi จาก MixC 8 นาที (2.2 กม.)', locId: 'whitepalace', note: 'เปิดไฟสีทอง ~19:00 น. • จากสถานี Huaguoyuan: รถ 2 นาที (454 ม.) / เดิน 8 นาที (508 ม.)' },
@@ -1765,21 +1771,21 @@
       },
       {
         day: 5, dateShort: '2 ม.ค.', dateFull: '2 ม.ค. 2027', city: 'คุนหมิง', weatherCity: 'kunming',
-        routeSummary: 'กุ้ยหยางเป่ย 🚄 คุนหมิงหนาน (CRH)',
-        hotel: 'Kunming Ange City Walk Inn (คืนที่ 5)',
+        routeSummary: 'กุ้ยหยางเป่ย 🚄 คุนหมิงหนาน',
+        hotel: 'Kunming Ange City Walk Inn',
         locIds: ['yihua', 'qianlingshan', 'gybei', 'kmnan', 'ange'],
         events: [
           { time: '09:00', title: 'อาหารเช้า & ฝากกระเป๋าที่โรงแรม', transport: '🚶 เดิน', locId: 'yihua', note: 'ตื่นสบายๆ เช็กเอาต์แล้วฝากกระเป๋าไว้ที่ Yihua Yisu Hostel' },
           { time: '10:30', title: 'เที่ยวชิลสวนเฉียนหลิงซาน / คาเฟ่', transport: '🚇 Metro สาย 3 ลง Qianlingshan Park (¥2–¥3/คน)', locId: 'qianlingshan', note: 'หรือเลือกเดินซื้อของฝากย่าน Penshuichi / หมินเชิงลู่ ใกล้ที่พัก' },
           { time: '16:00', title: 'รับกระเป๋า & นั่ง Metro ไปกุ้ยหยางเป่ย', transport: '🚇 Metro สาย 1 (¥3/คน • ~20 นาที)', locId: 'gybei', note: 'นั่งรถไฟฟ้าเลี่ยงรถติดช่วงเย็น ถึงสถานีเผื่อเวลาตรวจกระเป๋า' },
-          { time: '17:58', title: 'รถไฟความเร็วสูง CRH (กุ้ยหยางเป่ย → คุนหมิงหนาน)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿6,145.50)', locId: 'kmnan', ref: '1622933415429631', transit: { icon: '🚄', from: 'กุ้ยหยางเป่ย', to: 'คุนหมิงหนาน', depart: '17:58', arrive: '20:49', duration: '2 ชม. 51 นาที' }, note: 'ถึงสถานี Kunming South 20:49 น. ทันต่อ Metro สาย 1 ยาวรวดเดียวเข้าเมือง' },
+          { time: '17:58', title: 'รถไฟความเร็วสูง CRH (กุ้ยหยางเป่ย → คุนหมิงหนาน)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿6,145.50)', locId: 'kmnan', ref: '1622933415429631', transit: { icon: '🚄', label: 'CRH', from: 'กุ้ยหยางเป่ย', to: 'คุนหมิงหนาน', depart: '17:58', arrive: '20:49', duration: '2 ชม. 51 นาที' }, note: 'ถึงสถานี Kunming South 20:49 น. ทันต่อ Metro สาย 1 ยาวรวดเดียวเข้าเมือง' },
           { time: '21:05', title: 'นั่ง Metro ไป Kunming Ange Hotel', transport: '🚇 Metro สาย 1 (¥6/คน • ~42 นาที) + 🚶 เดิน', locId: 'ange', ref: '1622932788820669', note: 'ขึ้นสาย 1 จาก Kunming South Railway Station (昆明南火车站) → ลง Fude (福德) หรือ Kunming Railway Station (昆明火车站) พัก 2 คืน (2–4 ม.ค.)' }
         ]
       },
       {
         day: 6, dateShort: '3 ม.ค.', dateFull: '3 ม.ค. 2027', city: 'คุนหมิง', weatherCity: 'kunming',
-        routeSummary: 'เที่ยวชิลในเมืองคุนหมิง (Green Lake & Old Street)',
-        hotel: 'Kunming Ange City Walk Inn (คืนที่ 6)',
+        routeSummary: 'เที่ยวในเมืองคุนหมิง',
+        hotel: 'Kunming Ange City Walk Inn',
         locIds: ['ange'],
         events: [
           { time: '09:30', title: 'อาหารเช้าใกล้ที่พัก', transport: '🚶 เดิน', locId: 'ange', note: 'วันเที่ยวสบายๆ ไม่รีบ ชิมก๋วยเตี๋ยวข้ามสะพาน (过桥米线) ต้นตำรับยูนนาน' },
@@ -1790,7 +1796,7 @@
       },
       {
         day: 7, dateShort: '4 ม.ค.', dateFull: '4 ม.ค. 2027', city: 'คุนหมิง → กรุงเทพฯ', weatherCity: 'kunming',
-        routeSummary: 'คุนหมิง ✈️ กรุงเทพฯ (MU9635)',
+        routeSummary: 'คุนหมิง ✈️ กรุงเทพฯ',
         hotel: 'เดินทางกลับโดยสวัสดิภาพ 🏠',
         locIds: ['ange', 'kmg', 'bkk'],
         events: [
@@ -1798,7 +1804,7 @@
           { time: '06:15', title: 'เช็กอิน โหลดกระเป๋า & ผ่าน ตม.', transport: '✈️ สนามบินคุนหมิงฉางสุ่ย (KMG)', locId: 'kmg', ref: '1622933310710340', note: 'เผื่อเวลาอย่างน้อย 2 ชม. ก่อนเครื่องออก' },
           {
             time: '08:15', title: 'เที่ยวบินขากลับ China Eastern MU9635', transport: '✈️ เครื่องบิน (เวลาไทยช้ากว่าจีน -1 ชม.)', locId: 'bkk', ref: '1622933310710340',
-            transit: { icon: '✈️', from: 'คุนหมิง (KMG)', to: 'กรุงเทพฯ (BKK)', depart: '08:15', arrive: '09:50', duration: '1 ชม. 35 นาที' },
+            transit: { icon: '✈️', label: 'MU9635', from: 'คุนหมิง (KMG)', to: 'กรุงเทพฯ (BKK)', depart: '08:15', arrive: '09:50', duration: '1 ชม. 35 นาที' },
             note: 'ถึงสนามบินสุวรรณภูมิ 09:50 น. ตามเวลาไทย โดยสวัสดิภาพ 🏠 จบทริปคุนหมิง–กุ้ยโจว 7 วัน 6 คืน สุดประทับใจ ✨'
           }
         ]
@@ -1873,11 +1879,14 @@
       const box = document.getElementById('dayBanner');
       if (!box || !d) return;
       box.innerHTML =
-        '<div class="flex items-center justify-between gap-2 flex-wrap">' +
-          '<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">Day ' + d.day + ' • ' + esc(d.dateFull) + '</span>' +
-          '<span class="text-xs font-bold text-slate-500">🏨 ' + esc(d.hotel) + '</span>' +
-        '</div>' +
-        '<div class="text-base font-extrabold text-[#0f172a]">' + esc(d.routeSummary) + '</div>';
+        '<div class="space-y-1.5">' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="px-2.5 py-0.5 rounded-lg bg-[#0f172a] text-amber-300 text-xs font-black tracking-wide">Day ' + d.day + '</span>' +
+            '<span class="text-lg sm:text-xl font-black text-[#0f172a] tracking-tight leading-none">' + esc(d.dateFull) + '</span>' +
+          '</div>' +
+          '<div class="text-xs sm:text-sm font-bold text-slate-600">🏨 ' + esc(d.hotel) + '</div>' +
+          '<div class="text-sm sm:text-base font-extrabold text-sky-900 pt-0.5">' + esc(d.routeSummary) + '</div>' +
+        '</div>';
     }
 
     function setCarouselScope(scope) {
@@ -1947,7 +1956,7 @@
             '<div class="rounded-2xl bg-gradient-to-br from-[#0f172a] via-slate-900 to-sky-950 text-white px-3.5 py-3 shadow-md border border-sky-400/35 space-y-1.5">' +
               '<div class="flex items-center justify-between gap-2">' +
                 '<span class="text-lg sm:text-xl font-black tracking-tight tabular-nums leading-none text-amber-300">' + esc(tr.depart) + '</span>' +
-                '<span class="text-[11px] font-bold text-sky-200 truncate">' + esc(ev.title) + '</span>' +
+                '<span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-xs font-black tracking-wide text-sky-200 shrink-0">' + esc(tr.label || ev.title) + '</span>' +
                 '<span class="text-lg sm:text-xl font-black tracking-tight tabular-nums leading-none text-emerald-300">' + esc(tr.arrive) + '</span>' +
               '</div>' +
               '<div class="flex items-center gap-2">' +
@@ -3518,79 +3527,363 @@
       ['เดินทาง','ทางออกอยู่ด้านไหน','出口在哪里？','Chūkǒu zài nǎlǐ?','ถามทางออก']
     ];
 
-    let activeQACat = 'ทั้งหมด';
+    // Trip-Specific Smart Q&A Knowledge Base (Extensive Keywords for Instant Chat Replies)
+    const QA_TRIP_KB = [
+      {
+        keys: ['รหัสจอง', 'booking', 'ref', 'ตั๋ว', 'บุ๊คกิ้ง', 'เลขจอง', 'โค้ด', 'order'],
+        title: '🎫 รวมรหัสจองทั้งหมด (5 ท่าน)',
+        body: '• ✈️ ตั๋วเครื่องบิน MU9642 & MU9635: 1622933310710340\n• 🚄 CRH 30 ธ.ค. (คุนหมิงหนาน→กุ้ยหยางเป่ย 08:34→11:26): 1622933417157102\n• 🚄 CRH 31 ธ.ค. (กุ้ยหยางเป่ย→อู่เจียงจ่าย 09:02→09:39): 1622933415425025\n• 🚄 CRH 1 ม.ค. (อู่เจียงจ่าย→กุ้ยหยางเป่ย 15:10→15:54): 1622933417500622\n• 🚄 CRH 2 ม.ค. (กุ้ยหยางเป่ย→คุนหมิงหนาน 17:58→20:49): 1622933415429631\n• 🏨 คืน 1 Fumanjia LOFT: 1622932788244284\n• 🏨 คืน 2 Yihua Yisu: 1622932788614221\n• 🏨 คืน 3 Yanbang Inn: 1622932788244284\n• 🏨 คืน 4 Yihua Yisu: 1622932789172342\n• 🏨 คืน 5–6 Ange Hotel: 1622932788820669',
+        zh: '这是我的订单号', py: 'Zhè shì wǒ de dìngdānhào'
+      },
+      {
+        keys: ['ไฟลท์', 'เครื่องบิน', 'บิน', 'mu9642', 'mu9635', 'china eastern', 'สุวรรณภูมิ', 'สนามบิน', 'น้ำหนักกระเป๋า', 'โหลดกระเป๋า'],
+        title: '✈️ ข้อมูลเที่ยวบิน China Eastern (5 ท่าน)',
+        body: '• ขาไป 29 ธ.ค.: MU9642 ออก 08:30 → ถึงคุนหมิง 11:55 น. (2 ชม. 25 นาที)\n• ขากลับ 4 ม.ค.: MU9635 ออก 08:15 → ถึงสุวรรณภูมิ 09:50 น. (1 ชม. 35 นาที)\n• Booking Ref: 1622933310710340\n• น้ำหนักกระเป๋าปกติ: โหลด 23 กก. + ถือขึ้นเครื่อง 8 กก. (ห้ามโหลดพาวเวอร์แบงก์!)',
+        zh: '昆明长水国际机场', py: 'Kūnmíng Chángshuǐ Jīchǎng'
+      },
+      {
+        keys: ['ไฟลท์เช้า', '4 ม.ค.', 'วันกลับ', 'airport bus', 'รถบัสสนามบิน', 'สาย 2', 'ตื่นเช้า', '05:00', '05:15'],
+        title: '🚌 การไปสนามบินเช้ามืดวันกลับ (4 ม.ค.)',
+        body: '⚠️ ไฟลท์ MU9635 ออก 08:15 น. แต่รถไฟฟ้า Metro เปิด 06:20 น. ไม่ทันเช็กอิน!\n• แนะนำ: ขึ้น Airport Express Bus สาย 2 หน้าสถานีรถไฟคุนหมิง (ใกล้ Ange Hotel) รถออกตั้งแต่ 05:00 น. ทุก 20 นาที\n• ค่าโดยสาร: ¥25/คน (~40 นาที) ควรออก 05:15 น. ถึงสนามบิน ~06:15 น.',
+        zh: '机场大巴2号线在哪坐？', py: 'Jīchǎng dàbā èr hào xiàn zài nǎ zuò?'
+      },
+      {
+        keys: ['ชัตเติล', 'shuttle', 'อู่เจียงจ่าย', 'wujiangzhai', 'west gate', 'ประตูตะวันตก', 'ฝากกระเป๋าอู่เจียงจ่าย', 'yanbang'],
+        title: '🚌 อู่เจียงจ่าย: รถชัตเติล & ฝากกระเป๋าเข้า Yanbang Inn',
+        body: '• ขาไป (31 ธ.ค.): ลงสถานี Wujiangzhai 09:39 น. ขึ้นรถชัตเติลอุทยาน ¥10/คน (20 นาที) ไปลงประตูตะวันตก (West Gate)\n• ส่งกระเป๋า: แจ้งเคาน์เตอร์ West Gate ว่าพัก "Yanbang Inn (盐帮客栈)" เจ้าหน้าที่จะส่งกระเป๋าให้และรวมค่าเข้าหมู่บ้านแล้ว\n• ขากลับ (1 ม.ค.): ขึ้นชัตเติลรอบ 13:50 น. ไปสถานีให้ทัน CRH 15:10 น.',
+        zh: '请帮忙把行李送到盐帮客栈', py: 'Qǐng bāngmáng bǎ xíngli sòngdào Yánbāng Kèzhàn'
+      },
+      {
+        keys: ['โชว์', 'พลุ', 'โดรน', 'เคาท์ดาวน์', 'ตู๋จู๋เพียว', 'ไม้ไผ่', 'เรือพาย', 'ล่องเรือ', 'อู่เจียงจ่ายโชว์'],
+        title: '🎆 ตารางไฮไลท์ & โชว์ในหมู่บ้านอู่เจียงจ่าย',
+        body: '• โชว์ตู๋จู๋เพียว (ยืนบนไม้ไผ่ท่อนเดียว): รอบเช้า ~11:00 และบ่าย ~15:30 น.\n• เปิดไฟหมู่บ้าน: ~19:30 น.\n• โชว์น้ำพุดนตรี + บินโดรนแปรอักษร: ~20:00 น. (คืน 31 ธ.ค. มีพลุเคาท์ดาวน์!)\n• เช้า 1 ม.ค.: ล่องเรือพายไม้โบราณชมหมอก (~¥60/คน)\n*เช็กเวลาวันจริงกับฟรอนต์ Yanbang Inn อีกครั้งตอนเช็กอิน',
+        zh: '请问今天的演出时间表是什么？', py: 'Qǐngwèn jīntiān de yǎnchū shíjiānbiǎo shì shénme?'
+      },
+      {
+        keys: ['รถไฟ', 'crh', 'ความเร็วสูง', 'คุนหมิงหนาน', 'กุ้ยหยางเป่ย', 'ช่องตรวจ', 'ตกรถไฟ', 'เปลี่ยนรอบ', 'ไก่เชียน'],
+        title: '🚄 วิธีขึ้นรถไฟความเร็วสูง CRH ในจีน',
+        body: '• ไม่ต้องพิมพ์ตั๋วกระดาษ ใช้พาสปอร์ตตัวจริงสแกนเข้า "ช่องเจ้าหน้าที่ (人工通道)"\n• เผื่อเวลาถึงสถานีอย่างน้อย 45–60 นาที\n• ของห้ามนำขึ้นรถไฟ: สเปรย์กระป๋อง > 150ml, มีดพับ, กรรไกร\n• หากตกรถไฟ: รีบไปเคาน์เตอร์เปลี่ยนรอบ (改签) เปลี่ยนฟรี 1 ครั้งหากมีที่ว่าง',
+        zh: '外国人人工通道在哪里？', py: 'Wàiguórén réngōng tōngdào zài nǎlǐ?'
+      },
+      {
+        keys: ['พาวเวอร์แบงก์', 'powerbank', 'power bank', 'ccc', 'แบตสำรอง', 'ชาร์จ'],
+        title: '🔋 กฎพาวเวอร์แบงก์ขึ้นเครื่องในจีน (สำคัญมาก!)',
+        body: '• ต้องมีสัญลักษณ์มาตรฐาน "CCC" พิมพ์ชัดเจนบนตัวเครื่อง\n• ห้ามโหลดใต้ท้องเครื่องเด็ดขาด ต้องถือขึ้นเครื่อง (Carry-on) เท่านั้น\n• ความจุไม่เกิน 20,000 mAh (≤ 100Wh) หากไม่มีตรา CCC หรือตัวเลขเลือนอาจถูกยึดที่สนามบินจีน',
+        zh: '充电宝必须有清晰CCC标志', py: 'Chōngdiànbǎo bìxū yǒu qīngxī CCC biāozhì'
+      },
+      {
+        keys: ['จ่ายเงิน', 'alipay', 'wechat', 'อาลีเพย์', 'วีแชท', 'บัตร', 'youtrip', 'planet', 'เงินสด', 'ทิป', 'ค่าธรรมเนียม'],
+        title: '💳 การจ่ายเงิน Alipay / WeChat Pay & เงินสด',
+        body: '• ผูกบัตร YouTrip / Planet / บัตรเครดิตเข้า Alipay & WeChat Pay ใช้สแกนได้แทบทุกร้าน\n• ยอด ≤ ¥200 ฟรีค่าธรรมเนียม (ยอดเกิน ¥200 คิดค่าธรรมเนียม 3%)\n• ควรพกเงินสดสำรอง ¥500–¥1,000 ต่อกลุ่ม (ธนบัตรย่อย)\n• ที่จีนไม่ต้องให้ทิป (No tipping)',
+        zh: '可以用支付宝或微信支付吗？', py: 'Kěyǐ yòng Zhīfùbǎo huò Wēixìn zhīfù ma?'
+      },
+      {
+        keys: ['metro', 'รถไฟฟ้า', 'ใต้ดิน', 'subway', 'ขึ้นรถไฟใต้ดิน', 'สแกนขึ้นรถ'],
+        title: '🚇 วิธีขึ้นรถไฟฟ้า Metro (คุนหมิง & กุ้ยหยาง)',
+        body: '• เปิดแอป Alipay → เมนู Transport (出行) → เลือกเมือง Kunming หรือ Guiyang → กดรับบัตร QR ใช้สแกนเข้า–ออกได้เลย (ค่าโดยสาร ¥2–¥8)\n• ตรวจกระเป๋าทุกครั้งก่อนเข้าสถานี\n• กุ้ยหยาง Line 1 (เขียว) เชื่อม Guiyangbei ↔ Penshuichi ↔ Hebin Park ↔ MixC สะดวกมาก',
+        zh: '地铁站在哪里？', py: 'Dìtiězhàn zài nǎlǐ?'
+      },
+      {
+        keys: ['5 ท่าน', '5 คน', 'ห้าคน', 'didi', 'ดีดี้', 'แท็กซี่', 'taxi', 'เรียกรถ', 'รถใหญ่'],
+        title: '🚕 การเดินทางสำหรับ 5 ท่าน (Didi / Taxi)',
+        body: '• แท็กซี่ปกติในจีนนั่งได้สูงสุด 4 คน!\n• สำหรับ 5 ท่าน: แนะนำใช้ Metro หรือเรียก Didi (ผ่านแอป Alipay) แล้วเลือกรถประเภท "6-Seater / 六座车" หรือเรียก 2 คัน\n• ใช้ปุ่ม "🚕 Taxi Card" ในแอปนี้โชว์ชื่อจีนตัวใหญ่ให้คนขับดูได้ทันที',
+        zh: '我们有五个人，需要大车', py: 'Wǒmen yǒu wǔ gè rén, xūyào dàchē'
+      },
+      {
+        keys: ['โรงแรม', 'ที่พัก', 'เช็คอิน', 'เช็กอิน', 'fumanjia', 'yihua', 'ange', 'ที่อยู่'],
+        title: '🏨 สรุปที่พักทั้ง 6 คืน & การเช็กอิน',
+        body: '• คืน 1 (29–30 ธ.ค.): Fumanjia LOFT (ใกล้สถานีคุนหมิงหนาน)\n• คืน 2 (30–31 ธ.ค.) & คืน 4 (1–2 ม.ค.): Yihua Yisu Hostel (贵阳一花一宿民宿 — ใกล้หอเจี่ยซิ่ว/ชิงอวิ๋น)\n• คืน 3 (31 ธ.ค.–1 ม.ค.): Wujiangzhai Yanbang Inn (ในหมู่บ้าน)\n• คืน 5–6 (2–4 ม.ค.): Kunming Ange Hotel (ใกล้สถานีรถไฟคุนหมิง)\n*ยื่นพาสปอร์ตครบ 5 เล่มตอนเช็กอินทุกที่',
+        zh: '我有预订，办理入住', py: 'Wǒ yǒu yùdìng, bànlǐ rùzhù'
+      },
+      {
+        keys: ['อากาศ', 'หนาว', 'เสื้อผ้า', 'ชุด', 'แต่งตัว', 'ฝน', 'อุณหภูมิ', 'แผ่นแปะร้อน', 'ฮีทเทค'],
+        title: '🧥 อากาศ & การแต่งตัว (29 ธ.ค. – 4 ม.ค.)',
+        body: '• คุนหมิง (5–16°C): เช้า-ค่ำหนาว กลางวันแดดอุ่น ใส่แบบ Layer ถอดง่าย\n• กุ้ยหยาง & อู่เจียงจ่าย (0–9°C): หนาวชื้น ลมเย็น มีโอกาสฝนปรอย/หมอก\n• สิ่งที่ควรมี: ฮีทเทค + เสื้อดาวน์/กันลม + ผ้าพันคอ ถุงมือ + รองเท้าพื้นกันลื่น + ร่มพับ + แผ่นแปะร้อน (暖宝宝)',
+        zh: '暖宝宝在哪里？', py: 'Nuǎnbǎobǎo zài nǎlǐ?'
+      },
+      {
+        keys: ['เน็ต', 'ซิม', 'esim', 'roaming', 'vpn', 'line', 'google', 'wifi', 'ไวไฟ', 'แผนที่', 'amap'],
+        title: '🌐 อินเทอร์เน็ต, eSIM, LINE & แผนที่ในจีน',
+        body: '• ใช้ eSIM / Roaming จากไทยเข้า LINE, Google, YouTube, Facebook ได้เลย ไม่ต้องเปิด VPN (อย่าลืมเปิด Data Roaming = ON)\n• ในจีนแนะนำใช้แอป Gaode Map (Amap) นำทางแม่นกว่า Google Maps (แอปนี้ผูกพิกัด Amap จริงให้ครบแล้ว)',
+        zh: '请问Wi-Fi密码是多少？', py: 'Qǐngwèn Wi-Fi mìmǎ shì duōshǎo?'
+      },
+      {
+        keys: ['เวลา', 'กี่โมง', 'timezone', 'เร็วกว่าไทย', 'ปลั๊ก', 'ไฟ', '220v'],
+        title: '🕒 เวลาจีน & ปลั๊กไฟ',
+        body: '• เวลาจีน (UTC+8) เร็วกว่าไทย +1 ชั่วโมง (เช่น ไทย 08:00 = จีน 09:00 น.)\n• ปลั๊กไฟจีน 220V ใช้ขาแบน 2 ขา (เสียบปลั๊กแบนไทยได้เกือบหมด) พกหัวแปลง Universal 1 อันอุ่นใจ',
+        zh: '中国时间比泰国快1小时', py: 'UTC+8 (+1 hr vs Thailand)'
+      },
+      {
+        keys: ['กุ้ยหยาง', 'หอเจี่ยซิ่ว', 'เจี่ยซิ่ว', 'jiaxiu', 'ชิงอวิ๋น', 'qingyun', 'ไท่ผิง', 'taiping', 'หมินเชิง', 'minsheng', 'เจิ้งซิน', 'zhengxin', 'ตึกขาว', 'white palace', 'mixc', 'เฉียนหลิงซาน', 'qianlingshan'],
+        title: '⛰️ ไฮไลท์ที่เที่ยวกุ้ยหยาง & เวลาเปิดไฟ',
+        body: '• วันที่ 30 ธ.ค.: Hebin Park → Penshuichi → ไท่ผิงลู่ (เดิน 3 นาที) → เจิ้งซิน (เดิน 13 นาที) → หมินเชิงลู่ (เดิน 2 นาที) → หอเจี่ยซิ่ว (เปิดไฟ ~18:30)\n• วันที่ 1 ม.ค.: ห้าง MixC (ติด Metro Guiyang Railway Stn เดิน 5 นาที) → ตึกขาว White Palace (เปิดไฟ ~19:00, Didi 8 นาที) → ถนนคนเดินชิงอวิ๋น\n• วันที่ 2 ม.ค.: สวนเฉียนหลิงซาน (Metro สาย 3)',
+        zh: '甲秀楼 / 青云市集 / 贵阳万象城', py: 'Jiǎxiùlóu / Qīngyún Shìjí / Guìyáng Wànxiàngchéng'
+      },
+      {
+        keys: ['คุนหมิง', 'ทะเลสาบมรกต', 'นกนางนวล', 'ถนนเก่า', 'ก๋วยเตี๋ยวข้ามสะพาน', 'ขนมเปี๊ยะ', 'ของฝาก'],
+        title: '🌸 ไฮไลท์เที่ยวคุนหมิง & ของฝากห้ามพลาด',
+        body: '• สวนทะเลสาบมรกต (翠湖): ต้น ม.ค. นกนางนวลปากแดงอพยพเยอะมาก (Metro สาย 5 ลง Huashan West Rd.)\n• ถนนเก่าคุนหมิง & ถนนหนานผิง (Dongfeng Square)\n• ของกินต้องลอง: ก๋วยเตี๋ยวข้ามสะพาน (过桥米线)\n• ของฝากดัง: ขนมเปี๊ยะดอกกุหลาบ (鲜花饼), ชาผู่เอ๋อร์, ซอสพริกเหลากานมา (ต้องโหลดใต้เครื่อง!)',
+        zh: '过桥米线 / 鲜花饼', py: 'Guòqiáo mǐxiàn / Xiānhuā bǐng'
+      },
+      {
+        keys: ['ฉุกเฉิน', 'ตำรวจ', 'พยาบาล', 'โรงพยาบาล', 'สถานทูต', 'กงสุล', 'หาย', 'พาสปอร์ตหาย', '110', '120', 'หลงทาง', 'ช่วยด้วย'],
+        title: '🚨 เบอร์ฉุกเฉิน & สถานกงสุลไทย ณ นครคุนหมิง',
+        body: '• ตำรวจจีน: 110 | รถพยาบาล: 120 | ดับเพลิง: 119\n• สถานกงสุลใหญ่ไทย ณ นครคุนหมิง: +86-871-6316-8916\n• หากพาสปอร์ตหาย: แจ้งตำรวจขอใบแจ้งความ + ติดต่อสถานกงสุลทันที\n• หากหลงทาง: เปิดปุ่ม Taxi Card ของโรงแรมโชว์ให้เจ้าหน้าที่ดู',
+        zh: '请帮帮我！我迷路了', py: 'Qǐng bāngbang wǒ! Wǒ mílù le'
+      },
+      {
+        keys: ['ไม่เผ็ด', 'เผ็ด', 'เผ็ดน้อย', 'ผักชี', 'แพ้อาหาร', 'ไม่กินเนื้อ', 'ไม่กินหมู', 'สั่งอาหาร', 'เมนู', 'เก็บเงิน', 'เช็กบิล', 'ห่อกลับ'],
+        title: '🍜 ประโยคสั่งอาหารสำคัญ (กุ้ยโจวเผ็ดจัด!)',
+        body: '• ไม่ใส่เผ็ดเลย: 一点都不要辣！ (Yīdiǎn dōu bù yào là!)\n• เผ็ดน้อยมาก: 微微辣就好 (Wēiwēi là jiù hǎo)\n• ไม่ใส่ผักชี: 不要香菜 (Bù yào xiāngcài)\n• โต๊ะสำหรับ 5 ท่าน: 我们有五个人 (Wǒmen yǒu wǔ gè rén)\n• เก็บเงิน: 买单 / 结账 (Mǎidān / Jiézhàng)',
+        zh: '一点都不要辣！', py: 'Yīdiǎn dōu bù yào là!'
+      },
+      {
+        keys: ['ห้องน้ำ', 'ส้วม', 'ชักโครก', 'ทิชชู่', 'ปวดท้อง', 'ท้องเสีย', 'ร้านขายยา', 'ไม่สบาย', 'ไข้'],
+        title: '🚻 ห้องน้ำ & สุขภาพในจีน',
+        body: '• ถามหาห้องน้ำ: 请问洗手间在哪里？ (Qǐngwèn xǐshǒujiān zài nǎlǐ?)\n• มีชักโครกไหม: 有坐便器吗？ (Yǒu zuòbiànqì ma?)\n• พกทิชชู่ติดตัวเสมอ (ห้องน้ำสาธารณะหลายแห่งไม่มีกระดาษ)\n• ร้านขายยาใกล้ๆ: 附近有药店吗？ (Fùjìn yǒu yàodiàn ma?)',
+        zh: '请问洗手间在哪里？', py: 'Qǐngwèn xǐshǒujiān zài nǎlǐ?'
+      },
+      {
+        keys: ['ช้อปปิ้ง', 'ราคา', 'เท่าไหร่', 'ลดราคา', 'ต่อราคา', 'จิน', 'ครึ่งโล', 'ชิม', 'ลองใส่', 'tax refund'],
+        title: '🛍️ ช้อปปิ้ง & การต่อราคาในจีน',
+        body: '• ราคาเท่าไหร่: 这个多少钱？ (Zhège duōshǎo qián?)\n• ลดหน่อยได้ไหม: 可以便宜一点吗？ (Kěyǐ piányi yīdiǎn ma?)\n• ระวัง! 1 จิน (斤) ของจีน = 500 กรัม (ครึ่งกิโล) ไม่ใช่ 1 กิโลกรัม',
+        zh: '这个多少钱？可以便宜一点吗？', py: 'Zhège duōshǎo qián? Kěyǐ piányi yīdiǎn ma?'
+      }
+    ];
+
+    const QA_SYNONYMS = {
+      'ส้วม': ['ห้องน้ำ', 'ชักโครก'],
+      'ฉี่': ['ห้องน้ำ'],
+      'อึ': ['ห้องน้ำ'],
+      'น้ำ': ['น้ำร้อน', 'น้ำเย็น', 'น้ำดื่ม'],
+      'กิน': ['อาหาร', 'ร้านอาหาร', 'เมนู', 'ไม่เผ็ด'],
+      'หิว': ['อาหาร', 'ร้านอาหาร', 'เมนู'],
+      'ชานม': ['หวานน้อย', 'ชานม'],
+      'กาแฟ': ['คาเฟ่', 'ร้อน'],
+      'รถเมล์': ['ป้ายรถเมล์', 'ชัตเติล'],
+      'แท็กซี่': ['5 ท่าน', 'didi', 'มิเตอร์', 'เปิดท้ายรถ'],
+      'กระเป๋า': ['ฝากกระเป๋า', 'น้ำหนักกระเป๋า', 'ส่งกระเป๋า'],
+      'หนาว': ['อากาศ', 'ฮีทเตอร์', 'แผ่นแปะร้อน'],
+      'แอร์': ['ฮีทเตอร์', '暖气'],
+      'ป่วย': ['ไม่สบาย', 'โรงพยาบาล', 'ร้านขายยา', 'ไข้'],
+      'ยา': ['ร้านขายยา', 'พลาสเตอร์', 'แพ้ยา'],
+      'ตังค์': ['จ่ายเงิน', 'เงินสด', 'ราคา', 'แปลงเงิน'],
+      'แลกเงิน': ['จ่ายเงิน', 'เงินสด', '1 หยวน'],
+      'wifi': ['wi-fi', 'เน็ต'],
+      'ซิม': ['esim', 'เน็ต', 'roaming'],
+      'โทร': ['ฉุกเฉิน', 'ตำรวจ', 'สถานทูต'],
+      'จอง': ['รหัสจอง', 'เช็กอิน']
+    };
+
+    let qaChatHistory = [];
+    let qaDynamicCards = [];
 
     function openAssistantModal() {
-      renderQACategories();
-      renderQAList();
+      if (qaChatHistory.length === 0) {
+        resetQAChat();
+      } else {
+        renderQAChat();
+      }
       showModal('assistantModal');
+      setTimeout(() => {
+        const inp = document.getElementById('qaChatInput');
+        if (inp) inp.focus();
+      }, 150);
     }
 
-    function clearQASearch() {
-      const inp = document.getElementById('qaSearchInput');
-      if (inp) inp.value = '';
-      renderQAList();
-    }
-
-    function selectQACat(cat) {
-      activeQACat = cat;
-      renderQACategories();
-      renderQAList();
-    }
-
-    function renderQACategories() {
-      const bar = document.getElementById('qaCategoryBar');
-      if (!bar) return;
-      bar.innerHTML = QA_CATS.map(c =>
-        '<button type="button" onclick="selectQACat(\'' + esc(c) + '\')" class="shrink-0 px-3 py-1 rounded-full text-xs font-extrabold transition ' +
-        (activeQACat === c ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + esc(c) + '</button>'
-      ).join('');
-    }
-
-    function renderQAList() {
-      const box = document.getElementById('qaListContainer');
-      const cnt = document.getElementById('qaCountBar');
-      const q = (document.getElementById('qaSearchInput')?.value || '').trim().toLowerCase();
-      if (!box) return;
-
-      const filtered = [];
-      for (let i = 0; i < QA_RAW.length; i++) {
-        const item = QA_RAW[i];
-        if (activeQACat !== 'ทั้งหมด' && item[0] !== activeQACat) continue;
-        if (q) {
-          const hay = (item[0] + ' ' + item[1] + ' ' + item[2] + ' ' + item[3] + ' ' + item[4]).toLowerCase();
-          if (!hay.includes(q)) continue;
+    function resetQAChat() {
+      qaChatHistory = [
+        {
+          role: 'bot',
+          type: 'welcome',
+          text: 'สวัสดีครับ! 👋 พิมพ์คีย์เวิร์ดหรือคำถามเกี่ยวกับทริปคุนหมิง–กุ้ยโจว หรือประโยคภาษาจีนที่อยากพูดได้เลย เช่น "รหัสจอง", "ไม่เผ็ด", "ชัตเติล", "ไฟลท์เช้า", "ห้องน้ำ" ผมจะตอบให้ทันทีแบบออฟไลน์ 100% ครับ'
         }
-        filtered.push({ idx: i, item: item });
+      ];
+      renderQAChat();
+    }
+
+    function askQAKeyword(kw) {
+      const inp = document.getElementById('qaChatInput');
+      if (inp) inp.value = kw;
+      handleQAQuery(kw);
+      if (inp) inp.value = '';
+    }
+
+    function sendQAChat(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('qaChatInput');
+      const q = inp ? inp.value.trim() : '';
+      if (!q) return;
+      if (inp) inp.value = '';
+      handleQAQuery(q);
+    }
+
+    function handleQAQuery(rawQuery) {
+      qaChatHistory.push({ role: 'user', text: rawQuery });
+
+      const qLow = rawQuery.toLowerCase().trim();
+      // Build expanded search tokens
+      const baseTokens = qLow.split(/[\s,/?!]+/).filter(Boolean);
+      const expanded = new Set([qLow, ...baseTokens]);
+      Object.keys(QA_SYNONYMS).forEach(sk => {
+        if (qLow.includes(sk)) {
+          QA_SYNONYMS[sk].forEach(s => expanded.add(s.toLowerCase()));
+        }
+      });
+      const terms = Array.from(expanded);
+
+      // 1. Score Trip Knowledge Base
+      const kbMatches = [];
+      QA_TRIP_KB.forEach(item => {
+        let score = 0;
+        const hay = (item.title + ' ' + item.body + ' ' + item.keys.join(' ')).toLowerCase();
+        item.keys.forEach(k => {
+          const kl = k.toLowerCase();
+          if (qLow === kl) score += 20;
+          else if (qLow.includes(kl) || kl.includes(qLow)) score += 10;
+        });
+        terms.forEach(t => {
+          if (t.length >= 2 && hay.includes(t)) score += 3;
+        });
+        if (score >= 6) kbMatches.push({ score, item });
+      });
+      kbMatches.sort((a, b) => b.score - a.score);
+
+      // 2. Score 180-item QA_RAW phrases
+      const rawMatches = [];
+      for (let i = 0; i < QA_RAW.length; i++) {
+        const it = QA_RAW[i];
+        let score = 0;
+        const th = it[1].toLowerCase();
+        const zh = it[2].toLowerCase();
+        const py = it[3].toLowerCase();
+        const tip = it[4].toLowerCase();
+        if (th.includes(qLow) || zh.includes(qLow) || py.includes(qLow)) score += 12;
+        else if (tip.includes(qLow)) score += 6;
+        terms.forEach(t => {
+          if (t.length >= 2) {
+            if (th.includes(t) || zh.includes(t)) score += 4;
+            else if (tip.includes(t) || py.includes(t) || it[0].toLowerCase().includes(t)) score += 2;
+          }
+        });
+        if (score >= 4) rawMatches.push({ score, idx: i, item: it });
       }
+      rawMatches.sort((a, b) => b.score - a.score);
 
-      if (cnt) cnt.textContent = 'แสดง ' + filtered.length + ' จาก ' + QA_RAW.length + ' รายการ (ออฟไลน์ 100%)';
+      const topKb = kbMatches.slice(0, 2).map(m => m.item);
+      const topRaw = rawMatches.slice(0, topKb.length > 0 ? 3 : 5);
 
-      if (filtered.length === 0) {
-        box.innerHTML = '<div class="text-center text-xs text-slate-500 py-8">ไม่พบรายการที่ค้นหา ลองพิมพ์คำสั้นลง เช่น "เผ็ด", "ห้องน้ำ", "รถไฟ"</div>';
-        return;
+      if (topKb.length === 0 && topRaw.length === 0) {
+        qaChatHistory.push({
+          role: 'bot',
+          type: 'empty',
+          text: 'ยังไม่พบคำตอบสำหรับ "' + rawQuery + '" ลองพิมพ์คำสั้นลง เช่น "รหัสจอง", "ไม่เผ็ด", "ห้องน้ำ", "รถไฟ", "ชัตเติล", "ไฟลท์เช้า", "5 ท่าน", "พาวเวอร์แบงก์" หรือ "ฉุกเฉิน" นะครับ'
+        });
+      } else {
+        qaChatHistory.push({
+          role: 'bot',
+          type: 'results',
+          kb: topKb,
+          raw: topRaw
+        });
       }
+      renderQAChat();
+    }
 
-      box.innerHTML = filtered.map(f => {
-        const it = f.item;
+    function openQACustomBigCard(cardIdx) {
+      const c = qaDynamicCards[cardIdx];
+      if (!c) return;
+      document.getElementById('taxiHeaderBadge').textContent = '💬 โชว์หน้าจอให้คนจีนอ่าน';
+      document.getElementById('taxiBody').innerHTML =
+        '<div class="text-sm font-bold text-sky-300">' + esc(c.title) + '</div>' +
+        '<div class="text-3xl sm:text-5xl font-black text-white leading-tight break-words">' + esc(c.zh) + '</div>' +
+        (c.py ? '<div class="text-base font-bold text-amber-300">' + esc(c.py) + '</div>' : '');
+      document.getElementById('taxiActions').innerHTML =
+        '<button type="button" onclick="copyText(\'' + esc(c.zh) + '\',\'' + esc(c.zh) + '\')" class="col-span-2 px-4 py-3 rounded-xl bg-white text-[#0f172a] text-sm font-extrabold active:scale-95">📋 คัดลอกประโยคภาษาจีน</button>';
+      showModal('taxiModal');
+    }
+
+    function renderQAChat() {
+      const box = document.getElementById('qaChatMessages');
+      if (!box) return;
+      qaDynamicCards = [];
+
+      box.innerHTML = qaChatHistory.map(msg => {
+        if (msg.role === 'user') {
+          return (
+            '<div class="flex justify-end">' +
+              '<div class="max-w-[82%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-[#0f172a] text-white text-xs sm:text-sm font-bold shadow-sm">' + esc(msg.text) + '</div>' +
+            '</div>'
+          );
+        }
+        if (msg.type === 'welcome' || msg.type === 'empty') {
+          return (
+            '<div class="flex items-start gap-2">' +
+              '<span class="w-7 h-7 rounded-full bg-sky-100 text-sm flex items-center justify-center shrink-0">🤖</span>' +
+              '<div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed shadow-sm">' + esc(msg.text) + '</div>' +
+            '</div>'
+          );
+        }
+
+        // Results bubble
+        let inner = '';
+        if (msg.kb && msg.kb.length) {
+          inner += msg.kb.map(k => {
+            const cIdx = qaDynamicCards.length;
+            if (k.zh) qaDynamicCards.push({ title: k.title, zh: k.zh, py: k.py || '' });
+            return (
+              '<div class="bg-white rounded-2xl p-3 border border-sky-200 shadow-sm space-y-2">' +
+                '<div class="text-xs sm:text-sm font-black text-[#0f172a]">' + esc(k.title) + '</div>' +
+                '<div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">' + esc(k.body) + '</div>' +
+                (k.zh ? (
+                  '<div class="bg-sky-50/80 rounded-xl p-2.5 border border-sky-200 flex items-center justify-between gap-2">' +
+                    '<div class="min-w-0">' +
+                      '<div class="text-sm font-black text-indigo-900">' + esc(k.zh) + '</div>' +
+                      (k.py ? '<div class="text-[10px] font-bold text-slate-500">' + esc(k.py) + '</div>' : '') +
+                    '</div>' +
+                    '<div class="flex items-center gap-1 shrink-0">' +
+                      '<button type="button" onclick="openQACustomBigCard(' + cIdx + ')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-[#0f172a] text-[11px] font-extrabold active:scale-95">จอใหญ่</button>' +
+                      '<button type="button" onclick="copyText(\'' + esc(k.zh) + '\',\'' + esc(k.zh) + '\')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-extrabold active:scale-95">📋</button>' +
+                    '</div>' +
+                  '</div>'
+                ) : '') +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        if (msg.raw && msg.raw.length) {
+          inner += msg.raw.map(f => {
+            const it = f.item;
+            return (
+              '<div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-1.5">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-extrabold mb-0.5">' + esc(it[0]) + '</span>' +
+                    '<div class="text-xs font-extrabold text-[#0f172a]">' + esc(it[1]) + '</div>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-1 shrink-0">' +
+                    '<button type="button" onclick="openQABigCard(' + f.idx + ')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-[#0f172a] text-[11px] font-extrabold active:scale-95">จอใหญ่</button>' +
+                    '<button type="button" onclick="copyQA(' + f.idx + ')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold active:scale-95">📋</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="text-base font-black text-indigo-900">' + esc(it[2]) + '</div>' +
+                '<div class="text-[11px] font-bold text-slate-500">' + esc(it[3]) + '</div>' +
+                '<div class="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5">💡 ' + esc(it[4]) + '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
         return (
-          '<div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-1.5">' +
-            '<div class="flex items-start justify-between gap-2">' +
-              '<div class="min-w-0">' +
-                '<span class="inline-block px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 text-[10px] font-extrabold mb-1">' + esc(it[0]) + '</span>' +
-                '<div class="text-xs font-extrabold text-[#0f172a]">' + esc(it[1]) + '</div>' +
-              '</div>' +
-              '<div class="flex items-center gap-1 shrink-0">' +
-                '<button type="button" onclick="openQABigCard(' + f.idx + ')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-[#0f172a] text-[11px] font-extrabold active:scale-95">จอใหญ่</button>' +
-                '<button type="button" onclick="copyQA(' + f.idx + ')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold active:scale-95">📋</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="text-base font-black text-indigo-900">' + esc(it[2]) + '</div>' +
-            '<div class="text-[11px] font-bold text-slate-500">' + esc(it[3]) + '</div>' +
-            '<div class="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5">💡 ' + esc(it[4]) + '</div>' +
+          '<div class="flex items-start gap-2">' +
+            '<span class="w-7 h-7 rounded-full bg-sky-100 text-sm flex items-center justify-center shrink-0">🤖</span>' +
+            '<div class="flex-1 min-w-0 space-y-2">' + inner + '</div>' +
           '</div>'
         );
       }).join('');
+
+      box.scrollTop = box.scrollHeight;
     }
 
     function copyQA(idx) {
