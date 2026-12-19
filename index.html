@@ -918,7 +918,7 @@
         <!-- 10-Day Weather Forecast List (Clickable rows with expandable AQI / RealFeel / Wind / UV / Sunrise) -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
-            <span class="text-[11px] font-black tracking-wider uppercase text-slate-600">10-DAY WEATHER FORECAST</span>
+            <span class="text-xs font-black text-slate-700">📅 พยากรณ์อากาศ 10 วัน</span>
             <span class="text-[10px] font-bold text-sky-700">แตะแต่ละวันเพื่อดู AQI &amp; RealFeel®</span>
           </div>
           <div id="weatherForecastList" class="divide-y divide-slate-200"></div>
@@ -1701,8 +1701,11 @@
         locIds: ['bkk', 'kmg', 'fumanjia'],
         events: [
           { time: '06:00', title: 'เช็กอินสนามบินสุวรรณภูมิ', transport: '🚗 รถส่วนตัว / Airport Rail Link (฿45)', locId: 'bkk', ref: '1622933310710340', note: 'เที่ยวบิน China Eastern MU9642 • เตรียมพาสปอร์ตและพาวเวอร์แบงก์ที่มีตรา CCC ชัดเจน' },
-          { time: '08:30', title: 'บินกรุงเทพฯ → คุนหมิง', transport: '✈️ China Eastern MU9642 (2 ชม. 25 นาที)', locId: 'kmg', ref: '1622933310710340', note: 'ถึงคุนหมิงเวลา 11:55 น. (เวลาจีนเร็วกว่าไทย 1 ชม.)' },
-          { time: '11:55', title: 'ผ่าน ตม. & รับกระเป๋า', transport: '✈️ สนามบินคุนหมิงฉางสุ่ย (KMG)', locId: 'kmg', note: 'เปิดใช้งาน eSIM / Roaming และตรวจรับกระเป๋าให้ครบ 5 ท่าน' },
+          {
+            time: '08:30', title: 'เที่ยวบิน China Eastern MU9642', transport: '✈️ เครื่องบิน (เวลาจีนเร็วกว่าไทย +1 ชม.)', locId: 'kmg', ref: '1622933310710340',
+            transit: { icon: '✈️', from: 'กรุงเทพฯ (BKK)', to: 'คุนหมิง (KMG)', depart: '08:30', arrive: '11:55', duration: '2 ชม. 25 นาที' },
+            note: 'ถึงสนามบินคุนหมิงฉางสุ่ย 11:55 น. • ผ่าน ตม. เปิดใช้งาน eSIM / Roaming และตรวจรับกระเป๋าให้ครบ 5 ท่าน'
+          },
           { time: '13:00', title: 'นั่ง Metro ไปโรงแรม Fumanjia LOFT', transport: '🚇 Metro สาย 6 → สาย 4 (¥8/คน • ~65 นาที)', locId: 'fumanjia', ref: '1622932788244284', note: 'ขึ้นสาย 6 จาก Airport Center (机场中心) → เปลี่ยนสาย 4 ที่ Juhua (菊华) → ลง Kunming South Railway Station (昆明南火车站) แล้วเดินต่อ 8–10 นาที' },
           { time: '14:30', title: 'กินข้าวเที่ยง & พักผ่อน', transport: '🚶 เดินรอบที่พัก', locId: 'fumanjia', note: 'พักเหนื่อยหลังเดินทาง หรือเดินเล่นโซนร้านอาหารใกล้สถานีคุนหมิงหนาน' },
           { time: '18:30', title: 'มื้อเย็น & เดินเล่นชิลๆ', transport: '🚶 เดิน', locId: 'fumanjia', note: 'กลับเข้าที่พักเร็วหน่อย เพราะพรุ่งนี้ต้องออกเดินทาง 07:30 น.' }
@@ -1715,8 +1718,12 @@
         locIds: ['kmnan', 'gybei', 'yihua', 'hebin_stn', 'taiping', 'minsheng', 'jiaxiu'],
         events: [
           { time: '07:30', title: 'เช็กเอาต์ไปสถานีคุนหมิงหนาน', transport: '🚶 เดิน (~10 นาที) / 🚗 Didi (~5 นาที)', locId: 'kmnan', note: 'โรงแรมอยู่ใกล้สถานีมาก เผื่อเวลาสแกนกระเป๋าและตรวจพาสปอร์ต 1 ชม.' },
-          { time: '08:34', title: 'นั่งรถไฟ CRH ไปกุ้ยหยางเป่ย', transport: '🚄 รถไฟความเร็วสูง CRH (2 ชม. 52 นาที)', locId: 'kmnan', ref: '1622933417157102', note: 'ออกเดินทาง 08:34 น. → ถึงสถานี Guiyangbei 11:26 น. (ตั๋วรวม 5 คน ฿6,140.40)' },
-          { time: '11:26', title: 'ถึงสถานีกุ้ยหยางเป่ย & เข้า Yihua Yisu', transport: '🚇 Metro สาย 1 ลง Hebin Park (¥3) / 🚗 Didi 20–25 นาที', locId: 'yihua', ref: '1622932788614221', note: 'เช็คอิน 12:00 น. • ทานมื้อเที่ยงร้านใกล้ที่พัก พักเหนื่อยก่อนออกเที่ยวบ่าย' },
+          {
+            time: '08:34', title: 'รถไฟความเร็วสูง CRH (คุนหมิงหนาน → กุ้ยหยางเป่ย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿6,140.40)', locId: 'gybei', ref: '1622933417157102',
+            transit: { icon: '🚄', from: 'คุนหมิงหนาน', to: 'กุ้ยหยางเป่ย', depart: '08:34', arrive: '11:26', duration: '2 ชม. 52 นาที' },
+            note: 'ถึงสถานี Guiyangbei 11:26 น. เชื่อม Metro สาย 1 เข้าเมืองสะดวกมาก'
+          },
+          { time: '11:45', title: 'เข้าเช็กอิน Yihua Yisu Hostel & มื้อเที่ยง', transport: '🚇 Metro สาย 1 ลง Hebin Park (¥3) / 🚗 Didi 20–25 นาที', locId: 'yihua', ref: '1622932788614221', note: 'เช็คอิน 12:00 น. • ทานมื้อเที่ยงร้านใกล้ที่พัก พักเหนื่อยก่อนออกเที่ยวบ่าย' },
           { time: '13:45', title: 'นั่ง Metro จาก Hebin Park → Penshuichi', transport: '🚇 Metro Line 1 (¥2/คน • 2 สถานี)', locId: 'hebin_stn', note: 'ลงสถานี Penshuichi ออกทางออก Exit G เดินต่อไปถนนไท่ผิงลู่ได้เลย' },
           { time: '14:15', title: 'เดินเล่น & คาเฟ่ถนนไท่ผิงลู่ (Taiping Rd)', transport: '🚶 เดิน 3 นาที (138 ม.) จาก Penshuichi Exit G', locId: 'taiping', note: 'ย่านคาเฟ่และสตรีทฟู้ดริมคลอง ชิลช่วงบ่าย' },
           { time: '15:30', title: 'เดินชิมสตรีทฟู้ดถนนเจิ้งซิน (Zhengxin St)', transport: '🚶 เดิน 13 นาที (685 ม.) / 🚗 รถ 7 นาที (1.2 กม.)', locId: 'minsheng', note: 'ถนนสตรีทฟู้ดเก่าแก่ เดินเชื่อมจากไท่ผิงลู่ต่อไปหมินเชิงลู่ได้พอดี' },
@@ -1732,7 +1739,7 @@
         locIds: ['gybei', 'wjzstation', 'yanbang'],
         events: [
           { time: '07:45', title: 'นั่ง Metro ไปสถานีกุ้ยหยางเป่ย', transport: '🚶 เดิน + 🚇 Metro สาย 1 (¥3/คน • ~28 นาที)', locId: 'gybei', note: 'ขึ้น Metro สาย 1 จาก West Zhongshan Rd. / Hebin Park → ตรงถึง Guiyangbei Station ไม่ต้องกลัวรถติด' },
-          { time: '09:02', title: 'นั่งรถไฟ CRH ไปอู่เจียงจ่าย', transport: '🚄 รถไฟความเร็วสูง CRH (37 นาที)', locId: 'wjzstation', ref: '1622933415425025', note: 'ออก 09:02 น. → ถึงสถานี Wujiangzhai 09:39 น. (ตั๋วรวม 5 คน ฿1,244.65)' },
+          { time: '09:02', title: 'รถไฟความเร็วสูง CRH (กุ้ยหยางเป่ย → อู่เจียงจ่าย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿1,244.65)', locId: 'wjzstation', ref: '1622933415425025', transit: { icon: '🚄', from: 'กุ้ยหยางเป่ย', to: 'อู่เจียงจ่าย', depart: '09:02', arrive: '09:39', duration: '37 นาที' }, note: 'ถึงสถานี Wujiangzhai 09:39 น. ออกหน้าสถานีขึ้นรถชัตเติลบัสอุทยาน ¥10/คน ได้เลย' },
           { time: '09:50', title: 'ต่อรถชัตเติลเข้าหมู่บ้าน & เช็กอิน', transport: '🚌 ชัตเติลบัสอุทยาน (¥10/คน • 20 นาที)', locId: 'yanbang', ref: '1622932788244284', note: 'ลงที่ West Gate เช็กอินฝากกระเป๋าให้เจ้าหน้าที่ส่งไป Yanbang Inn (ที่พักรวมค่าเข้าหมู่บ้านแล้ว)' },
           { time: '12:00', title: 'มื้อเที่ยง Linjiang Food Street', transport: '🚶 เดินในหมู่บ้าน', locId: 'yanbang', note: 'ชิมปลาต้มเปรี้ยวกุ้ยโจวและอาหารพื้นเมืองริมแม่น้ำอู่เจียง' },
           { time: '13:30', title: 'เดินชมบ้านไม้เตี้ยวเจี่ยวโหล & สะพานหิน', transport: '🚶 เดินในหมู่บ้าน', locId: 'yanbang', note: '• ไฮไลท์: บ้านไม้ริมน้ำสีมรกต, หอโคมไฟ, ชงชาเตาถ่านริมน้ำ' },
@@ -1749,7 +1756,7 @@
           { time: '08:30', title: 'ล่องเรือพายไม้โบราณชมหมอกเช้า', transport: '🛶 เรือพายโบราณ (~¥60/คน)', locId: 'yanbang', note: 'บรรยากาศเช้าวันปีใหม่ หมอกลอยเหนือแม่น้ำสีมรกต ถ่ายรูปสวยมาก' },
           { time: '10:30', title: 'เดินเก็บตกคาเฟ่ & เช็กเอาต์', transport: '🚶 เดิน', locId: 'yanbang', note: 'ฝากกระเป๋าให้เจ้าหน้าที่ขนไปจุดรับ-ส่ง West Gate แล้วทานข้าวเที่ยง 12:00 ในหมู่บ้าน' },
           { time: '13:50', title: 'นั่งชัตเติลไปสถานีรถไฟอู่เจียงจ่าย', transport: '🚌 ชัตเติลบัสอุทยาน (¥10/คน • 20 นาที)', locId: 'wjzstation', note: 'ออกเดินทางจาก West Gate เผื่อเวลาถึงสถานีก่อนรถไฟออก ~50 นาที' },
-          { time: '15:10', title: 'นั่งรถไฟ CRH กลับกุ้ยหยางเป่ย', transport: '🚄 รถไฟความเร็วสูง CRH (44 นาที)', locId: 'gybei', ref: '1622933417500622', note: 'ออก 15:10 น. → ถึงสถานี Guiyangbei 15:54 น. (ตั๋วรวม 5 คน ฿1,245.25)' },
+          { time: '15:10', title: 'รถไฟความเร็วสูง CRH (อู่เจียงจ่าย → กุ้ยหยางเป่ย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿1,245.25)', locId: 'gybei', ref: '1622933417500622', transit: { icon: '🚄', from: 'อู่เจียงจ่าย', to: 'กุ้ยหยางเป่ย', depart: '15:10', arrive: '15:54', duration: '44 นาที' }, note: 'ถึงสถานี Guiyangbei 15:54 น. นั่ง Metro สาย 1 หรือเรียก Didi กลับเข้าที่พัก' },
           { time: '16:15', title: 'เข้าเช็กอิน Yihua Yisu Hostel (คืนที่ 4)', transport: '🚇 Metro สาย 1 (¥3/คน) / 🚗 Didi (~20–25 นาที)', locId: 'yihua', ref: '1622932789172342', note: 'Ref: 1622932789172342 (฿1,511.18) • เก็บกระเป๋า พักผ่อนสักครู่' },
           { time: '17:00', title: 'ช้อปปิ้ง & คาเฟ่ห้าง Guiyang MixC', transport: '🚇 Metro สาย 1 ลง Guiyang Railway Stn (เดิน 5 นาที 396 ม.)', locId: 'mixc', note: 'จากสถานีรถไฟกุ้ยหยาง: รถ 3 นาที (724 ม.) / เดิน 5 นาที (396 ม.) • ห้างอุ่นสบายหลบลมหนาว' },
           { time: '18:30', title: 'ถ่ายรูปตึกขาว White Palace เปิดไฟ', transport: '🚗 Didi จาก MixC 8 นาที (2.2 กม.)', locId: 'whitepalace', note: 'เปิดไฟสีทอง ~19:00 น. • จากสถานี Huaguoyuan: รถ 2 นาที (454 ม.) / เดิน 8 นาที (508 ม.)' },
@@ -1765,7 +1772,7 @@
           { time: '09:00', title: 'อาหารเช้า & ฝากกระเป๋าที่โรงแรม', transport: '🚶 เดิน', locId: 'yihua', note: 'ตื่นสบายๆ เช็กเอาต์แล้วฝากกระเป๋าไว้ที่ Yihua Yisu Hostel' },
           { time: '10:30', title: 'เที่ยวชิลสวนเฉียนหลิงซาน / คาเฟ่', transport: '🚇 Metro สาย 3 ลง Qianlingshan Park (¥2–¥3/คน)', locId: 'qianlingshan', note: 'หรือเลือกเดินซื้อของฝากย่าน Penshuichi / หมินเชิงลู่ ใกล้ที่พัก' },
           { time: '16:00', title: 'รับกระเป๋า & นั่ง Metro ไปกุ้ยหยางเป่ย', transport: '🚇 Metro สาย 1 (¥3/คน • ~20 นาที)', locId: 'gybei', note: 'นั่งรถไฟฟ้าเลี่ยงรถติดช่วงเย็น ถึงสถานีเผื่อเวลาตรวจกระเป๋า' },
-          { time: '17:58', title: 'นั่งรถไฟ CRH กลับคุนหมิงหนาน', transport: '🚄 รถไฟความเร็วสูง CRH (2 ชม. 51 นาที)', locId: 'kmnan', ref: '1622933415429631', note: 'ออก 17:58 น. → ถึงสถานี Kunming South 20:49 น. (ตั๋วรวม 5 คน ฿6,145.50)' },
+          { time: '17:58', title: 'รถไฟความเร็วสูง CRH (กุ้ยหยางเป่ย → คุนหมิงหนาน)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿6,145.50)', locId: 'kmnan', ref: '1622933415429631', transit: { icon: '🚄', from: 'กุ้ยหยางเป่ย', to: 'คุนหมิงหนาน', depart: '17:58', arrive: '20:49', duration: '2 ชม. 51 นาที' }, note: 'ถึงสถานี Kunming South 20:49 น. ทันต่อ Metro สาย 1 ยาวรวดเดียวเข้าเมือง' },
           { time: '21:05', title: 'นั่ง Metro ไป Kunming Ange Hotel', transport: '🚇 Metro สาย 1 (¥6/คน • ~42 นาที) + 🚶 เดิน', locId: 'ange', ref: '1622932788820669', note: 'ขึ้นสาย 1 จาก Kunming South Railway Station (昆明南火车站) → ลง Fude (福德) หรือ Kunming Railway Station (昆明火车站) พัก 2 คืน (2–4 ม.ค.)' }
         ]
       },
@@ -1789,8 +1796,11 @@
         events: [
           { time: '05:15', title: 'เช็กเอาต์ไปสนามบินคุนหมิงฉางสุ่ย', transport: '🚌 Airport Express Bus สาย 2 (¥25/คน • ~40 นาที)', locId: 'kmg', note: 'รถไฟฟ้า Metro เปิด 06:20 น. ไม่ทันไฟลท์เช้า แนะนำขึ้น Airport Express Bus สาย 2 ที่หน้า Kunming Railway Station (ออกตั้งแต่ 05:00 น. ทุก 20 นาที)' },
           { time: '06:15', title: 'เช็กอิน โหลดกระเป๋า & ผ่าน ตม.', transport: '✈️ สนามบินคุนหมิงฉางสุ่ย (KMG)', locId: 'kmg', ref: '1622933310710340', note: 'เผื่อเวลาอย่างน้อย 2 ชม. ก่อนเครื่องออก' },
-          { time: '08:15', title: 'บินกลับกรุงเทพฯ', transport: '✈️ China Eastern MU9635 (1 ชม. 35 นาที)', locId: 'bkk', ref: '1622933310710340', note: 'ออกจาก KMG 08:15 น. → ถึงสุวรรณภูมิ (BKK) 09:50 น. ตามเวลาไทย' },
-          { time: '09:50', title: 'ถึงสนามบินสุวรรณภูมิโดยสวัสดิภาพ 🏠', transport: '✈️ สนามบินสุวรรณภูมิ (BKK)', locId: 'bkk', note: 'จบทริปคุนหมิง–กุ้ยโจว 7 วัน 6 คืน สุดประทับใจ ✨' }
+          {
+            time: '08:15', title: 'เที่ยวบินขากลับ China Eastern MU9635', transport: '✈️ เครื่องบิน (เวลาไทยช้ากว่าจีน -1 ชม.)', locId: 'bkk', ref: '1622933310710340',
+            transit: { icon: '✈️', from: 'คุนหมิง (KMG)', to: 'กรุงเทพฯ (BKK)', depart: '08:15', arrive: '09:50', duration: '1 ชม. 35 นาที' },
+            note: 'ถึงสนามบินสุวรรณภูมิ 09:50 น. ตามเวลาไทย โดยสวัสดิภาพ 🏠 จบทริปคุนหมิง–กุ้ยโจว 7 วัน 6 คืน สุดประทับใจ ✨'
+          }
         ]
       }
     ];
@@ -1929,18 +1939,46 @@
         const mapBtns = (ev.extraLocs && ev.extraLocs.length)
           ? ev.extraLocs.map(ex => getMapBtnHTML(ex.id, true, ex.label)).join('')
           : (hasLoc ? getMapBtnHTML(ev.locId, true) : '');
-        return (
-          '<div onclick="openEventDetail(' + selectedDayIdx + ',' + idx + ')" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/90 space-y-2.5 cursor-pointer hover:border-sky-400 transition">' +
-            '<div class="flex items-stretch gap-3">' +
-              '<div class="flex flex-col items-center justify-center min-w-[82px] px-2.5 py-2 rounded-2xl bg-gradient-to-br from-[#0f172a] via-slate-900 to-sky-950 text-white shadow-md border border-sky-400/35 shrink-0">' +
-                '<span class="text-lg sm:text-xl font-black tracking-tight tabular-nums leading-none text-amber-300">' + esc(ev.time) + '</span>' +
-                '<span class="text-[10px] font-bold tracking-wider text-sky-200/90 mt-1">น. • #' + (idx + 1) + '</span>' +
+
+        let headerHTML = '';
+        if (ev.transit) {
+          const tr = ev.transit;
+          headerHTML =
+            '<div class="rounded-2xl bg-gradient-to-br from-[#0f172a] via-slate-900 to-sky-950 text-white px-3.5 py-3 shadow-md border border-sky-400/35 space-y-1.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-lg sm:text-xl font-black tracking-tight tabular-nums leading-none text-amber-300">' + esc(tr.depart) + '</span>' +
+                '<span class="text-[11px] font-bold text-sky-200 truncate">' + esc(ev.title) + '</span>' +
+                '<span class="text-lg sm:text-xl font-black tracking-tight tabular-nums leading-none text-emerald-300">' + esc(tr.arrive) + '</span>' +
               '</div>' +
-              '<div class="min-w-0 flex-1 flex flex-col justify-center space-y-1">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="text-xs sm:text-sm font-extrabold text-white shrink-0">' + esc(tr.from) + '</span>' +
+                '<div class="flex-1 flex flex-col items-center min-w-[70px]">' +
+                  '<div class="w-full flex items-center gap-1">' +
+                    '<div class="h-[2px] flex-1 bg-sky-400/70 rounded-full"></div>' +
+                    '<span class="text-sm leading-none">' + esc(tr.icon) + '</span>' +
+                    '<div class="h-[2px] flex-1 bg-sky-400/70 rounded-full"></div>' +
+                    '<span class="text-sky-300 text-xs font-black leading-none -ml-1">▶</span>' +
+                  '</div>' +
+                  '<span class="text-[11px] font-extrabold text-sky-200 mt-1">' + esc(tr.duration) + '</span>' +
+                '</div>' +
+                '<span class="text-xs sm:text-sm font-extrabold text-white shrink-0 text-right">' + esc(tr.to) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-xs font-semibold text-slate-600 px-0.5">' + esc(ev.transport) + '</div>';
+        } else {
+          headerHTML =
+            '<div class="flex items-start gap-2.5">' +
+              '<span class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-gradient-to-br from-[#0f172a] via-slate-900 to-sky-950 text-amber-300 text-base sm:text-lg font-black tracking-tight tabular-nums leading-none shadow-sm border border-sky-400/35 shrink-0">' + esc(ev.time) + '</span>' +
+              '<div class="min-w-0 flex-1 space-y-0.5 pt-0.5">' +
                 '<div class="text-sm sm:text-base font-extrabold text-[#0f172a] leading-snug">' + esc(ev.title) + '</div>' +
                 '<div class="text-xs font-semibold text-slate-600">' + esc(ev.transport) + '</div>' +
               '</div>' +
-            '</div>' +
+            '</div>';
+        }
+
+        return (
+          '<div onclick="openEventDetail(' + selectedDayIdx + ',' + idx + ')" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/90 space-y-2.5 cursor-pointer hover:border-sky-400 transition">' +
+            headerHTML +
             (ev.note ? '<div class="bg-slate-50 rounded-xl px-3 py-2 text-xs text-slate-700 leading-relaxed border border-slate-100">💡 ' + esc(ev.note) + '</div>' : '') +
             (ev.ref ? '<button type="button" onclick="event.stopPropagation(); copyText(\'' + esc(ev.ref) + '\',\'รหัสจอง\')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-extrabold active:scale-95 transition">📋 Ref: ' + esc(ev.ref) + '</button>' : '') +
             '<div class="flex flex-wrap items-center gap-2 pt-0.5">' +
@@ -2890,17 +2928,17 @@
     const WEATHER_FALLBACK = {
       kunming: {
         temp: 16, feelsLike: 15, min: 6, max: 18, humidity: 48, wind: 11, gusts: 20, windDir: 'SW',
-        aqi: 42, pm25: 10, type: 'sunny', label: 'แดดจัด', descEn: 'Hazy sunshine', updatedAt: '',
+        aqi: 42, pm25: 10, type: 'sunny', label: 'แดดอ่อนๆ ท้องฟ้าโปร่ง', descEn: 'แดดอ่อนๆ ท้องฟ้าโปร่ง', updatedAt: '',
         daily: []
       },
       guiyang: {
         temp: 6, feelsLike: 4, min: 1, max: 9, humidity: 78, wind: 9, gusts: 19, windDir: 'ENE',
-        aqi: 68, pm25: 20, type: 'cloudy', label: 'มีเมฆมาก', descEn: 'Cloudy and chilly', updatedAt: '',
+        aqi: 68, pm25: 20, type: 'cloudy', label: 'มีเมฆมาก อากาศเย็น', descEn: 'มีเมฆมาก อากาศเย็น', updatedAt: '',
         daily: []
       },
       wujiangzhai: {
         temp: 5, feelsLike: 3, min: 0, max: 8, humidity: 84, wind: 8, gusts: 17, windDir: 'NE',
-        aqi: 55, pm25: 14, type: 'fog', label: 'หมอกบาง', descEn: 'Misty and chilly', updatedAt: '',
+        aqi: 55, pm25: 14, type: 'fog', label: 'มีหมอกบาง อากาศหนาว', descEn: 'มีหมอกบาง อากาศหนาว', updatedAt: '',
         daily: []
       }
     };
@@ -2935,14 +2973,14 @@
     }
 
     function mapWmoToType(code) {
-      if (code === 0) return { type: 'sunny', label: 'ท้องฟ้าแจ่มใส', descEn: 'Mostly sunny', nightEn: 'Clear and cool' };
-      if (code === 1) return { type: 'sunny', label: 'แดดอ่อนๆ', descEn: 'Hazy sunshine', nightEn: 'Partly cloudy and chilly' };
-      if (code === 2) return { type: 'cloudy', label: 'มีเมฆบางส่วน', descEn: 'Mostly cloudy', nightEn: 'Partly cloudy' };
-      if (code === 3) return { type: 'cloudy', label: 'มีเมฆมาก', descEn: 'Cloudy and chilly', nightEn: 'Overcast' };
-      if (code === 45 || code === 48) return { type: 'fog', label: 'มีหมอก', descEn: 'Misty and foggy', nightEn: 'Foggy and chilly' };
-      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return { type: 'rain', label: 'มีฝนปรอย', descEn: 'Cloudy, a little rain', nightEn: 'Occasional evening rain' };
-      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { type: 'snow', label: 'หิมะ/ลูกเห็บ', descEn: 'Cold with light snow', nightEn: 'Freezing night' };
-      return { type: 'cloudy', label: 'มีเมฆมาก', descEn: 'Considerable cloudiness', nightEn: 'Cloudy' };
+      if (code === 0) return { type: 'sunny', label: 'ท้องฟ้าแจ่มใส', descEn: 'ท้องฟ้าแจ่มใส แดดดี', nightEn: 'กลางคืน: ท้องฟ้าโปร่ง เย็นสบาย' };
+      if (code === 1) return { type: 'sunny', label: 'แดดอ่อนๆ', descEn: 'แดดอ่อนๆ มีเมฆบาง', nightEn: 'กลางคืน: มีเมฆบางส่วน อากาศเย็น' };
+      if (code === 2) return { type: 'cloudy', label: 'มีเมฆบางส่วน', descEn: 'มีเมฆเป็นส่วนมาก', nightEn: 'กลางคืน: มีเมฆบางส่วน' };
+      if (code === 3) return { type: 'cloudy', label: 'มีเมฆมาก', descEn: 'มีเมฆมาก อากาศเย็น', nightEn: 'กลางคืน: เมฆครึ้ม อากาศหนาว' };
+      if (code === 45 || code === 48) return { type: 'fog', label: 'มีหมอก', descEn: 'มีหมอกลง อากาศเย็น', nightEn: 'กลางคืน: มีหมอก อากาศหนาว' };
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return { type: 'rain', label: 'มีฝนปรอย', descEn: 'มีเมฆมาก ฝนตกเล็กน้อย', nightEn: 'กลางคืน: มีฝนปรอยเป็นบางช่วง' };
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { type: 'snow', label: 'หิมะ/ลูกเห็บ', descEn: 'หนาวจัด หิมะตกเล็กน้อย', nightEn: 'กลางคืน: อากาศหนาวจัด' };
+      return { type: 'cloudy', label: 'มีเมฆมาก', descEn: 'มีเมฆมาก', nightEn: 'กลางคืน: มีเมฆมาก' };
     }
 
     function getWeatherSVG(type) {
@@ -3115,12 +3153,13 @@
       try {
         const parts = String(isoDate).split('-');
         const dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-        const dows = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-        const dow = idx === 0 ? 'TODAY' : dows[dt.getDay()];
-        const md = parseInt(parts[1], 10) + '/' + parseInt(parts[2], 10);
+        const dows = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+        const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        const dow = idx === 0 ? 'วันนี้' : dows[dt.getDay()];
+        const md = parseInt(parts[2], 10) + ' ' + months[parseInt(parts[1], 10) - 1];
         return { dow: dow, md: md };
       } catch (e) {
-        return { dow: 'DAY', md: isoDate };
+        return { dow: 'วัน', md: isoDate };
       }
     }
 
@@ -3138,36 +3177,36 @@
       const d0 = w.daily && w.daily[0] ? w.daily[0] : null;
       const d1 = w.daily && w.daily[1] ? w.daily[1] : null;
 
-      // 1. Tonight / Today Summary Card (AccuWeather Top Box)
+      // 1. สรุปสภาพอากาศวันนี้และพรุ่งนี้ (AccuWeather Style — ภาษาไทย)
       const sumBox = document.getElementById('weatherSummaryCard');
       if (sumBox && c) {
-        const todayMeta = d0 ? formatAccuDate(d0.date, 0) : { dow: 'TODAY', md: '' };
+        const todayMeta = d0 ? formatAccuDate(d0.date, 0) : { dow: 'วันนี้', md: '' };
         sumBox.innerHTML =
-          '<div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between text-[11px] font-black tracking-wider uppercase text-slate-500">' +
-            '<span>TODAY\'S WEATHER • ' + esc(c.name) + '</span>' +
+          '<div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between text-xs font-extrabold text-slate-500">' +
+            '<span>สภาพอากาศวันนี้ • ' + esc(c.name) + '</span>' +
             '<span class="text-[#0f172a]">' + esc(todayMeta.dow + (todayMeta.md ? ' ' + todayMeta.md : '')) + '</span>' +
           '</div>' +
           '<div class="p-3.5 space-y-2 text-xs sm:text-sm">' +
             '<div class="flex items-center gap-2.5">' +
               '<div class="w-6 h-6 shrink-0">' + getWeatherSVG(showType) + '</div>' +
-              '<div class="text-slate-800 font-semibold">' + esc(w.descEn || showLabel) + ' <span class="font-black text-[#0f172a]">Lo: ' + w.min + '°</span> <span class="text-slate-400">|</span> <span class="font-black text-[#0f172a]">Hi: ' + w.max + '°</span></div>' +
+              '<div class="text-slate-800 font-semibold">' + esc(w.descEn || showLabel) + ' <span class="font-black text-[#0f172a]">ต่ำสุด ' + w.min + '°</span> <span class="text-slate-400">|</span> <span class="font-black text-[#0f172a]">สูงสุด ' + w.max + '°</span></div>' +
             '</div>' +
             (d1 ? (
               '<div class="flex items-center gap-2.5">' +
                 '<div class="w-6 h-6 shrink-0">' + getWeatherSVG(d1.type) + '</div>' +
-                '<div class="text-slate-700 font-medium">Tomorrow: ' + esc(d1.descEn || d1.label) + ' <span class="font-black text-[#0f172a]">Hi: ' + d1.max + '°</span> / Lo: ' + d1.min + '°</div>' +
+                '<div class="text-slate-700 font-medium">พรุ่งนี้: ' + esc(d1.descEn || d1.label) + ' <span class="font-black text-[#0f172a]">สูงสุด ' + d1.max + '°</span> / ต่ำสุด ' + d1.min + '°</div>' +
               '</div>'
             ) : '') +
           '</div>';
       }
 
-      // 2. Current Weather Card (AccuWeather Second Box)
+      // 2. สภาพอากาศปัจจุบัน (AccuWeather Style — ภาษาไทย)
       const curBox = document.getElementById('weatherCurrentBox');
       if (curBox && c) {
         curBox.innerHTML =
-          '<div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between text-[11px] font-black tracking-wider uppercase text-slate-500">' +
-            '<span>CURRENT WEATHER</span>' +
-            '<span class="text-[#0f172a]">' + esc(w.updatedAt ? (w.updatedAt + ' น.') : 'LIVE') + '</span>' +
+          '<div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between text-xs font-extrabold text-slate-500">' +
+            '<span>สภาพอากาศปัจจุบัน</span>' +
+            '<span class="text-[#0f172a]">' + esc(w.updatedAt ? ('อัปเดต ' + w.updatedAt + ' น.') : 'เรียลไทม์') + '</span>' +
           '</div>' +
           '<div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">' +
             '<div class="space-y-1.5">' +
@@ -3175,30 +3214,30 @@
                 '<div class="w-16 h-16 shrink-0">' + getWeatherSVG(showType) + '</div>' +
                 '<div>' +
                   '<div class="text-4xl font-black text-[#0f172a] leading-none tracking-tight">' + Math.round(w.temp) + '<span class="text-2xl font-bold text-slate-400">°C</span></div>' +
-                  '<div class="text-xs font-bold text-slate-600 mt-1">RealFeel® <span class="text-[#0f172a] font-black">' + Math.round(w.feelsLike !== undefined ? w.feelsLike : w.temp) + '°</span></div>' +
+                  '<div class="text-xs font-bold text-slate-600 mt-1">รู้สึกเหมือน <span class="text-[#0f172a] font-black">' + Math.round(w.feelsLike !== undefined ? w.feelsLike : w.temp) + '°C</span></div>' +
                 '</div>' +
               '</div>' +
               '<div class="pt-0.5 flex items-center justify-between sm:justify-start sm:gap-3">' +
                 '<span class="text-sm font-extrabold text-[#0f172a]">' + esc(showLabel) + '</span>' +
-                '<button type="button" onclick="toggleCurrentMoreDetails()" class="text-[11px] font-black tracking-wide text-sky-700 hover:text-sky-900 uppercase">' + (showCurrentMoreDetails ? 'HIDE DETAILS ⌄' : 'MORE DETAILS ›') + '</button>' +
+                '<button type="button" onclick="toggleCurrentMoreDetails()" class="text-xs font-extrabold text-sky-700 hover:text-sky-900">' + (showCurrentMoreDetails ? 'ซ่อนรายละเอียด ⌄' : 'รายละเอียดเพิ่มเติม ›') + '</button>' +
               '</div>' +
             '</div>' +
             '<div class="divide-y divide-slate-200 text-xs">' +
-              '<div class="py-1.5 flex items-center justify-between"><span class="text-slate-500 font-semibold">Wind</span><span class="font-black text-[#0f172a]">' + esc(w.windDir || 'NE') + ' ' + Math.round(w.wind || 9) + ' km/h</span></div>' +
-              '<div class="py-1.5 flex items-center justify-between"><span class="text-slate-500 font-semibold">Wind Gusts</span><span class="font-black text-[#0f172a]">' + Math.round(w.gusts || 18) + ' km/h</span></div>' +
-              '<div class="py-1.5 flex items-center justify-between"><span class="text-slate-500 font-semibold">Air Quality</span><span class="font-black ' + aqiMeta.cls + '">' + esc(aqiMeta.text) + ' (AQI ' + (w.aqi || '-') + ')</span></div>' +
+              '<div class="py-1.5 flex items-center justify-between"><span class="text-slate-500 font-semibold">แรงลม</span><span class="font-black text-[#0f172a]">' + esc(w.windDir || 'NE') + ' ' + Math.round(w.wind || 9) + ' km/h</span></div>' +
+              '<div class="py-1.5 flex items-center justify-between"><span class="text-slate-500 font-semibold">ลมกระโชก</span><span class="font-black text-[#0f172a]">' + Math.round(w.gusts || 18) + ' km/h</span></div>' +
+              '<div class="py-1.5 flex items-center justify-between"><span class="text-slate-500 font-semibold">คุณภาพอากาศ</span><span class="font-black ' + aqiMeta.cls + '">' + esc(aqiMeta.th) + ' (AQI ' + (w.aqi || '-') + ')</span></div>' +
             '</div>' +
           '</div>' +
           (showCurrentMoreDetails ? (
             '<div class="px-4 pb-3.5 pt-2 border-t border-slate-100 bg-slate-50/80 grid grid-cols-3 gap-2 text-center text-[11px]">' +
-              '<div class="bg-white rounded-xl p-2 border border-slate-200"><div class="text-slate-400 font-bold">ความชื้น</div><div class="font-black text-[#0f172a]">' + (w.humidity || 65) + '%</div></div>' +
-              '<div class="bg-white rounded-xl p-2 border border-slate-200"><div class="text-slate-400 font-bold">PM 2.5</div><div class="font-black text-[#0f172a]">' + (w.pm25 !== undefined ? w.pm25 : '-') + ' µg/m³</div></div>' +
+              '<div class="bg-white rounded-xl p-2 border border-slate-200"><div class="text-slate-400 font-bold">ความชื้นสัมพัทธ์</div><div class="font-black text-[#0f172a]">' + (w.humidity || 65) + '%</div></div>' +
+              '<div class="bg-white rounded-xl p-2 border border-slate-200"><div class="text-slate-400 font-bold">PM2.5</div><div class="font-black text-[#0f172a]">' + (w.pm25 !== undefined ? w.pm25 : '-') + ' µg/m³</div></div>' +
               '<div class="bg-white rounded-xl p-2 border border-slate-200"><div class="text-slate-400 font-bold">ระดับ AQI</div><div class="font-black ' + aqiMeta.cls + '">' + esc(aqiMeta.th) + '</div></div>' +
             '</div>'
           ) : '');
       }
 
-      // 3. 10-Day Forecast List (AccuWeather Row Style + Expandable Click Details)
+      // 3. พยากรณ์อากาศ 10 วัน (แตะแต่ละวันเพื่อขยายดูรายละเอียด)
       const fBox = document.getElementById('weatherForecastList');
       if (fBox) {
         if (w.daily && w.daily.length) {
@@ -3210,7 +3249,7 @@
             return (
               '<div class="' + leftBar + ' transition">' +
                 '<button type="button" onclick="toggleWeatherDay(' + idx + ')" class="w-full px-3.5 py-3 flex items-center gap-2.5 text-left hover:bg-slate-50 active:bg-slate-100 transition">' +
-                  '<div class="w-12 shrink-0 leading-tight">' +
+                  '<div class="w-14 shrink-0 leading-tight">' +
                     '<div class="text-xs font-black text-[#0f172a]">' + esc(dt.dow) + '</div>' +
                     '<div class="text-[11px] font-semibold text-slate-400">' + esc(dt.md) + '</div>' +
                   '</div>' +
@@ -3232,29 +3271,29 @@
                   '<div class="px-3.5 pb-3.5 pt-1 bg-slate-50/90 border-t border-slate-100 space-y-2.5">' +
                     '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">' +
                       '<div class="bg-white rounded-xl p-2.5 border border-slate-200">' +
-                        '<div class="text-[10px] font-bold text-slate-400 uppercase">RealFeel® (รู้สึกเหมือน)</div>' +
+                        '<div class="text-[10px] font-bold text-slate-400">รู้สึกเหมือน (RealFeel®)</div>' +
                         '<div class="text-sm font-black text-[#0f172a]">' + d.feelsMax + '° / ' + d.feelsMin + '°C</div>' +
                       '</div>' +
                       '<div class="rounded-xl p-2.5 border ' + dAqi.bg + '">' +
-                        '<div class="text-[10px] font-bold text-slate-500 uppercase">Air Quality ' + (d.aqiEst ? '(คาดการณ์)' : '') + '</div>' +
-                        '<div class="text-sm font-black ' + dAqi.cls + '">' + esc(dAqi.text) + ' • AQI ' + (d.aqi || '-') + '</div>' +
+                        '<div class="text-[10px] font-bold text-slate-500">คุณภาพอากาศ ' + (d.aqiEst ? '(คาดการณ์)' : '') + '</div>' +
+                        '<div class="text-sm font-black ' + dAqi.cls + '">' + esc(dAqi.th) + ' • AQI ' + (d.aqi || '-') + '</div>' +
                         '<div class="text-[10px] text-slate-600 font-semibold">PM2.5: ' + (d.pm25 !== null && d.pm25 !== undefined ? d.pm25 + ' µg/m³' : '-') + '</div>' +
                       '</div>' +
                       '<div class="bg-white rounded-xl p-2.5 border border-slate-200">' +
-                        '<div class="text-[10px] font-bold text-slate-400 uppercase">ลม &amp; ลมกระโชก</div>' +
+                        '<div class="text-[10px] font-bold text-slate-400">แรงลม &amp; ลมกระโชก</div>' +
                         '<div class="text-sm font-black text-[#0f172a]">' + esc(d.windDir) + ' ' + d.windMax + ' km/h</div>' +
-                        '<div class="text-[10px] text-slate-500 font-semibold">Gusts: ' + d.gustMax + ' km/h</div>' +
+                        '<div class="text-[10px] text-slate-500 font-semibold">ลมกระโชก: ' + d.gustMax + ' km/h</div>' +
                       '</div>' +
                       '<div class="bg-white rounded-xl p-2.5 border border-slate-200">' +
-                        '<div class="text-[10px] font-bold text-slate-400 uppercase">โอกาสฝน / ปริมาณ</div>' +
+                        '<div class="text-[10px] font-bold text-slate-400">โอกาสฝน / ปริมาณ</div>' +
                         '<div class="text-sm font-black text-sky-700">' + d.rainProb + '% <span class="text-xs font-bold text-slate-500">(' + d.rainMm + ' mm)</span></div>' +
                       '</div>' +
                       '<div class="bg-white rounded-xl p-2.5 border border-slate-200">' +
-                        '<div class="text-[10px] font-bold text-slate-400 uppercase">UV Index สูงสุด</div>' +
+                        '<div class="text-[10px] font-bold text-slate-400">ดัชนี UV สูงสุด</div>' +
                         '<div class="text-sm font-black text-amber-600">' + d.uv + ' ' + (d.uv >= 6 ? '(สูง)' : (d.uv >= 3 ? '(ปานกลาง)' : '(ต่ำ)')) + '</div>' +
                       '</div>' +
                       '<div class="bg-white rounded-xl p-2.5 border border-slate-200">' +
-                        '<div class="text-[10px] font-bold text-slate-400 uppercase">พระอาทิตย์ขึ้น / ตก</div>' +
+                        '<div class="text-[10px] font-bold text-slate-400">พระอาทิตย์ขึ้น / ตก</div>' +
                         '<div class="text-xs font-black text-[#0f172a]">🌅 ' + esc(d.sunrise) + ' • 🌇 ' + esc(d.sunset) + '</div>' +
                       '</div>' +
                     '</div>' +
@@ -3265,7 +3304,7 @@
             );
           }).join('');
         } else {
-          fBox.innerHTML = '<div class="text-xs text-slate-500 p-4">โหมดออฟไลน์: แตะปุ่ม "🔄 รีเฟรช" เมื่อมีอินเทอร์เน็ตเพื่อโหลดพยากรณ์ 10 วัน, RealFeel® และคุณภาพอากาศ (AQI)</div>';
+          fBox.innerHTML = '<div class="text-xs text-slate-500 p-4">โหมดออฟไลน์: แตะปุ่ม "🔄 รีเฟรช" เมื่อมีอินเทอร์เน็ตเพื่อโหลดพยากรณ์ 10 วัน, อุณหภูมิรู้สึกเหมือน และคุณภาพอากาศ (AQI)</div>';
         }
       }
 
