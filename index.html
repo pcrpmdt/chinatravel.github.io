@@ -662,7 +662,7 @@
           </div>
           <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
             <button id="scopeDayBtn" type="button" onclick="setCarouselScope('day')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition">วันนี้</button>
-            <button id="scopeAllBtn" type="button" onclick="setCarouselScope('all')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition">ทุกที่ (16)</button>
+            <button id="scopeAllBtn" type="button" onclick="setCarouselScope('all')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition">ทุกที่ (17)</button>
           </div>
         </div>
         <div id="carouselTrack" class="flex gap-3 overflow-x-auto no-scrollbar snap-x-mandatory pb-2"></div>
@@ -1319,9 +1319,29 @@
         en: 'Qianlingshan Park',
         zh: '黔灵山公园',
         address: '4A Scenic Area • No.187, Zaoshan Road',
-        usedOn: '2 ม.ค.',
+        usedOn: 'ตัวเลือกสำรอง',
         mapUrl: 'https://surl.amap.com/eM0h70u151rk',
         tip: 'สวนสาธารณะและวัดดังกลางเมืองกุ้ยหยาง เดินทางสะดวกด้วย Metro สาย 3 ลงสถานี Qianlingshan Park'
+      },
+      libo_stn: {
+        id: 'libo_stn', city: 'ลี่ปัว', cat: '🚄 สถานีรถไฟ',
+        th: 'สถานีรถไฟลี่ปัว (Libo Railway Station)',
+        en: 'Libo Railway Station',
+        zh: '荔波站',
+        address: 'High-speed rail station • Chaoyangzhen, Libo',
+        usedOn: '2 ม.ค.',
+        mapUrl: 'https://surl.amap.com/3diWRNPIt009',
+        tip: 'สถานีรถไฟความเร็วสูงลี่ปัว มีรถชัตเติลบัสตรงไปประตูตะวันออกอุทยานเสี่ยวชีข่ง (~25–30 นาที)'
+      },
+      xiaoqikong: {
+        id: 'xiaoqikong', city: 'ลี่ปัว', cat: '🏞️ อุทยาน 5A',
+        th: 'อุทยานเสี่ยวชีข่ง (Xiaoqikong Scenic Area)',
+        en: 'Xiaoqikong Scenic Area',
+        zh: '荔波小七孔景区',
+        address: '5A Scenic Area • No.6, Jingqu Road, Xiaoqikongzhen',
+        usedOn: '2 ม.ค.',
+        mapUrl: 'https://surl.amap.com/2rBLR010cki',
+        tip: 'อุทยานระดับ 5A มรดกโลก • ไฮไลท์: สะพานโบราณ 7 โค้ง, น้ำตกลาย่า, น้ำตก 68 ชั้น, ทะเลสาบมังกรหลับ (ใช้รถบัสในอุทยาน)'
       },
       mixc: {
         id: 'mixc', city: 'กุ้ยหยาง', cat: '🛍️ ห้างสรรพสินค้า',
@@ -1494,8 +1514,9 @@
       'yanbang',      // #12 Day 3 • 31 ธ.ค. 09:50
       'mixc',         // #13 Day 4 • 1 ม.ค. 16:30
       'whitepalace',  // #14 Day 4 • 1 ม.ค. 17:30
-      'qianlingshan', // #15 Day 5 • 2 ม.ค. 10:30
-      'ange'          // #16 Day 5 • 2 ม.ค. 21:05
+      'libo_stn',     // #15 Day 5 • 2 ม.ค. 08:39
+      'xiaoqikong',   // #16 Day 5 • 2 ม.ค. 09:20
+      'ange'          // #17 Day 5 • 2 ม.ค. 21:05
     ];
 
     const LOC_SCHEDULE_META = {
@@ -1513,7 +1534,9 @@
       yanbang:      { orderLabel: 'Day 3 • 31 ธ.ค. 09:50', anim: 'water_village', tag: '🏮 Water Village' },
       mixc:         { orderLabel: 'Day 4 • 1 ม.ค. 16:30',  anim: 'mall',          tag: '🛍️ Shopping Mall' },
       whitepalace:  { orderLabel: 'Day 4 • 1 ม.ค. 17:30',  anim: 'white_palace',  tag: '🏰 Golden Palace' },
-      qianlingshan: { orderLabel: 'Day 5 • 2 ม.ค. 10:30',  anim: 'park',          tag: '🏞️ Scenic Park' },
+      libo_stn:     { orderLabel: 'Day 5 • 2 ม.ค. 08:39',  anim: 'train_arrive',  tag: '🚄 CRH Arrive' },
+      xiaoqikong:   { orderLabel: 'Day 5 • 2 ม.ค. 09:20',  anim: 'park',          tag: '🏞️ 5A Scenic Area' },
+      qianlingshan: { orderLabel: 'ตัวเลือกสำรอง',          anim: 'park',          tag: '🏞️ Scenic Park' },
       ange:         { orderLabel: 'Day 5 • 2 ม.ค. 21:05',  anim: 'hotel_night',   tag: '🏨 Hotel Night' }
     };
 
@@ -1797,14 +1820,17 @@
         ]
       },
       {
-        day: 5, dateShort: '2 ม.ค.', dateFull: '2 ม.ค. 2027', city: 'คุนหมิง', weatherCity: 'kunming',
-        routeSummary: 'กุ้ยหยางเป่ย 🚄 คุนหมิงหนาน',
+        day: 5, dateShort: '2 ม.ค.', dateFull: '2 ม.ค. 2027', city: 'ลี่ปัว → คุนหมิง', weatherCity: 'guiyang',
+        routeSummary: 'กุ้ยหยางเป่ย 🚄 ลี่ปัว 🏞️ เสี่ยวชีข่ง 🚄 คุนหมิงหนาน',
         hotel: 'Kunming Ange City Walk Inn',
-        locIds: ['yihua', 'qianlingshan', 'gybei', 'kmnan', 'ange'],
+        locIds: ['gybei', 'libo_stn', 'xiaoqikong', 'kmnan', 'ange'],
         events: [
-          { time: '09:00', title: 'อาหารเช้า & ฝากกระเป๋าที่โรงแรม', transport: '🚶 เดิน', locId: 'yihua', note: 'ตื่นสบายๆ เช็กเอาต์แล้วฝากกระเป๋าไว้ที่ Yihua Yisu Hostel' },
-          { time: '10:30', title: 'เที่ยวชิลสวนเฉียนหลิงซาน / คาเฟ่', transport: '🚇 Metro สาย 3 ลง Qianlingshan Park (¥2–¥3/คน)', locId: 'qianlingshan', note: 'หรือเลือกเดินซื้อของฝากย่าน Penshuichi / หมินเชิงลู่ ใกล้ที่พัก' },
-          { time: '16:00', title: 'รับกระเป๋า & นั่ง Metro ไปกุ้ยหยางเป่ย', transport: '🚇 Metro สาย 1 (¥3/คน • ~20 นาที)', locId: 'gybei', note: 'นั่งรถไฟฟ้าเลี่ยงรถติดช่วงเย็น ถึงสถานีเผื่อเวลาตรวจกระเป๋า' },
+          { time: '05:50', title: 'เช็กเอาต์ & เรียก Didi ไปสถานีกุ้ยหยางเป่ย', transport: '🚗 Didi (~20–25 นาที • Metro เปิด 06:30 ไม่ทัน)', locId: 'gybei', note: 'เช็กเอาต์จาก Yihua Yisu Hostel แล้วฝากกระเป๋าใหญ่ไว้ที่จุดฝากกระเป๋าสถานีกุ้ยหยางเป่ย (贵阳北站) ก่อนขึ้นรถไฟ' },
+          { time: '07:04', title: 'รถไฟความเร็วสูง CRH (กุ้ยหยางเป่ย → ลี่ปัว)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿2,804.95)', locId: 'libo_stn', ref: '1622933419294805', transit: { icon: '🚄', label: 'CRH', from: 'กุ้ยหยางเป่ย', to: 'ลี่ปัว', depart: '07:04', arrive: '08:39', duration: '1 ชม. 35 นาที' }, note: 'ถึงสถานี Libo Railway Station (荔波站) เวลา 08:39 น.' },
+          { time: '08:50', title: 'ต่อรถชัตเติลไปอุทยานเสี่ยวชีข่ง', transport: '🚌 ชัตเติลบัสอุทยาน (~¥10–15/คน • 25–30 นาที) / 🚗 Didi', locId: 'xiaoqikong', note: 'ออกจากสถานี Libo ขึ้นรถตรงไปประตูตะวันออก (East Gate) ของอุทยานเสี่ยวชีข่ง' },
+          { time: '09:20', title: 'เที่ยวอุทยานเสี่ยวชีข่ง (Xiaoqikong 5A) & มื้อเที่ยง', transport: '🚌 รถบัสอุทยาน + 🚶 เดินชมธรรมชาติ', locId: 'xiaoqikong', note: 'ไฮไลท์: สะพานโบราณ 7 โค้ง (小七孔古桥), น้ำตกลาย่า, น้ำตก 68 ชั้น, ทะเลสาบมังกรหลับ (卧龙潭) • เผื่อเวลาออกเดินทางกลับ 13:50 น.' },
+          { time: '13:50', title: 'นั่งชัตเติลกลับสถานีรถไฟลี่ปัว', transport: '🚌 ชัตเติลบัสอุทยาน (~25–30 นาที) / 🚗 Didi', locId: 'libo_stn', note: 'เผื่อเวลาถึงสถานี Libo Railway Station ก่อนรถไฟออก ~40 นาที' },
+          { time: '14:57', title: 'รถไฟความเร็วสูง CRH (ลี่ปัว → กุ้ยหยางเป่ย)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿3,750.10)', locId: 'gybei', ref: '1622933419295362', transit: { icon: '🚄', label: 'CRH', from: 'ลี่ปัว', to: 'กุ้ยหยางเป่ย', depart: '14:57', arrive: '16:03', duration: '1 ชม. 6 นาที' }, note: 'ถึงสถานีกุ้ยหยางเป่ย 16:03 น. • รับกระเป๋าที่ฝากไว้ พักทานอาหารเย็นเบาๆ รอต่อรถไฟไปคุนหมิง' },
           { time: '17:58', title: 'รถไฟความเร็วสูง CRH (กุ้ยหยางเป่ย → คุนหมิงหนาน)', transport: '🚄 รถไฟความเร็วสูง CRH • 5 ท่าน (฿6,145.50)', locId: 'kmnan', ref: '1622933415429631', transit: { icon: '🚄', label: 'CRH', from: 'กุ้ยหยางเป่ย', to: 'คุนหมิงหนาน', depart: '17:58', arrive: '20:49', duration: '2 ชม. 51 นาที' }, note: 'ถึงสถานี Kunming South 20:49 น. ทันต่อ Metro สาย 1 ยาวรวดเดียวเข้าเมือง' },
           { time: '21:05', title: 'นั่ง Metro ไป Kunming Ange Hotel', transport: '🚇 Metro สาย 1 (¥6/คน • ~42 นาที) + 🚶 เดิน', locId: 'ange', ref: '1622932788820669', note: 'ขึ้นสาย 1 จาก Kunming South Railway Station (昆明南火车站) → ลง Fude (福德) หรือ Kunming Railway Station (昆明火车站) พัก 2 คืน (2–4 ม.ค.)' }
         ]
@@ -2387,18 +2413,11 @@
       // Day 5 (2 Jan)
       [
         {
-          city: 'guiyang', label: 'ที่พัก → สวนเฉียนหลิงซาน (ชิลช่วงสาย)',
-          origin: 'hebin', dest: 'qianlingshan', transfers: ['beijing'],
-          activeEdges: [['G1','hebin','zhongshan'],['G1','zhongshan','penshuichi'],['G1','penshuichi','beijing'],['G3','beijing','qianlingshan']],
-          fareCNY: 2, duration: '~15 นาที',
-          steps: 'ขึ้นสาย 1 ไปเปลี่ยนสาย 3 ที่ 北京路 (Beijing Rd.) ลง 黔灵山公园 (Qianlingshan Park)'
-        },
-        {
-          city: 'kunming', label: 'คุนหมิงหนาน → Kunming Ange Hotel',
+          city: 'kunming', label: 'คุนหมิงหนาน → Kunming Ange Hotel (ช่วงค่ำ)',
           origin: 'kmnan', dest: 'fude', transfers: [],
           activeEdges: [['L1','kmnan','lianda'],['L1','lianda','chunrong'],['L1','chunrong','dounan'],['L1','dounan','wujiaba'],['L1','wujiaba','fude']],
           fareCNY: 6, duration: '~42 นาที',
-          steps: 'ลงรถไฟ CRH ที่ 昆明南火车站 20:49 น. ต่อสาย 1 ยาวรวดเดียวไม่ต้องเปลี่ยนสาย ลงสถานี 福德 (Fude) หรือ 昆明火车站 แล้วเดินเข้า Kunming Ange Hotel'
+          steps: 'ลงรถไฟ CRH ที่ 昆明南火车站 20:49 น. ต่อสาย 1 ยาวรวดเดียวไม่ต้องเปลี่ยนสาย ลงสถานี 福德 (Fude) หรือ 昆明火车站 แล้วเดินเข้า Kunming Ange Hotel (ส่วนเช้า 05:50 ที่กุ้ยหยาง Metro ยังไม่เปิด ให้เรียก Didi ไปสถานีกุ้ยหยางเป่ย)'
         }
       ],
       // Day 6 (3 Jan)
@@ -2428,7 +2447,10 @@
       [{ title: 'วันนี้เน้นรถไฟ CRH + Metro กุ้ยหยาง', priceCNY: 3, time: '18 นาที', schedule: 'Metro เปิด 06:30–23:00', info: 'จากกุ้ยหยางเป่ยเข้าที่พักและเที่ยวในเมือง ใช้ Metro สาย 1 และเดินเชื่อมระหว่างจุดสะดวกและเร็วที่สุด ไม่ต้องใช้รถชัตเติล' }],
       [{ title: 'รถชัตเติลบัสอุทยานอู่เจียงจ่าย (สถานีรถไฟ → ประตูตะวันตก West Gate)', priceCNY: 10, time: '~20 นาที', schedule: 'จอดรอรับหน้าสถานีอู่เจียงจ่ายทุกรอบรถไฟ CRH', info: 'ออกจากสถานี Wujiangzhai Station ซื้อตั๋ว ¥10/คน (หรือเหมาแท็กซี่ ~¥30/คัน) ส่งตรงถึง West Gate เพื่อเช็กอินเข้า Yanbang Inn' }],
       [{ title: 'รถชัตเติลบัสอุทยานอู่เจียงจ่าย (West Gate → สถานีรถไฟอู่เจียงจ่าย)', priceCNY: 10, time: '~20 นาที', schedule: 'ออกทุก 20–30 นาที แนะนำขึ้นรอบ 13:50 น.', info: 'ออกจาก West Gate ไปสถานีรถไฟให้ทัน CRH รอบ 15:10 น. อย่าลืมแจ้งโรงแรมขนกระเป๋าไปรอที่จุดรับส่งล่วงหน้า' }],
-      [{ title: 'วันนี้เน้นรถไฟ CRH (กุ้ยหยางเป่ย → คุนหมิงหนาน) + Metro สาย 1', priceCNY: 6, time: '42 นาที', schedule: 'Metro สาย 1 เปิดถึง 22:20 น.', info: 'ถึงคุนหมิงหนาน 20:49 น. ทันรถไฟฟ้าสาย 1 สบายๆ นั่งยาวลง Fude / Kunming Railway Station ถึงที่พักเลย' }],
+      [
+        { title: 'รถชัตเติลบัสอุทยานเสี่ยวชีข่ง (สถานีรถไฟลี่ปัว ⇄ ประตูตะวันออก Xiaoqikong)', priceCNY: 12, time: '~25–30 นาที', schedule: 'จอดรอรับหน้าสถานี Libo Railway Station (荔波站) ทุกรอบรถไฟ CRH', info: 'ขาไปลงรถไฟ 08:39 น. ขึ้นรถชัตเติลตรงไปอุทยานเสี่ยวชีข่ง (荔波小七孔景区) • ขากลับควรขึ้นชัตเติลรอบ 13:50 น. เพื่อกลับมาทันรถไฟ CRH รอบ 14:57 น.' },
+        { title: 'ช่วงค่ำ: รถไฟ CRH กุ้ยหยางเป่ย → คุนหมิงหนาน + Metro สาย 1', priceCNY: 6, time: '42 นาที', schedule: 'Metro สาย 1 คุนหมิง เปิดถึง 22:20 น.', info: 'ถึงคุนหมิงหนาน 20:49 น. ทันรถไฟฟ้าสาย 1 สบายๆ นั่งยาวลง Fude ถึง Kunming Ange Hotel' }
+      ],
       [{ title: 'รถบัสชมเมือง / Metro เที่ยวคุนหมิง', priceCNY: 2, time: '15–25 นาที', schedule: 'ตลอดวัน 06:20–22:30', info: 'เที่ยวทะเลสาบมรกต ถนนเก่าคุนหมิง และถนนหนานผิง ใช้ Metro หรือรถเมล์ในเมือง ¥2 สะดวกและประหยัดมาก' }],
       [{ title: 'Airport Express Bus สาย 2 (สถานีรถไฟคุนหมิง → สนามบิน KMG) ⭐ แนะนำสุด!', priceCNY: 25, time: '~40 นาที', schedule: 'รถออกตั้งแต่ 05:00 น. (ทุก 20 นาที)', info: '⭐ สำคัญมาก: ไฟลท์กลับ MU9635 ออก 08:15 น. ต้องไปถึงสนามบิน ~06:15 น. (รถไฟฟ้ายังไม่เปิด) ให้เดิน/เรียกรถไปจุดขึ้นรถหน้า Kunming Railway Station (ห่าง Ange Hotel นิดเดียว) ขึ้นรอบ 05:15–05:20 น. ทันเช็กอินแน่นอน!' }]
     ];
@@ -2450,7 +2472,9 @@
         { zh: '北京西路站', py: 'Beijing West Road (Subway Station)', locId: 'beijingwest_stn' },
         { zh: '黔灵山公园', py: 'Qianlingshan Park (4A Scenic Area)', locId: 'qianlingshan' },
         { zh: '贵阳万象城', py: 'Guiyang the Mixc (Shopping Mall)', locId: 'mixc' },
-        { zh: '花果园国际文化艺术交流中心', py: 'White Palace / Huaguo Park Cultural Art Center', locId: 'whitepalace' }
+        { zh: '花果园国际文化艺术交流中心', py: 'White Palace / Huaguo Park Cultural Art Center', locId: 'whitepalace' },
+        { zh: '荔波站', py: 'Libo Railway Station (2 Jan CRH)', locId: 'libo_stn' },
+        { zh: '荔波小七孔景区', py: 'Xiaoqikong Scenic Area 5A (2 Jan)', locId: 'xiaoqikong' }
       ]
     };
 
@@ -3029,10 +3053,12 @@
         ]
       },
       {
-        date: '📅 2 ม.ค. 2027 (Day 5 • กุ้ยหยาง → คุนหมิง)',
+        date: '📅 2 ม.ค. 2027 (Day 5 • กุ้ยหยาง ⇄ ลี่ปัว เสี่ยวชีข่ง → คุนหมิง)',
         items: [
-          { type: '🚄 รถไฟความเร็วสูง CRH', title: 'กุ้ยหยางเป่ย → คุนหมิงหนาน', detail: 'ออก 17:58 → ถึง 20:49 น. • 5 ท่าน (฿6,145.50)', ref: '1622933415429631', locId: 'kmnan' },
-          { type: '🏨 ที่พักคืนที่ 5–6', title: 'Kunming Ange Hotel (City Walk Inn)', detail: 'เช็กอิน 2 ม.ค. – เช็กเอาต์ 4 ม.ค. (2 คืน)', ref: '1622932788820669', locId: 'ange' }
+          { type: '🚄 รถไฟความเร็วสูง CRH (ขาไปลี่ปัว)', title: 'กุ้ยหยางเป่ย → ลี่ปัว (Libo)', detail: 'ออก 07:04 → ถึง 08:39 น. (1 ชม. 35 นาที) • 5 ท่าน (฿2,804.95)', ref: '1622933419294805', locId: 'libo_stn' },
+          { type: '🚄 รถไฟความเร็วสูง CRH (ขากลับกุ้ยหยาง)', title: 'ลี่ปัว (Libo) → กุ้ยหยางเป่ย', detail: 'ออก 14:57 → ถึง 16:03 น. (1 ชม. 6 นาที) • 5 ท่าน (฿3,750.10)', ref: '1622933419295362', locId: 'gybei' },
+          { type: '🚄 รถไฟความเร็วสูง CRH (ไปคุนหมิง)', title: 'กุ้ยหยางเป่ย → คุนหมิงหนาน', detail: 'ออก 17:58 → ถึง 20:49 น. (2 ชม. 51 นาที) • 5 ท่าน (฿6,145.50)', ref: '1622933415429631', locId: 'kmnan' },
+          { type: '🏨 ที่พักคืนที่ 5–6', title: 'Kunming Ange Hotel (City Walk Inn)', detail: 'เช็กอิน 2 ม.ค. – เช็กเอาต์ 4 ม.ค. (2 คืน • ฿1,780.96)', ref: '1622932788820669', locId: 'ange' }
         ]
       },
       {
@@ -3685,7 +3711,9 @@
       ['ร้านอาหาร','ขอถ้วยแบ่ง 5 ใบ','请给五个小碗','Qǐng gěi wǔ gè xiǎowǎn','แบ่งทานร่วมกัน 5 คน'],
       ['ร้านอาหาร','ไม่ใส่เครื่องในสัตว์','不要内脏','Bù yào nèizàng','สำหรับคนไม่ทานเครื่องใน'],
       ['เดินทาง','ทางเข้าอยู่ด้านไหน','入口在哪里？','Rùkǒu zài nǎlǐ?','ถามทางเข้าสถานีหรือสวน'],
-      ['เดินทาง','ทางออกอยู่ด้านไหน','出口在哪里？','Chūkǒu zài nǎlǐ?','ถามทางออก']
+      ['เดินทาง','ทางออกอยู่ด้านไหน','出口在哪里？','Chūkǒu zài nǎlǐ?','ถามทางออก'],
+      ['เดินทาง','สถานีรถไฟลี่ปัว (Libo)','荔波站','Lìbō Zhàn','สถานี CRH วันที่ 2 ม.ค. (07:04→08:39 / 14:57→16:03)'],
+      ['เดินทาง','อุทยานเสี่ยวชีข่ง (Xiaoqikong 5A)','荔波小七孔景区','Lìbō Xiǎoqīkǒng Jǐngqū','ขึ้นชัตเติลหน้าสถานีลี่ปัว ~25-30 นาที']
     ];
 
     // Trip-Specific Smart Q&A Knowledge Base (Extensive Keywords for Instant Chat Replies)
@@ -3693,7 +3721,7 @@
       {
         keys: ['รหัสจอง', 'booking', 'ref', 'ตั๋ว', 'บุ๊คกิ้ง', 'เลขจอง', 'โค้ด', 'order'],
         title: '🎫 รวมรหัสจองทั้งหมด (5 ท่าน)',
-        body: '• ✈️ ตั๋วเครื่องบิน MU9642 & MU9635: 1622933310710340\n• 🚄 CRH 30 ธ.ค. (คุนหมิงหนาน→กุ้ยหยางเป่ย 08:34→11:26): 1622933417157102\n• 🚄 CRH 31 ธ.ค. (กุ้ยหยางเป่ย→อู่เจียงจ่าย 09:02→09:39): 1622933415425025\n• 🚄 CRH 1 ม.ค. (อู่เจียงจ่าย→กุ้ยหยางเป่ย 15:10→15:54): 1622933417500622\n• 🚄 CRH 2 ม.ค. (กุ้ยหยางเป่ย→คุนหมิงหนาน 17:58→20:49): 1622933415429631\n• 🏨 คืน 1 Fumanjia LOFT: 1622932788244284\n• 🏨 คืน 2 Yihua Yisu: 1622932788614221\n• 🏨 คืน 3 Yanbang Inn: 1622932788244284\n• 🏨 คืน 4 Yihua Yisu: 1622932789172342\n• 🏨 คืน 5–6 Ange Hotel: 1622932788820669',
+        body: '• ✈️ ตั๋วเครื่องบิน MU9642 & MU9635: 1622933310710340\n• 🚄 CRH 30 ธ.ค. (คุนหมิงหนาน→กุ้ยหยางเป่ย 08:34→11:26): 1622933417157102\n• 🚄 CRH 31 ธ.ค. (กุ้ยหยางเป่ย→อู่เจียงจ่าย 09:02→09:39): 1622933415425025\n• 🚄 CRH 1 ม.ค. (อู่เจียงจ่าย→กุ้ยหยางเป่ย 15:10→15:54): 1622933417500622\n• 🚄 CRH 2 ม.ค. (กุ้ยหยางเป่ย→ลี่ปัว 07:04→08:39): 1622933419294805\n• 🚄 CRH 2 ม.ค. (ลี่ปัว→กุ้ยหยางเป่ย 14:57→16:03): 1622933419295362\n• 🚄 CRH 2 ม.ค. (กุ้ยหยางเป่ย→คุนหมิงหนาน 17:58→20:49): 1622933415429631\n• 🏨 คืน 1 Fumanjia LOFT: 1622932788244284\n• 🏨 คืน 2 Yihua Yisu: 1622932788614221\n• 🏨 คืน 3 Yanbang Inn: 1622932788244284\n• 🏨 คืน 4 Yihua Yisu: 1622932789172342\n• 🏨 คืน 5–6 Ange Hotel: 1622932788820669',
         zh: '这是我的订单号', py: 'Zhè shì wǒ de dìngdānhào'
       },
       {
@@ -3775,9 +3803,9 @@
         zh: '中国时间比泰国快1小时', py: 'UTC+8 (+1 hr vs Thailand)'
       },
       {
-        keys: ['กุ้ยหยาง', 'หอเจี่ยซิ่ว', 'เจี่ยซิ่ว', 'jiaxiu', 'ชิงอวิ๋น', 'qingyun', 'ไท่ผิง', 'taiping', 'หมินเชิง', 'minsheng', 'เจิ้งซิน', 'zhengxin', 'ตึกขาว', 'white palace', 'mixc', 'เฉียนหลิงซาน', 'qianlingshan'],
+        keys: ['กุ้ยหยาง', 'หอเจี่ยซิ่ว', 'เจี่ยซิ่ว', 'jiaxiu', 'ชิงอวิ๋น', 'qingyun', 'ไท่ผิง', 'taiping', 'หมินเชิง', 'minsheng', 'เจิ้งซิน', 'zhengxin', 'ตึกขาว', 'white palace', 'mixc', 'เฉียนหลิงซาน', 'qianlingshan', 'ลี่ปัว', 'เสี่ยวชีข่ง', 'libo', 'xiaoqikong', '2 ม.ค.'],
         title: '⛰️ ไฮไลท์ที่เที่ยวกุ้ยหยาง & เวลาเปิดไฟ',
-        body: '• วันที่ 30 ธ.ค.: Hebin Park → Penshuichi → ไท่ผิงลู่ (เดิน 3 นาที) → เจิ้งซิน (เดิน 13 นาที) → หมินเชิงลู่ (เดิน 2 นาที) → หอเจี่ยซิ่ว (เปิดไฟ ~18:30)\n• วันที่ 1 ม.ค.: ห้าง MixC (ติด Metro Guiyang Railway Stn เดิน 5 นาที) → ตึกขาว White Palace (เปิดไฟ ~19:00, Didi 8 นาที) → ถนนคนเดินชิงอวิ๋น\n• วันที่ 2 ม.ค.: สวนเฉียนหลิงซาน (Metro สาย 3)',
+        body: '• วันที่ 30 ธ.ค.: Hebin Park → Penshuichi → ไท่ผิงลู่ (เดิน 3 นาที) → เจิ้งซิน (เดิน 13 นาที) → หมินเชิงลู่ (เดิน 2 นาที) → หอเจี่ยซิ่ว (เปิดไฟ ~18:30)\n• วันที่ 1 ม.ค.: ห้าง MixC (ติด Metro Guiyang Railway Stn เดิน 5 นาที) → ตึกขาว White Palace (เปิดไฟ ~19:00, Didi 8 นาที) → ถนนคนเดินชิงอวิ๋น\n• วันที่ 2 ม.ค.: นั่ง CRH ไป-กลับ ลี่ปัว เที่ยวอุทยานเสี่ยวชีข่ง 5A (07:04→08:39 / 14:57→16:03) แล้วต่อ CRH 17:58 ไปคุนหมิงหนาน',
         zh: '甲秀楼 / 青云市集 / 贵阳万象城', py: 'Jiǎxiùlóu / Qīngyún Shìjí / Guìyáng Wànxiàngchéng'
       },
       {
